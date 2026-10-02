@@ -15,3 +15,20 @@ Tremor calls an LLM for **extraction** and **drafting** only.
   `tests/test_schema_forbidden_fields.py` fails CI if such a field appears anywhere in a schema.
 
 Enforcement lives in code (`src/tremor/schemas/forbidden.py`), not in this file alone.
+
+## Analog eligibility: world time only, never `known_at`
+
+One function decides this: `tremor.schemas.analog.check_analog_eligibility`.
+
+A candidate is an analog of a target if and only if
+`analog.first_reported_at < target.first_reported_at` (strictly).
+
+`known_at` is **not** part of eligibility. The Curated Event Ledger is backfilled by
+hand, so every row's `known_at` sits at ingest time; ranking on it would collapse the
+entire history to a single ingestion instant and return either zero analogs or the
+whole ledger. `known_at` is kept for provenance and bitemporal replay only.
+
+The look-ahead guard that *does* apply is in world time, and it lives in
+`tremor.db.bitemporal.known_at` for market data — where late knowledge is real
+(a price bar from 2019 is genuinely learned in 2026, and a study anchored at the
+event must not see a revised series).

@@ -49,6 +49,9 @@ class TimePrecision(StrEnum):
     MINUTE = "minute"
     HOUR = "hour"
     DAY = "day"
+    #: The event spans roughly a week (e.g. staggered carrier suspensions).
+    WEEK = "week"
+    MONTH = "month"
     UNKNOWN = "unknown"
 
 

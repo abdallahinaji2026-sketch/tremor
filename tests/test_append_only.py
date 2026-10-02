@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 
@@ -15,6 +15,7 @@ from tremor.db.bitemporal import (
     require_provenance_columns,
     require_temporal_columns,
     stamp,
+    stamp_for_observation,
     world_valid_at,
 )
 
@@ -82,6 +83,24 @@ def test_known_at_guard_blocks_lookahead() -> None:
 def test_as_known_at_drops_later_knowledge() -> None:
     row = {"id": "x", "known_at": KNOWN + timedelta(days=90), "value": 1}
     assert "known_at" not in as_known_at(row, as_of=KNOWN)
+
+
+def test_stamp_for_observation_accepts_a_plain_date() -> None:
+    """Regression: a `date` must convert via datetime.combine, not a nonexistent helper."""
+    result = stamp_for_observation(date(2019, 6, 14), known_at=KNOWN)
+    assert result.valid_from == datetime(2019, 6, 14, 0, 0, tzinfo=UTC)
+    assert result.valid_from.tzinfo is not None
+
+
+def test_stamp_for_observation_accepts_a_datetime() -> None:
+    result = stamp_for_observation(T0, known_at=KNOWN)
+    assert result.valid_from == T0
+
+
+def test_stamp_for_observation_date_and_datetime_agree() -> None:
+    from_date = stamp_for_observation(date(2019, 6, 14), known_at=KNOWN)
+    from_dt = stamp_for_observation(datetime(2019, 6, 14, tzinfo=UTC), known_at=KNOWN)
+    assert from_date.valid_from == from_dt.valid_from
 
 
 def test_require_column_helpers_return_missing() -> None:

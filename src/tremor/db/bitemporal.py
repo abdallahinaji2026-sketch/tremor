@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, time
 from typing import Any
 
 from tremor.schemas.common import FAR_FUTURE, as_utc
@@ -65,7 +65,7 @@ def stamp_for_observation(observed: date | datetime, *, known_at: datetime | Non
     vf = (
         as_utc(observed)
         if isinstance(observed, datetime)
-        else datetime.combined(observed, datetime.min.time(), UTC)
+        else datetime.combine(observed, time.min, tzinfo=UTC)
     )
     return stamp(valid_from=vf, known_at=known_at or datetime.now(UTC))
 

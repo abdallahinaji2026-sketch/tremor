@@ -100,6 +100,46 @@ def test_missing_file_raises_scope_error(tmp_path) -> None:
         load_scope(tmp_path / "nope.yaml")
 
 
+def test_campaign_allowlist(scope) -> None:
+    assert scope.check_campaign("red_sea_2023_24") == "red_sea_2023_24"
+    with pytest.raises(OutOfScope) as exc:
+        scope.check_campaign("invented_campaign")
+    assert exc.value.reason == "campaign_not_allowed"
+
+
+def test_subtype_allowlist_is_exactly_six(scope) -> None:
+    assert scope.event_subtypes == {
+        "vessel_attack",
+        "vessel_seizure",
+        "blockage_accident",
+        "closure_threat_official",
+        "military_strike_near_route",
+        "carrier_route_suspension",
+    }
+    for dropped in ("vessel_sabotage", "convoy_route_closure", "mining_threat", "gps_interference"):
+        with pytest.raises(OutOfScope):
+            scope.check_subtype(dropped)
+
+
+def test_removed_subtypes_are_recorded_in_cut_md() -> None:
+    cut = (REPO_ROOT / "CUT.md").read_text(encoding="utf-8")
+    assert "too few" in cut.lower()
+    for dropped in ("vessel_sabotage", "convoy_route_closure"):
+        assert dropped in cut
+
+
+def test_future_dated_facts_documented_in_cut_md() -> None:
+    cut = (REPO_ROOT / "CUT.md").read_text(encoding="utf-8").lower()
+    assert "future-dated" in cut
+    assert "scheduled" in cut
+
+
+def test_analog_eligibility_rule_is_documented_in_claude_md() -> None:
+    doc = (REPO_ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+    assert "check_analog_eligibility" in doc
+    assert "known_at" in doc
+
+
 def test_check_all_gates_multiple_dimensions(scope) -> None:
     scope.check_all(
         event_type="chokepoint_disruption",

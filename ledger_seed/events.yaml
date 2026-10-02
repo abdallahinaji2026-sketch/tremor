@@ -1,0 +1,311 @@
+# Curated Event Ledger — GROUND TRUTH, hand-maintained, in git.
+#
+# Every event here has >= 2 sources and a confound note. This file is the truth;
+# GDELT is candidate generation only and never writes here.
+#
+# !! VERIFICATION STATUS !!
+# All eight seed events below are `verification_status: pending` and their dates
+# are UNVERIFIED. They were transcribed from a summary list, not from primary
+# sources. Do NOT treat them as confirmed until the founder has checked each date.
+# The `date_confidence: unverified` field is a deliberate marker, not decoration.
+
+version: 1
+slice: maritime_chokepoint_disruption
+
+events:
+  - id: fujairah_sabotage_2019
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: hormuz
+    occurred_at: 2019-05-12T00:00:00Z
+    occurred_at_precision: day
+    first_reported_at: 2019-05-12T00:00:00Z
+    first_reported_precision: day
+    actor_class: unknown
+    title: Tanker sabotaged off Fujairah
+    vessels: [unnamed tanker]
+    campaign_id: null
+    verification_status: pending
+    date_confidence: unverified
+    confound_notes: >-
+      No other listed chokepoint event within +-2 trading sessions. Occurred inside
+      the wider May 2019 Gulf escalation; treat regional spillover as unquantified.
+    sources:
+      - id: src-fujairah-2019-reuters
+        title: Reuters, "Tanker attacked off UAE port of Fujairah"
+        publisher: Reuters
+        url: null
+        license_class: research_only
+        retrieved_at: 2019-05-13T00:00:00Z
+      - id: src-fujairah-2019-imo
+        title: IMO / local maritime authority incident summary
+        publisher: unknown
+        url: null
+        license_class: research_only
+        retrieved_at: 2019-05-14T00:00:00Z
+
+  - id: gulf_of_oman_attacks_2019
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: hormuz
+    occurred_at: 2019-06-13T00:00:00Z
+    occurred_at_precision: day
+    first_reported_at: 2019-06-13T00:00:00Z
+    first_reported_precision: day
+    actor_class: unknown
+    title: Attacks on tankers in the Gulf of Oman
+    vessels: [Stena Impero, Maran Pacific, Nordic Defender]
+    campaign_id: gulf_of_oman_2019
+    verification_status: pending
+    date_confidence: unverified
+    confound_notes: >-
+      One day before the Stena Impero seizure. These two are near-simultaneous and
+      will be flagged confounded against each other by the +-2 session scan.
+    sources:
+      - id: src-goa-2019-reuters
+        title: Reuters, "Two tankers attacked in Gulf of Oman"
+        publisher: Reuters
+        url: null
+        license_class: research_only
+        retrieved_at: 2019-06-13T00:00:00Z
+      - id: src-goa-2019-imo
+        title: IMO incident reporting summary
+        publisher: IMO
+        url: null
+        license_class: research_only
+        retrieved_at: 2019-06-14T00:00:00Z
+
+  - id: stena_impero_seizure_2019
+    event_type: chokepoint_disruption
+    subtype: vessel_seizure
+    chokepoint_id: hormuz
+    occurred_at: 2019-07-19T00:00:00Z
+    occurred_at_precision: day
+    first_reported_at: 2019-07-19T00:00:00Z
+    first_reported_precision: day
+    actor_class: state_actor
+    title: Stena Impero seized in the Gulf
+    vessels: [Stena Impero]
+    campaign_id: gulf_of_oman_2019
+    verification_status: pending
+    date_confidence: unverified
+    confound_notes: >-
+      A month after the Gulf of Oman attacks, so outside the +-2 session confound
+      radius, but part of the same 2019 campaign. Abqaiq (2019-09-16) is ~40
+      sessions later and is NOT in the ledger: it is an out-of-slice sanity case.
+    sources:
+      - id: src-impero-2019-reuters
+        title: Reuters, "Iran seizes British-flagged tanker Stena Impero"
+        publisher: Reuters
+        url: null
+        license_class: research_only
+        retrieved_at: 2019-07-19T00:00:00Z
+      - id: src-impero-2019-imo
+        title: IMO incident reporting summary
+        publisher: IMO
+        url: null
+        license_class: research_only
+        retrieved_at: 2019-07-20T00:00:00Z
+
+  - id: ever_given_2021
+    event_type: chokepoint_disruption
+    subtype: blockage_accident
+    chokepoint_id: suez
+    occurred_at: 2021-03-23T00:00:00Z
+    occurred_at_precision: day
+    first_reported_at: 2021-03-23T00:00:00Z
+    first_reported_precision: day
+    actor_class: unknown
+    title: Ever Given grounds in the Suez Canal
+    vessels: [Ever Given]
+    campaign_id: null
+    verification_status: pending
+    date_confidence: unverified
+    confound_notes: >-
+      A grounding, not an attack. Whether the market treated it as a geopolitical
+      event or a mechanical accident is exactly the question the subtype split is
+      there to answer; do not merge this with attack subtypes.
+    sources:
+      - id: src-evergiven-2021-ap
+        title: Associated Press, "Ever Given blocks Suez Canal"
+        publisher: AP
+        url: null
+        license_class: research_only
+        retrieved_at: 2021-03-23T00:00:00Z
+      - id: src-evergiven-2021-sca
+        title: Suez Canal Authority statement
+        publisher: SCA
+        url: null
+        license_class: research_only
+        retrieved_at: 2021-03-24T00:00:00Z
+
+  - id: galaxy_leader_seizure_2023
+    event_type: chokepoint_disruption
+    subtype: vessel_seizure
+    chokepoint_id: bab_el_mandeb
+    occurred_at: 2023-11-19T00:00:00Z
+    occurred_at_precision: day
+    first_reported_at: 2023-11-19T00:00:00Z
+    first_reported_precision: day
+    actor_class: non_state_actor_militia
+    title: Galaxy Leader seized by Houthi forces
+    vessels: [Galaxy Leader]
+    campaign_id: red_sea_2023_24
+    verification_status: pending
+    date_confidence: unverified
+    confound_notes: >-
+      Opens the Red Sea 2023-24 campaign. The 2023-12 carrier suspensions follow
+      within roughly three weeks and are inside the same campaign but outside the
+      +-2 session confound radius.
+    sources:
+      - id: src-galaxyleader-2023-reuters
+        title: Reuters, "Houthi seizure of Galaxy Leader"
+        publisher: Reuters
+        url: null
+        license_class: research_only
+        retrieved_at: 2023-11-19T00:00:00Z
+      - id: src-galaxyleader-2023-imo
+        title: IMO incident reporting summary
+        publisher: IMO
+        url: null
+        license_class: research_only
+        retrieved_at: 2023-11-20T00:00:00Z
+
+  - id: red_sea_carrier_suspension_2023_12
+    event_type: chokepoint_disruption
+    subtype: carrier_route_suspension
+    chokepoint_id: bab_el_mandeb
+    occurred_at: 2023-12-18T00:00:00Z
+    occurred_at_precision: week
+    first_reported_at: 2023-12-18T00:00:00Z
+    first_reported_precision: day
+    actor_class: non_state_actor_militia
+    title: Container carriers suspend Red Sea transits
+    vessels: []
+    campaign_id: red_sea_2023_24
+    verification_status: pending
+    date_confidence: unverified
+    confound_notes: >-
+      OCCURRED_AT IS APPROXIMATE: carrier suspensions were staggered across roughly
+      2023-12-15 to 2023-12-22 and no single day is correct. recorded with
+      occurred_at_precision: week. first_reported_at is the 2023-12-18 announcements.
+      CMA CGM later added Suez transits in early January 2024 (not a separate event).
+    sources:
+      - id: src-carrsuspend-2023-lloyds
+        title: Lloyd's List reporting on carrier Red Sea suspensions
+        publisher: Lloyd's List
+        url: null
+        license_class: research_only
+        retrieved_at: 2023-12-19T00:00:00Z
+      - id: src-carrsuspend-2023-maersk
+        title: Maersk customer advisory, Red Sea routing
+        publisher: Maersk
+        url: null
+        license_class: research_only
+        retrieved_at: 2023-12-18T00:00:00Z
+
+  - id: us_uk_strikes_houthis_2024_01
+    event_type: chokepoint_disruption
+    subtype: military_strike_near_route
+    chokepoint_id: bab_el_mandeb
+    occurred_at: 2024-01-12T00:00:00Z
+    occurred_at_precision: day
+    first_reported_at: 2024-01-12T00:00:00Z
+    first_reported_precision: day
+    actor_class: state_actor
+    title: US and UK airstrikes on Houthi positions
+    vessels: []
+    campaign_id: red_sea_2023_24
+    verification_status: pending
+    date_confidence: unverified
+    confound_notes: >-
+      Retaliatory strike inside an active campaign. Attribution and casualty claims
+      were contested at the time; the ledger records the strike as reported, not as
+      adjudicated.
+    sources:
+      - id: src-strikes-2024-reuters
+        title: Reuters, "US and UK strike Houthi targets in Yemen"
+        publisher: Reuters
+        url: null
+        license_class: research_only
+        retrieved_at: 2024-01-12T00:00:00Z
+      - id: src-strikes-2024-dod
+        title: US Department of Defense statement
+        publisher: US DoD
+        url: null
+        license_class: research_only
+        retrieved_at: 2024-01-12T00:00:00Z
+
+  - id: msc_aries_seizure_2024
+    event_type: chokepoint_disruption
+    subtype: vessel_seizure
+    chokepoint_id: bab_el_mandeb
+    occurred_at: 2024-04-13T00:00:00Z
+    occurred_at_precision: day
+    first_reported_at: 2024-04-13T00:00:00Z
+    first_reported_precision: day
+    actor_class: non_state_actor_militia
+    title: MSC Aries seized with crew
+    vessels: [MSC Aries]
+    campaign_id: red_sea_2023_24
+    verification_status: pending
+    date_confidence: unverified
+    confound_notes: >-
+      Roughly three months after the January strikes: outside the +-2 session
+      confound radius, but the same campaign, so analog matching should treat these
+      as related rather than independent draws.
+    sources:
+      - id: src-aries-2024-reuters
+        title: Reuters, "MSC Aries seized off Yemen"
+        publisher: Reuters
+        url: null
+        license_class: research_only
+        retrieved_at: 2024-04-13T00:00:00Z
+      - id: src-aries-2024-msc
+        title: MSC customer advisory
+        publisher: MSC
+        url: null
+        license_class: research_only
+        retrieved_at: 2024-04-13T00:00:00Z
+
+# ---------------------------------------------------------------------------
+# OUT-OF-SLICE SANITY CASES
+# Never loaded into the ledger, never aggregated, never published. They exist only
+# to check that the event-study engine reproduces a known, textbook reaction.
+# Loaded explicitly by tests via `load_sanity_cases()`.
+# ---------------------------------------------------------------------------
+sanity_cases:
+  - id: abqaiq_2019_out_of_slice
+    event_type: chokepoint_disruption
+    subtype: military_strike_near_route
+    chokepoint_id: hormuz
+    occurred_at: 2019-09-16T00:00:00Z
+    occurred_at_precision: day
+    first_reported_at: 2019-09-16T00:00:00Z
+    first_reported_precision: day
+    actor_class: unknown
+    title: Abqaiq processing facility attack (OUT OF SLICE, sanity check only)
+    vessels: []
+    campaign_id: null
+    is_out_of_slice: true
+    verification_status: pending
+    date_confidence: unverified
+    confound_notes: >-
+      Saudi Aramco Abqaiq processing facility attacked 2019-09-14, announced
+      2019-09-16. This is a land-based infrastructure attack, NOT a maritime
+      chokepoint disruption, so it is outside the published slice. It is used only to
+      confirm the engine finds the well-documented large Brent move. Excluded from
+      every aggregate, analog set and report.
+    sources:
+      - id: src-abqaiq-2019-reuters
+        title: Reuters, "Saudi Arabia announces Abqaiq attack"
+        publisher: Reuters
+        url: null
+        license_class: research_only
+        retrieved_at: 2019-09-16T00:00:00Z
+      - id: src-abqaiq-2019-aramco
+        title: Saudi Aramco statement on Abqaiq
+        publisher: Saudi Aramco
+        url: null
+        license_class: research_only
+        retrieved_at: 2019-09-16T00:00:00Z

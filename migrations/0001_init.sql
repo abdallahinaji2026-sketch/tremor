@@ -91,6 +91,7 @@ CREATE TABLE IF NOT EXISTS event (
     first_reported_precision VARCHAR NOT NULL DEFAULT 'minute',
     is_out_of_slice      BOOLEAN NOT NULL DEFAULT FALSE,  -- sanity checks, never published
     verification_status  VARCHAR NOT NULL,    -- pending | verified | rejected
+    campaign_id          VARCHAR,             -- optional grouping, e.g. red_sea_2023_24
     ledger_ref           VARCHAR,             -- path into ledger/events.yaml
     license_class        VARCHAR NOT NULL
                          CHECK (license_class IN ('commercial_ok','research_only','academic_noncommercial')),

@@ -6,6 +6,8 @@ only in the summary statistics, computed after a match is already fixed.
 
 from __future__ import annotations
 
+from datetime import datetime
+
 from pydantic import Field, model_validator
 
 from tremor.schemas.common import (
@@ -19,6 +21,38 @@ from tremor.schemas.common import (
 
 #: Below this many analogs we emit "insufficient data" and no statistics.
 MIN_ANALOGS = 5
+
+
+class IneligibleAnalog(ValueError):
+    """Raised when a candidate is not eligible to be an analog of a target."""
+
+
+def check_analog_eligibility(
+    *,
+    analog_first_reported_at: datetime,
+    target_first_reported_at: datetime,
+) -> None:
+    """The single source of truth for analog eligibility.
+
+    Eligibility is decided ENTIRELY on `first_reported_at` in world time, and a
+    candidate qualifies only if it was reported strictly BEFORE the target.
+
+    `known_at` is deliberately NOT part of this rule. The Curated Event Ledger is
+    backfilled by hand long after the fact, so every row's `known_at` sits at
+    ingest time. Ranking eligibility on `known_at` would collapse the whole
+    history to a single ingestion instant and make the analog set meaningless.
+    `known_at` remains in the warehouse for provenance and bitemporal replay, and
+    the look-ahead guard in `tremor.db.bitemporal.known_at` still applies to
+    market data -- where late knowledge genuinely exists.
+
+    This is a look-ahead guard in world time: a "historical" analog whose report
+    arrived after the target cannot inform a study anchored at the target.
+    """
+    if analog_first_reported_at >= target_first_reported_at:
+        raise IneligibleAnalog(
+            f"analog reported at {analog_first_reported_at.isoformat()} is not strictly before "
+            f"target reported at {target_first_reported_at.isoformat()}"
+        )
 
 
 class AnalogStatus(TremorModel):
@@ -75,8 +109,12 @@ class AnalogLink(TremorModel, Bitemporal, Provenance, Correction):
     def _no_lookahead(self) -> AnalogLink:
         if self.analog_event_id == self.event_id:
             raise ValueError("an event cannot be its own analog")
-        if self.analog_occurred_at >= self.target_occurred_at:
-            raise ValueError("analog must be strictly earlier than the target (look-ahead guard)")
+        # The single eligibility rule lives in check_analog_eligibility; this is
+        # the schema-level assertion that a constructed link obeys it.
+        check_analog_eligibility(
+            analog_first_reported_at=datetime.fromisoformat(self.analog_occurred_at),
+            target_first_reported_at=datetime.fromisoformat(self.target_occurred_at),
+        )
         return self
 
 

@@ -28,6 +28,7 @@ ScopeRefusal = Literal[
     "fred_series_not_allowed",
     "benchmark_not_allowed",
     "license_class_not_allowed",
+    "campaign_not_allowed",
     "firewalled_reference",
 ]
 
@@ -78,6 +79,7 @@ class Scope:
     event_subtypes: frozenset[str]
     chokepoints: dict[str, ChokepointSpec]
     actor_classes: frozenset[ActorClass]
+    campaigns: frozenset[str]
     instruments: dict[str, InstrumentSpec]
     fred_series: dict[str, FredSpec]
     benchmark: str
@@ -145,6 +147,12 @@ class Scope:
             raise OutOfScope("benchmark_not_allowed", ticker)
         return ticker
 
+    def check_campaign(self, value: str) -> str:
+        """Campaigns are an allowlist too, but an empty one disables the field."""
+        if value in self.campaigns:
+            return value
+        raise OutOfScope("campaign_not_allowed", value)
+
     def is_firewalled(self, value: str) -> bool:
         text = str(value)
         return any(marker in text for marker in (*self.firewall_directories, *self.firewall_duckdb_files))
@@ -204,6 +212,7 @@ class Scope:
             f"  event types   : {', '.join(sorted(et.value for et in self.event_types))}",
             f"  subtypes      : {len(self.event_subtypes)}",
             f"  chokepoints   : {', '.join(sorted(self.chokepoints))}",
+            f"  campaigns     : {', '.join(sorted(self.campaigns)) or '(none)'}",
             f"  instruments   : {len(self.instruments)} (benchmark: {self.benchmark})",
             f"  fred series   : {', '.join(sorted(self.fred_series)) or '(none)'}",
             f"  license classes: {', '.join(sorted(c.value for c in self.license_classes))}",
@@ -263,6 +272,7 @@ def load_scope(path: Path | str = SCOPE_PATH) -> Scope:
         event_subtypes=frozenset(str(v) for v in data["event_subtypes"]),
         chokepoints=chokepoints,
         actor_classes=frozenset(ActorClass(str(v)) for v in data["actor_classes"]),
+        campaigns=frozenset(str(v) for v in data.get("campaigns", [])),
         instruments=instruments,
         fred_series=fred,
         benchmark=str(data["benchmark"]).upper(),

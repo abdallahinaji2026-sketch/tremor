@@ -56,6 +56,8 @@ class Event(TremorModel, Bitemporal, Provenance, Correction):
     vessel_refs: tuple[str, ...] = ()
     is_out_of_slice: bool = False
     verification_status: VerificationStatus = VerificationStatus.PENDING
+    #: Optional campaign grouping, e.g. "red_sea_2023_24". Allowlisted in scope.yaml.
+    campaign_id: str | None = None
     ledger_ref: str | None = None
     confound_notes: str | None = None
 

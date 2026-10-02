@@ -22,6 +22,11 @@ dev = [
 graph = [
     "networkx>=3.4.0",
 ]
+# Research-only price feed. Local development only: everything derived from it is
+# tagged research_only at the source and can never be published.
+prices = [
+    "yfinance>=0.2.50",
+]
 llm = [
     "anthropic>=0.40.0",
 ]
@@ -48,6 +53,8 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# tests/ is importable as a package so helpers can be shared without importing conftest.
+pythonpath = ["."]
 addopts = "-q --strict-markers"
 markers = [
     "out_of_slice: checks that are not part of the published maritime chokepoint slice",

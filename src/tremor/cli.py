@@ -73,6 +73,60 @@ def _cmd_publish_dry_run(args: argparse.Namespace) -> int:
     return 1
 
 
+def _cmd_ledger_show(args: argparse.Namespace) -> int:  # noqa: ARG001
+    from tremor.ledger.loader import ledger_summary, load_gated_events
+
+    print(ledger_summary(load_gated_events()))
+    return 0
+
+
+def _cmd_prices_fetch(args: argparse.Namespace) -> int:
+    """Fetch daily bars and write a CSV the event study can read.
+
+    yfinance is research_only; the CSV adapter preserves that class so nothing
+    downstream can accidentally publish.
+    """
+    from datetime import UTC, date, datetime
+
+    from tremor.prices.csv_adapter import write_csv
+    from tremor.prices.yfinance_adapter import YFinancePriceAdapter
+
+    scope = get_scope()
+    tickers = [t for t in scope.instruments if t != scope.benchmark]
+    if args.instruments:
+        tickers = [t.strip().upper() for t in args.instruments.split(",")]
+    tickers.append(scope.benchmark)
+
+    start = date.fromisoformat(args.start) if args.start else date(2010, 1, 1)
+    end = date.fromisoformat(args.end) if args.end else datetime.now(UTC).date()
+
+    adapter = YFinancePriceAdapter() if args.source == "yfinance" else None
+    if adapter is None:
+        print("only --source yfinance is wired up in M2; use CsvPriceAdapter for imports", file=sys.stderr)
+        return 2
+
+    print(f"fetching {len(tickers)} tickers {start}..{end} from yfinance (research_only)...")
+    fetched = adapter.fetch(tickers, start, end)
+    out: dict[str, list] = {}
+    for ticker, series in fetched.items():
+        print(f"  {ticker:<6} {len(series):>5} bars  {series.listing_start} .. {series.listing_end}")
+        if series.bars:
+            out[ticker] = list(series.bars)
+    path = write_csv(args.out, out)
+    print(f"wrote {path}")
+    return 0
+
+
+def _cmd_study_run(args: argparse.Namespace) -> int:
+    from tremor.study.pipeline import run_m2
+
+    result = run_m2(price_csv=args.prices, instruments=None)
+    print(result.coverage_table())
+    print()
+    print(result.car_table(args.events.split(",") if args.events else None))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tremor", description="Tremor v1 research pipeline.")
     sub = parser.add_subparsers(dest="group", required=True)
@@ -99,6 +153,28 @@ def build_parser() -> argparse.ArgumentParser:
     pub_sub = pub_p.add_subparsers(dest="cmd", required=True)
     pub_dry = pub_sub.add_parser("dry-run", help="show the gate refusing research_only rows")
     pub_dry.set_defaults(func=_cmd_publish_dry_run)
+
+    led_p = sub.add_parser("ledger", help="curated event ledger")
+    led_sub = led_p.add_subparsers(dest="cmd", required=True)
+    led_show = led_sub.add_parser("show", help="list ledger events and verification status")
+    led_show.set_defaults(func=_cmd_ledger_show)
+
+    prices_p = sub.add_parser("prices", help="price ingestion")
+    prices_sub = prices_p.add_subparsers(dest="cmd", required=True)
+    prices_fetch = prices_sub.add_parser("fetch", help="fetch daily bars to CSV")
+    prices_fetch.add_argument("--source", default="yfinance", choices=["yfinance"])
+    prices_fetch.add_argument("--out", default="data/curated/prices.csv")
+    prices_fetch.add_argument("--start", default=None)
+    prices_fetch.add_argument("--end", default=None)
+    prices_fetch.add_argument("--instruments", default=None, help="comma-separated override")
+    prices_fetch.set_defaults(func=_cmd_prices_fetch)
+
+    study_p = sub.add_parser("study", help="event study")
+    study_sub = study_p.add_subparsers(dest="cmd", required=True)
+    study_run = study_sub.add_parser("run", help="run the M2 event study over a price CSV")
+    study_run.add_argument("--prices", default="data/curated/prices.csv")
+    study_run.add_argument("--events", default=None, help="comma-separated event ids for the CAR table")
+    study_run.set_defaults(func=_cmd_study_run)
 
     return parser
 

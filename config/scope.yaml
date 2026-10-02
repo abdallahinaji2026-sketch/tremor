@@ -13,15 +13,15 @@ event_types:
   - chokepoint_disruption
 
 # --- Subtypes (allowlist, closed) ----------------------------------------------------
+# Six only. Adding a seventh requires enough ledger events to populate it; see CUT.md
+# for the two we removed and why.
 event_subtypes:
-  - vessel_sabotage
+  - vessel_attack
   - vessel_seizure
-  - attack_on_vessel
-  - mining_threat
-  - convoy_route_closure
-  - carrier_suspension
-  - air_strike_on_militia
-  - gps_interference
+  - blockage_accident
+  - closure_threat_official
+  - military_strike_near_route
+  - carrier_route_suspension
 
 # --- Chokepoints with bounding boxes (min_lat, min_lon, max_lat, max_lon) -----------
 chokepoints:
@@ -34,6 +34,13 @@ chokepoints:
   - id: suez
     name: Suez Canal and approaches
     bbox: [27.0, 31.5, 32.0, 35.0]
+
+# --- Campaigns (optional grouping, e.g. red_sea_2023_24) -------------------------------
+# A campaign groups several ledger events that share an actor and a motive, so analog
+# matching can discount an event that is part of an already-running campaign.
+campaigns:
+  - red_sea_2023_24
+  - gulf_of_oman_2019
 
 # --- Actor classes (allowlist, closed) -----------------------------------------------
 actor_classes:
