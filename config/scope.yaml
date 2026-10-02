@@ -1,0 +1,95 @@
+# Tremor scope gate. The pipeline refuses anything not listed here.
+# Schema: src/tremor/config/scope.py  (validated by `tremor scope validate`)
+
+version: "1"
+slice:
+  name: maritime_chokepoint_disruption
+  description: >-
+    Disruption events affecting maritime chokepoints. ONE event type only.
+    Research only, non-advisory, no portfolio inputs, no user state.
+
+# --- Event types (allowlist, closed) ------------------------------------------------
+event_types:
+  - chokepoint_disruption
+
+# --- Subtypes (allowlist, closed) ----------------------------------------------------
+event_subtypes:
+  - vessel_sabotage
+  - vessel_seizure
+  - attack_on_vessel
+  - mining_threat
+  - convoy_route_closure
+  - carrier_suspension
+  - air_strike_on_militia
+  - gps_interference
+
+# --- Chokepoints with bounding boxes (min_lat, min_lon, max_lat, max_lon) -----------
+chokepoints:
+  - id: hormuz
+    name: Strait of Hormuz
+    bbox: [25.0, 55.0, 27.5, 58.5]
+  - id: bab_el_mandeb
+    name: Bab el-Mandeb
+    bbox: [12.0, 42.0, 14.5, 44.5]
+  - id: suez
+    name: Suez Canal and approaches
+    bbox: [27.0, 31.5, 32.0, 35.0]
+
+# --- Actor classes (allowlist, closed) -----------------------------------------------
+actor_classes:
+  - state_actor
+  - non_state_actor_militia
+  - unknown
+
+# --- Instrument universe --------------------------------------------------------------
+# license_class drives the publish gate: only commercial_ok may be published.
+instruments:
+  - {ticker: BNO,  name: United States Brent Oil Fund,        asset_class: commodity_etf, license_class: research_only, verify_listing: true}
+  - {ticker: USO,  name: United States Oil Fund,              asset_class: commodity_etf, license_class: research_only, verify_listing: true}
+  - {ticker: XLE,  name: Energy Select Sector SPDR,           asset_class: sector_etf,     license_class: research_only, verify_listing: true}
+  - {ticker: XOP,  name: SPDR S&P Oil & Gas Exploration,       asset_class: sector_etf,     license_class: research_only, verify_listing: true}
+  - {ticker: FRO,  name: Frontline plc,                        asset_class: equity,         license_class: research_only, verify_listing: true}
+  - {ticker: STNG, name: Scorpio Tankers,                     asset_class: equity,         license_class: research_only, verify_listing: true}
+  - {ticker: DHT,  name: DHT Holdings,                        asset_class: equity,         license_class: research_only, verify_listing: true}
+  - {ticker: INSW, name: International Seaways,               asset_class: equity,         license_class: research_only, verify_listing: true}
+  - {ticker: TNK,  name: Teekay Tankers,                      asset_class: equity,         license_class: research_only, verify_listing: true}
+  - {ticker: ZIM,  name: ZIM Integrated Shipping,             asset_class: equity,         license_class: research_only, verify_listing: true}
+  - {ticker: BDRY, name: Breakwave Dry Bulk Shipping ETF,      asset_class: equity_etf,     license_class: research_only, verify_listing: true}
+  - {ticker: ITA,  name: iShares Transportation Average ETF,  asset_class: equity_etf,     license_class: research_only, verify_listing: true}
+  - {ticker: GLD,  name: SPDR Gold Shares,                    asset_class: safe_haven_etf, license_class: research_only, verify_listing: true}
+  - {ticker: TLT,  name: iShares 20+ Year Treasury Bond ETF,   asset_class: rates_etf,      license_class: research_only, verify_listing: true}
+  - {ticker: SPY,  name: SPDR S&P 500 ETF Trust,              asset_class: benchmark,      license_class: research_only, verify_listing: true}
+
+# --- FRED macro series (regime context only, never an exposure target) ---------------
+fred_series:
+  - {series_id: DCOILBRENTEU, name: Crude Oil Prices Brent,     role: vol_regime_input}
+  - {series_id: DCOILWTICO,  name: Crude Oil Prices WTI,       role: vol_regime_input}
+
+# --- Benchmark for the market model ----------------------------------------------------
+benchmark: SPY
+
+# --- License policy -------------------------------------------------------------------
+license_classes:
+  - commercial_ok
+  - research_only
+  - academic_noncommercial
+
+# Derived data inherits the MOST RESTRICTIVE class of its inputs.
+# The publish step refuses anything not commercial_ok.
+license_policy:
+  inheritance: most_restrictive
+  publishable_classes: [commercial_ok]
+
+# --- Firewalled academic data (separate dir + separate DuckDB file) -------------------
+firewall:
+  directories: ["data/FIREWALL"]
+  duckdb_files: ["academic.duckdb"]
+  fail_ci_if_referenced: true
+
+# --- Hard refusals (not configurable) ---------------------------------------------------
+refusals:
+  portfolio_inputs: true
+  user_state: true
+  per_user_outputs: true
+  advisory_fields: true
+  out_of_scope_publication: true

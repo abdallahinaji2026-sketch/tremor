@@ -1,0 +1,81 @@
+"""Database layer: connections, bitemporal helpers, append-only writes, license gates."""
+
+from __future__ import annotations
+
+from tremor.db.append import (
+    APPEND_ONLY_TABLES,
+    NATURAL_KEYS,
+    AppendOnlyViolation,
+    append_rows,
+    make_temporal,
+    now_utc,
+    supersede,
+)
+from tremor.db.bitemporal import (
+    BitemporalError,
+    TemporalStamp,
+    as_known_at,
+    current_rows,
+    known_at,
+    require_provenance_columns,
+    require_temporal_columns,
+    stamp,
+    stamp_for_observation,
+    world_valid_at,
+)
+from tremor.db.connection import (
+    CURATED_DIR,
+    DERIVED_DIR,
+    FIREWALL_DIR,
+    FirewallViolation,
+    apply_migrations,
+    attach_parquet,
+    connect,
+    known_tables,
+    table_columns,
+)
+from tremor.db.license import (
+    LicenseAudit,
+    LicenseTracker,
+    LicenseViolation,
+    PublishRefused,
+    assert_no_academic_source,
+    assert_publishable,
+    derive_license,
+)
+
+__all__ = [
+    "APPEND_ONLY_TABLES",
+    "CURATED_DIR",
+    "DERIVED_DIR",
+    "FIREWALL_DIR",
+    "NATURAL_KEYS",
+    "AppendOnlyViolation",
+    "BitemporalError",
+    "FirewallViolation",
+    "LicenseAudit",
+    "LicenseTracker",
+    "LicenseViolation",
+    "PublishRefused",
+    "TemporalStamp",
+    "append_rows",
+    "apply_migrations",
+    "as_known_at",
+    "assert_no_academic_source",
+    "assert_publishable",
+    "attach_parquet",
+    "connect",
+    "current_rows",
+    "derive_license",
+    "known_at",
+    "known_tables",
+    "make_temporal",
+    "now_utc",
+    "require_provenance_columns",
+    "require_temporal_columns",
+    "stamp",
+    "stamp_for_observation",
+    "supersede",
+    "table_columns",
+    "world_valid_at",
+]

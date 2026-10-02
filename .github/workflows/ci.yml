@@ -1,0 +1,50 @@
+"""CI pipeline. Kept in a plain string so it is trivially reviewable in the M1 diff."""
+
+from __future__ import annotations
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      - name: Sync dependencies
+        run: uv sync --group dev
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Lint (format)
+        run: uv run ruff format --check .
+
+      - name: Validate scope.yaml
+        run: uv run tremor scope validate
+
+      - name: Apply migrations (idempotency check)
+        run: uv run tremor db init
+        run: uv run tremor db init
+
+      - name: Publish gate smoke test
+        run: uv run tremor publish dry-run
+
+      - name: Pytest
+        run: uv run pytest -q --cov=tremor --cov-report=term-missing

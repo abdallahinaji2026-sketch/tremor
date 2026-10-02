@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Derived DuckDB catalog: rebuildable, never the system of record.
+data/derived/
+*.duckdb
+*.duckdb.wal
+
+# Never commit licensed or firewalled data.
+data/FIREWALL/
+.env
+data/raw/
+
+# Generated outputs.
+artifacts/
+reports/
