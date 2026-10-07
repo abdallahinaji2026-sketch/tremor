@@ -1,11 +1,15 @@
 """Tremor CLI.
 
-M1 commands:
+Commands:
   scope validate   -- validate config/scope.yaml and print the allowlist
   db init          -- apply migrations to the derived DuckDB catalog (idempotent)
   db tables        -- list created tables
   license check    -- show a derived license class for a set of inputs
   publish dry-run  -- demonstrate the publish gate refusing non-commercial_ok rows
+  ledger show      -- list curated ledger events and verification status
+  prices fetch     -- fetch daily bars to data/curated/prices.csv (research_only)
+  study run        -- run the event study over a price CSV
+  site build       -- render the static site into site/ (chart pages when not shareable)
 """
 
 from __future__ import annotations
@@ -168,7 +172,7 @@ def _cmd_site_build(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="tremor", description="Tremor v1 research pipeline.")
+    parser = argparse.ArgumentParser(prog="tremor", description="Tremor research pipeline.")
     sub = parser.add_subparsers(dest="group", required=True)
 
     scope_p = sub.add_parser("scope", help="scope gate")
