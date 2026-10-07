@@ -7,7 +7,7 @@
 # All eight seed events below are `verification_status: pending` and their dates
 # are UNVERIFIED. They were transcribed from a summary list, not from primary
 # sources. Do NOT treat them as confirmed until the founder has checked each date.
-# The `date_confidence: unverified` field is a deliberate marker, not decoration.
+# The `date_verified: false` field is a deliberate marker, not decoration.
 
 version: 1
 slice: maritime_chokepoint_disruption
@@ -26,7 +26,7 @@ events:
     vessels: [unnamed tanker]
     campaign_id: null
     verification_status: pending
-    date_confidence: unverified
+    date_verified: false
     confound_notes: >-
       No other listed chokepoint event within +-2 trading sessions. Occurred inside
       the wider May 2019 Gulf escalation; treat regional spillover as unquantified.
@@ -57,7 +57,7 @@ events:
     vessels: [Stena Impero, Maran Pacific, Nordic Defender]
     campaign_id: gulf_of_oman_2019
     verification_status: pending
-    date_confidence: unverified
+    date_verified: false
     confound_notes: >-
       One day before the Stena Impero seizure. These two are near-simultaneous and
       will be flagged confounded against each other by the +-2 session scan.
@@ -88,7 +88,7 @@ events:
     vessels: [Stena Impero]
     campaign_id: gulf_of_oman_2019
     verification_status: pending
-    date_confidence: unverified
+    date_verified: false
     confound_notes: >-
       A month after the Gulf of Oman attacks, so outside the +-2 session confound
       radius, but part of the same 2019 campaign. Abqaiq (2019-09-16) is ~40
@@ -120,7 +120,7 @@ events:
     vessels: [Ever Given]
     campaign_id: null
     verification_status: pending
-    date_confidence: unverified
+    date_verified: false
     confound_notes: >-
       A grounding, not an attack. Whether the market treated it as a geopolitical
       event or a mechanical accident is exactly the question the subtype split is
@@ -152,7 +152,7 @@ events:
     vessels: [Galaxy Leader]
     campaign_id: red_sea_2023_24
     verification_status: pending
-    date_confidence: unverified
+    date_verified: false
     confound_notes: >-
       Opens the Red Sea 2023-24 campaign. The 2023-12 carrier suspensions follow
       within roughly three weeks and are inside the same campaign but outside the
@@ -184,7 +184,7 @@ events:
     vessels: []
     campaign_id: red_sea_2023_24
     verification_status: pending
-    date_confidence: unverified
+    date_verified: false
     confound_notes: >-
       OCCURRED_AT IS APPROXIMATE: carrier suspensions were staggered across roughly
       2023-12-15 to 2023-12-22 and no single day is correct. recorded with
@@ -217,7 +217,7 @@ events:
     vessels: []
     campaign_id: red_sea_2023_24
     verification_status: pending
-    date_confidence: unverified
+    date_verified: false
     confound_notes: >-
       Retaliatory strike inside an active campaign. Attribution and casualty claims
       were contested at the time; the ledger records the strike as reported, not as
@@ -249,7 +249,7 @@ events:
     vessels: [MSC Aries]
     campaign_id: red_sea_2023_24
     verification_status: pending
-    date_confidence: unverified
+    date_verified: false
     confound_notes: >-
       Roughly three months after the January strikes: outside the +-2 session
       confound radius, but the same campaign, so analog matching should treat these
@@ -289,7 +289,7 @@ sanity_cases:
     campaign_id: null
     is_out_of_slice: true
     verification_status: pending
-    date_confidence: unverified
+    date_verified: false
     confound_notes: >-
       Saudi Aramco Abqaiq processing facility attacked 2019-09-14, announced
       2019-09-16. This is a land-based infrastructure attack, NOT a maritime

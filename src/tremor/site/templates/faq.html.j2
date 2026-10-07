@@ -1,0 +1,10 @@
+{% extends "_base.html.j2" %}
+{% block title %}Tremor — FAQ{% endblock %}
+{% block body %}
+<h1>FAQ</h1>
+<details><summary>What is Tremor?</summary><p>A research slice on maritime chokepoint disruptions: curated events, event studies, deterministic scores.</p></details>
+<details><summary>Why no guidance?</summary><p>The product is impersonal analysis. No personalized guidance anywhere.</p></details>
+<details><summary>What does insufficient_data mean?</summary><p>A required input was not stored. Tremor never fills in a default.</p></details>
+<details><summary>How is data licensed?</summary><p>Every artifact inherits the most restrictive license of its inputs. Only <code>commercial_ok</code> may be published; academic/firewall data never reaches published pages.</p></details>
+<details><summary>What is built vs not built?</summary><p>Built: scope gate, ledger, scoring, reports. Not built: live ingest, LLM extraction, alerts, API, accounts.</p></details>
+{% endblock %}

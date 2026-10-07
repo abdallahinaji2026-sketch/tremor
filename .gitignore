@@ -22,3 +22,4 @@ data/raw/
 # Generated outputs.
 artifacts/
 reports/
+/site/

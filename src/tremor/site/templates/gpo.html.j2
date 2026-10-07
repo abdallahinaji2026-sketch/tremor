@@ -1,0 +1,46 @@
+{% extends "_base.html.j2" %}
+{% block title %}Tremor — GPO: Bar Chart Price{% endblock %}
+{% block main_attrs %}style="max-width: 72rem"{% endblock %}
+{% block body %}
+<h1>GPO — Bar Chart Price</h1>
+<p>Displays Open-High-Low-Close (OHLC) candlestick or bar charts for price series. Candle color marks
+whether a bar closed above or below its open; that is a description of the bar, not a statement about
+future movement.</p>
+
+<div class="controls">
+  <div class="grp">
+    <em>Ticker</em>
+    <select id="gpo_ticker"></select>
+  </div>
+  <div class="grp">
+    <em>Style</em>
+    <select id="gpo_style">
+      <option value="candles" selected>Candles</option>
+      <option value="ohlc">OHLC bars</option>
+    </select>
+  </div>
+  <div class="grp">
+    <label><input type="checkbox" id="gpo_vol" checked> volume</label>
+  </div>
+  <div class="grp" id="gpo_ranges">
+    <em>Range</em>
+    <button type="button" class="preset" data-preset="1Y">1Y</button>
+    <button type="button" class="preset" data-preset="3Y">3Y</button>
+    <button type="button" class="preset" data-preset="5Y">5Y</button>
+    <button type="button" class="preset" data-preset="MAX">MAX</button>
+    <input type="date" id="range_start_gpo_ranges" title="Window start">
+    <input type="date" id="range_end_gpo_ranges" title="Window end">
+  </div>
+</div>
+
+<div class="chart-host" id="gpo_host"></div>
+
+<p class="meta">Daily open, high, low and close only; intraday bars are out of scope for this
+product. Compare the close-versus-open coloring across dates and tickers.</p>
+{% endblock %}
+{% block scripts %}
+<script src="assets/prices.js"></script>
+<script src="assets/tremor_math.js"></script>
+<script src="assets/tremor_charts.js"></script>
+<script>window.TREMOR_CONFIG = {{ chart_json | safe }};</script>
+{% endblock %}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -22,6 +23,28 @@ from tremor.schemas.common import (
 #: A ledger event is only as trustworthy as its weakest source. The event inherits
 #: the most restrictive class of its sources, per rule 3.
 LEDGER_MIN_SOURCES = 2
+
+
+def source_type_for(url: str | None) -> str | None:
+    """Deterministic source type from a source_url's host. None when no url.
+
+    Derived, never curated — the host suffix decides:
+      government  (.gov, .mil)
+      academic    (.edu)
+      open_web    (everything else)
+    """
+    from urllib.parse import urlparse
+
+    if not url:
+        return None
+    host = urlparse(url).netloc.lower().removeprefix("www.")
+    if not host:
+        return None
+    if host.endswith((".gov", ".mil")):
+        return "government"
+    if host.endswith(".edu"):
+        return "academic"
+    return "open_web"
 
 
 class LedgerSource(TremorModel):
@@ -60,8 +83,13 @@ class LedgerEvent(TremorModel):
     campaign_id: str | None = None
     is_out_of_slice: bool = False
     verification_status: VerificationStatus = VerificationStatus.PENDING
-    #: `unverified` means the founder has not yet checked the dates. Not decorative.
-    date_confidence: str = "unverified"
+    #: False until the founder has checked the dates. Not decorative.
+    date_verified: bool = False
+    #: Optional causal-linkage grouping. Events sharing a cluster_id are one
+    #: unfolding situation and must not be treated as independent analogs.
+    cluster_id: str | None = None
+    #: Optional pointer to the ledger event this one is causally linked to.
+    causally_linked_to: str | None = None
     #: Required in practice, not optional: a curated event without a note about
     #: what else was happening is not curated.
     confound_notes: str = Field(min_length=1)
@@ -87,6 +115,57 @@ class LedgerEvent(TremorModel):
     @property
     def source_ids(self) -> tuple[str, ...]:
         return tuple(s.id for s in self.sources)
+
+    @property
+    def independent_source_count(self) -> int | None:
+        """Distinct domains across source urls. None when no urls are stored."""
+        from urllib.parse import urlparse
+
+        domains = set()
+        for s in self.sources:
+            if s.url:
+                domain = urlparse(s.url).netloc.lower().removeprefix("www.")
+                if domain:
+                    domains.add(domain)
+        return len(domains) if domains else None
+
+    @property
+    def source_type_count(self) -> int | None:
+        """Distinct source TYPES across the source_urls. None when no urls are stored.
+
+        The type is derived from the url host, never curated:
+        government (.gov/.mil), academic (.edu), open_web (everything else).
+        """
+        types = {source_type_for(s.url) for s in self.sources}
+        types.discard(None)
+        return len(types) if types else None
+
+    @property
+    def corroboration(self) -> float | None:
+        """The corroboration input for event_confidence_v0, or None -> insufficient_data.
+
+        Derived from `independent_source_count` and `source_type_count`, both of
+        which come from `source_urls`. Missing urls mean no corroboration: the
+        number is never guessed.
+        """
+        from tremor.scoring.engine import derive_corroboration
+
+        return derive_corroboration(
+            source_count=self.independent_source_count,
+            source_type_count=self.source_type_count,
+        )
+
+    @property
+    def time_precision_score(self) -> float | None:
+        """Score in [0, 1] for how precisely the event is timed. None if UNKNOWN."""
+        mapping = {
+            TimePrecision.MINUTE: 1.0,
+            TimePrecision.HOUR: 0.9,
+            TimePrecision.DAY: 0.7,
+            TimePrecision.WEEK: 0.5,
+            TimePrecision.MONTH: 0.4,
+        }
+        return mapping.get(self.first_reported_precision)
 
     def day0_anchor(self) -> datetime:
         return self.first_reported_at
@@ -132,21 +211,107 @@ def load_sanity_cases(path: Path | str) -> list[LedgerEvent]:
     return list(load_ledger(path).sanity_cases)
 
 
-def date_confidence_counts(events: list[LedgerEvent]) -> dict[str, int]:
-    counts: dict[str, int] = {}
+def date_verified_counts(events: list[LedgerEvent]) -> dict[str, int]:
+    counts = {"verified": 0, "unverified": 0}
     for event in events:
-        counts[event.date_confidence] = counts.get(event.date_confidence, 0) + 1
+        counts["verified" if event.date_verified else "unverified"] += 1
     return counts
 
 
+CURATION_REQUIRED_FIELDS: tuple[str, ...] = (
+    "date",
+    "first_reported_at",
+    "source_urls",
+    "actor_class",
+    "chokepoint_id",
+    "subtype",
+    "date_verified",
+    "independence_note",
+)
+
+BEACHHEAD_SUBTYPES: frozenset[str] = frozenset({"vessel_attack", "vessel_seizure"})
+
+
+def validate_curation_row(row: dict[str, Any], *, scope_chokepoints: Iterable[str] | None = None) -> list[str]:
+    """Validate one curation-template row. Returns a list of failures (empty = ok)."""
+    problems: list[str] = []
+    event_id = str(row.get("id", "<unnamed>"))
+
+    for field_name in CURATION_REQUIRED_FIELDS:
+        if row.get(field_name) is None or row.get(field_name) == "":
+            problems.append(f"{event_id}: missing required field {field_name}")
+
+    urls = row.get("source_urls")
+    if not isinstance(urls, list) or len({str(u) for u in urls}) < 2:
+        problems.append(f"{event_id}: needs >= 2 distinct source_urls, got {urls!r}")
+    else:
+        for url in urls:
+            if not str(url).startswith(("http://", "https://")):
+                problems.append(f"{event_id}: source url is not http(s): {url!r}")
+
+    try:
+        ActorClass(str(row.get("actor_class", "")))
+    except ValueError:
+        problems.append(f"{event_id}: actor_class {row.get('actor_class')!r} not allowed")
+
+    if scope_chokepoints is not None and str(row.get("chokepoint_id", "")) not in set(scope_chokepoints):
+        problems.append(f"{event_id}: chokepoint_id {row.get('chokepoint_id')!r} not in scope")
+
+    if str(row.get("subtype", "")) not in BEACHHEAD_SUBTYPES:
+        problems.append(f"{event_id}: subtype {row.get('subtype')!r} not a beachhead subtype")
+
+    if not isinstance(row.get("date_verified"), bool):
+        problems.append(f"{event_id}: date_verified must be a boolean, not {row.get('date_verified')!r}")
+
+    # date parseable
+    try:
+        datetime.fromisoformat(str(row.get("date", "")))
+    except ValueError:
+        problems.append(f"{event_id}: date {row.get('date')!r} is not ISO")
+
+    note = row.get("independence_note")
+    if not isinstance(note, str) or len(note.strip()) < 10:
+        problems.append(f"{event_id}: independence_note must explain source independence and causal links")
+
+    return problems
+
+
+def validate_curation_rows(
+    rows: Iterable[dict[str, Any]],
+    *,
+    scope_chokepoints: Iterable[str] | None = None,
+) -> dict[str, list[str]]:
+    """Validate every row; returns {row_id: [problems]} for the failing ones only."""
+    failures: dict[str, list[str]] = {}
+    for row in rows:
+        problems = validate_curation_row(row, scope_chokepoints=scope_chokepoints)
+        if problems:
+            failures[str(row.get("id", "<unnamed>"))] = problems
+    return failures
+
+
+def load_curation_template(path: Path | str) -> list[dict[str, Any]]:
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    rows = raw.get("rows", [])
+    if not isinstance(rows, list):
+        raise LedgerError(f"{path}: 'rows' must be a list")
+    return rows
+
+
 __all__ = [
+    "BEACHHEAD_SUBTYPES",
+    "CURATION_REQUIRED_FIELDS",
     "LEDGER_MIN_SOURCES",
     "LedgerError",
     "LedgerEvent",
     "LedgerFile",
     "LedgerSource",
-    "date_confidence_counts",
+    "date_verified_counts",
+    "load_curation_template",
     "load_events",
     "load_ledger",
     "load_sanity_cases",
+    "source_type_for",
+    "validate_curation_row",
+    "validate_curation_rows",
 ]

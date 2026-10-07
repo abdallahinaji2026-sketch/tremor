@@ -9,6 +9,7 @@ import yaml
 from pydantic import ValidationError
 
 from tremor.config.scope import OutOfScope
+from tremor.analog import independent_analog_count
 from tremor.ledger.loader import (
     LEDGER_PATH,
     gate_ledger_event,
@@ -41,7 +42,7 @@ def test_every_seed_event_has_confound_notes() -> None:
 def test_all_seed_dates_are_marked_unverified() -> None:
     """Until the founder confirms them, no seed date may claim to be verified."""
     for event in load_gated_events():
-        assert event.date_confidence == "unverified", event.id
+        assert event.date_verified is False, event.id
         assert event.verification_status is VerificationStatus.PENDING, event.id
 
 
@@ -102,6 +103,37 @@ def test_unlisted_campaign_is_refused(tmp_path: Path) -> None:
     with pytest.raises(OutOfScope) as exc:
         load_gated_events(path)
     assert exc.value.reason == "campaign_not_allowed"
+
+
+# -- cluster_id must be a declared campaign -----------------------------------------------
+
+
+def test_unknown_cluster_id_is_a_validation_failure(tmp_path: Path) -> None:
+    """An unknown cluster_id is refused with a clear message, never accepted."""
+    from tremor.ledger.loader import LedgerValidationError
+
+    event = LedgerEvent.model_validate(_minimal(id="bad_cluster", cluster_id="hormuz_aug_2026")["events"][0])
+    with pytest.raises(LedgerValidationError) as exc:
+        gate_ledger_event(event)
+    msg = str(exc.value)
+    assert "not a declared campaign" in msg
+    assert "hormuz_aug_2026" in msg
+
+
+def test_cluster_id_equal_to_a_declared_campaign_passes() -> None:
+    event = LedgerEvent.model_validate(_minimal(id="good_cluster", cluster_id="red_sea_2023_24")["events"][0])
+    gate_ledger_event(event)  # does not raise
+
+
+def test_missing_cluster_id_is_fine_but_counted_in_the_limits_box() -> None:
+    event = LedgerEvent.model_validate(_minimal(id="no_cluster")["events"][0])
+    assert event.cluster_id is None
+    gate_ledger_event(event)  # does not raise
+
+    ids = ["with_cluster", "no_cluster"]
+    n_independent, n_lacking = independent_analog_count(ids, {"with_cluster": "red_sea_2023_24"})
+    assert n_independent == 2
+    assert n_lacking == 1
 
 
 # -- curation rules ---------------------------------------------------------------------
@@ -196,6 +228,45 @@ def test_missing_confound_notes_are_refused_by_convention() -> None:
     doc = _minimal(confound_notes="")
     with pytest.raises(ValidationError):
         LedgerEvent.model_validate(doc["events"][0])
+
+
+def test_future_dated_rows_are_rejected_not_patched(tmp_path: Path) -> None:
+    """A known_at that would precede valid_from is a rejection, never a rewrite."""
+    import json
+    from datetime import UTC, datetime
+
+    from tremor.ledger.models import LedgerEvent
+
+    event = LedgerEvent.model_validate(
+        _minimal(occurred_at="2099-01-01T00:00:00Z", first_reported_at="2099-01-01T00:00:00Z")["events"][0]
+    )
+    rejects_path = tmp_path / "rejects.json"
+    rows = to_event_rows(
+        [event],
+        pipeline_run_id="run-test",
+        known_at=datetime(2026, 1, 1, tzinfo=UTC),
+        rejects_path=rejects_path,
+    )
+    assert rows == []
+    rejects = json.loads(rejects_path.read_text(encoding="utf-8"))
+    assert len(rejects) == 1
+    assert rejects[0]["id"] == "test_event"
+    assert "future_dated" in rejects[0]["reason"]
+    summary = ledger_summary([], rejects=rejects)
+    assert "rejected rows    : 1" in summary
+
+
+def test_normal_rows_are_not_rejected(tmp_path: Path) -> None:
+    from tremor.ledger.models import LedgerEvent
+
+    event = LedgerEvent.model_validate(_minimal()["events"][0])
+    rows = to_event_rows(
+        [event],
+        pipeline_run_id="run-test",
+        rejects_path=tmp_path / "rejects.json",
+    )
+    assert len(rows) == 1
+    assert (tmp_path / "rejects.json").read_text(encoding="utf-8").strip() == "[]"
 
 
 # -- row conversion ---------------------------------------------------------------------

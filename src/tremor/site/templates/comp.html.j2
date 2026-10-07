@@ -1,0 +1,36 @@
+{% extends "_base.html.j2" %}
+{% block title %}Tremor — COMP: Comparative Return{% endblock %}
+{% block main_attrs %}style="max-width: 72rem"{% endblock %}
+{% block body %}
+<h1>COMP — Comparative Return</h1>
+<p>Normalizes and overlays multiple performance returns on a single comparison chart. Each selected
+series is rebased to 100 at its first bar inside the displayed window, so lines can be compared
+directly. The legend shows the window change for each series.</p>
+
+<div class="controls">
+  <div class="grp" id="comp_ranges">
+    <em>Range</em>
+    <button type="button" class="preset" data-preset="1Y">1Y</button>
+    <button type="button" class="preset" data-preset="3Y">3Y</button>
+    <button type="button" class="preset" data-preset="5Y">5Y</button>
+    <button type="button" class="preset" data-preset="MAX">MAX</button>
+    <input type="date" id="range_start_comp_ranges" title="Window start">
+    <input type="date" id="range_end_comp_ranges" title="Window end">
+  </div>
+</div>
+
+<div class="controls" id="comp_pick">
+  <em style="width:100%; color:#8A8F98; font-size:.72rem; text-transform:uppercase; letter-spacing:.1em;">Series</em>
+</div>
+
+<div class="chart-host" id="comp_host"></div>
+
+<p class="meta">A series that has no bars at the window start is rebased at its own first bar (for
+example an instrument listed after the window begins). Empty bars stay empty.</p>
+{% endblock %}
+{% block scripts %}
+<script src="assets/prices.js"></script>
+<script src="assets/tremor_math.js"></script>
+<script src="assets/tremor_charts.js"></script>
+<script>window.TREMOR_CONFIG = {{ chart_json | safe }};</script>
+{% endblock %}

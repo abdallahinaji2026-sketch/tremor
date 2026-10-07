@@ -74,9 +74,15 @@ def _cmd_publish_dry_run(args: argparse.Namespace) -> int:
 
 
 def _cmd_ledger_show(args: argparse.Namespace) -> int:  # noqa: ARG001
-    from tremor.ledger.loader import ledger_summary, load_gated_events
+    import json
+    from pathlib import Path
 
-    print(ledger_summary(load_gated_events()))
+    from tremor.ledger.loader import REJECTS_PATH, ledger_summary, load_gated_events
+
+    rejects: list[dict] = []
+    if Path(REJECTS_PATH).exists():
+        rejects = json.loads(Path(REJECTS_PATH).read_text(encoding="utf-8"))
+    print(ledger_summary(load_gated_events(), rejects=rejects))
     return 0
 
 
@@ -124,6 +130,40 @@ def _cmd_study_run(args: argparse.Namespace) -> int:
     print(result.coverage_table())
     print()
     print(result.car_table(args.events.split(",") if args.events else None))
+    return 0
+
+
+def _cmd_site_build(args: argparse.Namespace) -> int:
+    from tremor.db.connection import connect
+    from tremor.ledger.loader import load_gated_events
+    from tremor.site import SiteBuildError, build_site
+
+    events = load_gated_events()
+    try:
+        con = connect(read_only=True)
+        n_stats = con.execute("SELECT COUNT(*) FROM analog_stats").fetchone()[0]
+        n_studied = con.execute("SELECT COUNT(*) FROM analog_stats WHERE status='ok'").fetchone()[0]
+        best = con.execute(
+            "SELECT event_id, COUNT(*) AS n FROM analog_stats GROUP BY event_id ORDER BY n DESC LIMIT 1"
+        ).fetchone()
+    except Exception:
+        n_stats, n_studied, best = 0, 0, None
+    dashboard_data = {
+        "events": len(events),
+        "analog_stats_rows": n_stats,
+        "studied_pairs": n_studied,
+        "best_event": best[0] if best else "—",
+    }
+    try:
+        result = build_site(
+            shareable=args.shareable,
+            sources=(("ledger", "research_only"), ("prices", "research_only")),
+            dashboard_data=dashboard_data,
+        )
+    except SiteBuildError as exc:
+        print(f"site build refused: {exc}", file=sys.stderr)
+        return 4
+    print("built pages:", ", ".join(result.pages))
     return 0
 
 
@@ -175,6 +215,12 @@ def build_parser() -> argparse.ArgumentParser:
     study_run.add_argument("--prices", default="data/curated/prices.csv")
     study_run.add_argument("--events", default=None, help="comma-separated event ids for the CAR table")
     study_run.set_defaults(func=_cmd_study_run)
+
+    site_p = sub.add_parser("site", help="static site")
+    site_sub = site_p.add_subparsers(dest="cmd", required=True)
+    site_build = site_sub.add_parser("build", help="render the static site into site/")
+    site_build.add_argument("--shareable", action="store_true", help="refuse if any source is not commercial_ok")
+    site_build.set_defaults(func=_cmd_site_build)
 
     return parser
 

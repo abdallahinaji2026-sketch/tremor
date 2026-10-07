@@ -1,0 +1,26 @@
+# Curated exposure edges — red_sea_carrier_suspension_2023_12 ONLY.
+# Template until evidence is curated by hand. Every edge MUST carry:
+#   evidence_ref    pointer to the evidence document (no evidence, no edge)
+#   channel         route_disruption | supply_outage | freight_rate | safe_haven | input_cost
+#   hop path        from chokepoint/entity -> ... -> instrument, <= 3 hops total
+#   license_class   commercial_ok | research_only | academic_noncommercial
+#   source_ids, pipeline_run_id, valid_from, known_at
+# Hops chain on to_ref == next from_ref. Instrument id must be in scope.yaml.
+# direction is not a field and not implied.
+rows: []
+
+# Example shape (validator rejects it until evidence_ref and provenance are real):
+# rows:
+#   - id: "edge_redsea_rates_1"
+#     event_id: "red_sea_carrier_suspension_2023_12"
+#     from_ref: "bab_el_mandeb"
+#     to_ref: "container_rates"
+#     channel: "freight_rate"
+#     hop_count: 1
+#     evidence_ref: "ledger_seed/events.yaml#red_sea_carrier_suspension_2023_12"
+#     evidence_strength: 0.8
+#     license_class: "research_only"
+#     source_ids: ["<source-id>"]
+#     pipeline_run_id: "manual-curation"
+#     valid_from: "2023-12-15T00:00:00Z"
+#     known_at: "2026-10-05T00:00:00Z"

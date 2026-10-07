@@ -25,6 +25,10 @@ from tremor.schemas.common import (
 
 SEVERITY_VERSION = "severity_v0"
 CONFIDENCE_VERSION = "confidence_v0"
+#: Event confidence is bumped: `corroboration` is now DERIVED from the ledger's
+#: source_urls (independent_source_count x source-type diversity) instead of being
+#: an unexplained input. Params hash changes with it; never silently mix versions.
+EVENT_CONFIDENCE_VERSION = "confidence_v2"
 
 MIN_SEVERITY = 1.0
 MAX_SEVERITY = 5.0
@@ -56,9 +60,9 @@ class ConfidenceScore(TremorModel):
 
 
 class EventConfidence(TremorModel):
-    """Did the event happen as described? Inputs: source count, corroboration, precision."""
+    """Did the event happen as described? Inputs: independent source domains, precision."""
 
-    version: str = CONFIDENCE_VERSION
+    version: str = EVENT_CONFIDENCE_VERSION
     value: Annotated[float, Field(ge=0.0, le=1.0)]
     source_count: int = Field(ge=2, description="Ledger rule: >=2 sources per event")
     corroboration: float = Field(ge=0.0, le=1.0)

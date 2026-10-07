@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from tremor.ledger.loader import (
     LEDGER_PATH,
+    LedgerValidationError,
     gate_ledger_event,
     ledger_summary,
     load_gated_events,
@@ -16,7 +17,7 @@ from tremor.ledger.models import (
     LedgerEvent,
     LedgerFile,
     LedgerSource,
-    date_confidence_counts,
+    date_verified_counts,
     load_ledger,
     load_sanity_cases,
 )
@@ -28,7 +29,7 @@ __all__ = [
     "LedgerEvent",
     "LedgerFile",
     "LedgerSource",
-    "date_confidence_counts",
+    "date_verified_counts",
     "gate_ledger_event",
     "ledger_summary",
     "load_gated_events",

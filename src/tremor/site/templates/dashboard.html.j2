@@ -1,0 +1,34 @@
+{% extends "_base.html.j2" %}
+{% block title %}Tremor — desktop dashboard{% endblock %}
+{% block body %}
+<h1>Dashboard</h1>
+<p>Static snapshot compiled from the existing pipeline artifacts. No live ingestion, no backend.</p>
+<p class="meta">Build-time values; re-run <code>tremor site build</code> to refresh.</p>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+  <div class="note">
+    <strong>Events</strong><br>
+    <span class="mono">{{ dashboard.events|default('—') }}</span>
+  </div>
+  <div class="note">
+    <strong>Analog stats rows</strong><br>
+    <span class="mono">{{ dashboard.analog_stats_rows|default('—') }}</span>
+  </div>
+  <div class="note">
+    <strong>Best-covered event</strong><br>
+    <span class="mono">{{ dashboard.best_event|default('—') }}</span>
+  </div>
+  <div class="note">
+    <strong>Studied pairs</strong><br>
+    <span class="mono">{{ dashboard.studied_pairs|default('—') }}</span>
+  </div>
+</div>
+
+<h2 style="margin-top:2rem; font-size:.8rem; font-family: ui-monospace, monospace; letter-spacing:.15em; text-transform:uppercase; color:#8A8F98;">Panels</h2>
+<ul class="meta">
+  <li>Coverage table — M2 pairs studied/skipped per event</li>
+  <li>Analog stats — median/IQR CAR per instrument, as of build</li>
+  <li>Scores — severity_v0 populated; confidences show insufficient_data when inputs are missing</li>
+  <li>Exposures — populated only when curated edges exist</li>
+</ul>
+{% endblock %}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Tremor{% endblock %}</title>
+<style>
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #050506; color: #EDEDEF; line-height: 1.5; }
+  nav { padding: 1rem 2rem; border-bottom: 1px solid rgba(255,255,255,.08); font-family: ui-monospace, monospace; font-size: .8rem; display: flex; align-items: center; justify-content: space-between; }
+  nav a { color: #8f9bff; margin-right: 1rem; text-decoration: none; }
+  main { max-width: 52rem; margin: 2.5rem auto; padding: 0 1.5rem; }
+  .chart-host { background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; overflow: hidden; }
+  .chart-host svg { width: 100%; height: auto; display: block; }
+  .controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1rem 0; }
+  .controls label { display: inline-flex; align-items: center; gap: .45rem; margin: 0; text-transform: none; letter-spacing: 0; color: #C6CBD1; font-size: .8rem; }
+  .controls input[type="checkbox"] { width: auto; margin: 0; accent-color: #5E6AD2; }
+  .controls select, .controls input[type="text"], .controls input[type="number"], .controls input[type="date"] { width: auto; margin: 0; padding: .35rem .6rem; background: #0F0F12; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; color: #EDEDEF; font-size: .78rem; font-family: ui-monospace, monospace; }
+  .preset { background: transparent; border: 1px solid rgba(255,255,255,.15); color: #8A8F98; padding: .3rem .7rem; border-radius: 6px; cursor: pointer; font-size: .72rem; font-family: ui-monospace, monospace; }
+  .preset.active { color: #fff; border-color: #5E6AD2; background: rgba(94,106,210,.18); }
+  .grp { display: inline-flex; align-items: center; gap: .5rem; }
+  .grp > em { font-style: normal; color: #8A8F98; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+  .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  @media (max-width: 720px) { .tool-grid { grid-template-columns: 1fr; } }
+  a.card { display: block; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 1rem 1.1rem; text-decoration: none; color: #EDEDEF; background: rgba(255,255,255,.03); }
+  a.card:hover { border-color: rgba(139,152,255,.5); }
+  a.card .code { font-family: ui-monospace, monospace; color: #8f9bff; font-size: .75rem; }
+  a.card h3 { margin: .35rem 0 .4rem; font-size: 1rem; }
+  a.card p { margin: 0; color: #8A8F98; font-size: .82rem; line-height: 1.5; }
+  h1 { font-size: 1.6rem; letter-spacing: -0.02em; background: linear-gradient(#fff, rgba(255,255,255,.7)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  details { margin: .5rem 0; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: .6rem 1rem; background: rgba(255,255,255,.04); }
+  summary { cursor: pointer; font-weight: 600; }
+  .meta { color: #8A8F98; font-family: ui-monospace, monospace; font-size: .78rem; }
+  input, textarea { width: 100%; padding: 12px; background: #0F0F12; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; color: #EDEDEF; margin-bottom: .9rem; }
+  label { display: block; margin-bottom: .3rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: #8A8F98; }
+  button { background: #5E6AD2; color: #fff; border: none; border-radius: 8px; padding: .6rem 1.2rem; cursor: pointer; }
+  .note { border: 1px solid rgba(245,184,76,.3); background: rgba(245,184,76,.08); color: #f5b84c; border-radius: 10px; padding: .8rem 1rem; }
+  .history-btn { background: transparent; border: 1px solid rgba(255,255,255,.15); color: #8f9bff; padding: .4rem .8rem; border-radius: 6px; cursor: pointer; font-family: ui-monospace, monospace; font-size: .75rem; }
+  .history-btn:hover { background: rgba(255,255,255,.05); }
+  .history-menu { position: absolute; right: 2rem; top: 100%; margin-top: .5rem; background: #0a0a0c; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: .5rem; min-width: 180px; box-shadow: 0 4px 20px rgba(0,0,0,.5); display: none; z-index: 100; }
+  .history-menu.open { display: block; }
+  .history-item { padding: .4rem .6rem; border-radius: 4px; cursor: pointer; font-family: ui-monospace, monospace; font-size: .75rem; color: #EDEDEF; }
+  .history-item:hover { background: rgba(255,255,255,.08); }
+  .history-item.current { color: #5E6AD2; }
+  .history-empty { padding: .6rem; color: #555; font-size: .75rem; }
+  .history-wrapper { position: relative; }
+</style>
+</head>
+<body>
+<nav>
+  <div style="display: flex; gap: 1rem; align-items: center;">
+    <a href="index.html">home</a>
+    <a href="about.html">about</a>
+    {% if chart %}<a href="charts.html">charts</a>{% endif %}
+    <a href="faq.html">faq</a>
+    <a href="contact.html">contact</a>
+  </div>
+  <div class="history-wrapper">
+    <button class="history-btn" id="historyBtn" aria-label="Navigation history">history</button>
+    <div class="history-menu" id="historyMenu" role="menu">
+      <div class="history-empty" id="historyEmpty">no history yet</div>
+    </div>
+  </div>
+</nav>
+<main {% block main_attrs %}{% endblock %}>
+  {% block body %}{% endblock %}
+  {% if sources %}
+  <p class="meta">sources: {% for s, c in sources %}{{ s }}={{ c }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% endif %}
+</main>
+{% block scripts %}{% endblock %}
+<script>
+(function() {
+  const HISTORY_KEY = 'tremor_nav_history';
+  const MAX_HISTORY = 8;
+  const btn = document.getElementById('historyBtn');
+  const menu = document.getElementById('historyMenu');
+  const empty = document.getElementById('historyEmpty');
+
+  function getHistory() {
+    try {
+      return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    } catch { return []; }
+  }
+
+  function setHistory(arr) {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(arr));
+  }
+
+  function getPageLabel(href) {
+    const map = {
+      'index.html': 'Home',
+      'about.html': 'About',
+      'faq.html': 'FAQ',
+      'contact.html': 'Contact',
+      'dashboard.html': 'Dashboard',
+      'charts.html': 'Charts',
+      'gp.html': 'GP - Graph Price',
+      'comp.html': 'COMP - Comparative Return',
+      'g.html': 'G - Custom Chart Builder',
+      'gpo.html': 'GPO - Bar Chart Price'
+    };
+    return map[href] || href.replace('.html', '');
+  }
+
+  function getCurrentPage() {
+    const path = window.location.pathname;
+    const page = path.split('/').pop() || 'index.html';
+    return page;
+  }
+
+  function updateHistory() {
+    const current = getCurrentPage();
+    let history = getHistory();
+    history = history.filter(h => h.href !== current);
+    history.unshift({ href: current, label: getPageLabel(current) });
+    if (history.length > MAX_HISTORY) history = history.slice(0, MAX_HISTORY);
+    setHistory(history);
+  }
+
+  function renderMenu() {
+    const history = getHistory();
+    const current = getCurrentPage();
+    menu.innerHTML = '';
+    if (history.length === 0) {
+      menu.appendChild(empty);
+      return;
+    }
+    history.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'history-item' + (item.href === current ? ' current' : '');
+      div.textContent = item.label;
+      div.setAttribute('role', 'menuitem');
+      div.addEventListener('click', () => {
+        if (item.href !== current) window.location.href = item.href;
+        menu.classList.remove('open');
+      });
+      menu.appendChild(div);
+    });
+  }
+
+  updateHistory();
+  renderMenu();
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menu.classList.toggle('open');
+    if (menu.classList.contains('open')) renderMenu();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target) && e.target !== btn) menu.classList.remove('open');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') menu.classList.remove('open');
+  });
+})();
+</script>
+</body>
+</html>

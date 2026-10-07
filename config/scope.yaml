@@ -41,6 +41,8 @@ chokepoints:
 campaigns:
   - red_sea_2023_24
   - gulf_of_oman_2019
+  - hormuz_seizures_2023_24
+  - red_sea_2025_resumption
 
 # --- Actor classes (allowlist, closed) -----------------------------------------------
 actor_classes:

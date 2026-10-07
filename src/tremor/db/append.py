@@ -42,6 +42,9 @@ APPEND_ONLY_TABLES: frozenset[str] = frozenset(
         "event_exposure",
         "reaction",
         "analog_link",
+        "analog_stats",
+        "placebo_test",
+        "chronology_check",
         "score_run",
         "publication_log",
     }
@@ -60,6 +63,9 @@ NATURAL_KEYS: dict[str, tuple[str, ...]] = {
     "event_exposure": ("id",),
     "reaction": ("id",),
     "analog_link": ("id",),
+    "analog_stats": ("event_id", "instrument_id", "window_label", "pipeline_run_id"),
+    "placebo_test": ("event_id", "instrument_id", "window_label", "pipeline_run_id"),
+    "chronology_check": ("instrument_id", "window_label", "pipeline_run_id"),
     "score_run": ("id",),
     "publication_log": ("id",),
 }
@@ -211,6 +217,85 @@ def supersede(
     return append_rows(con, table, [payload], stamp_values=temporal, allow_resupersede=True)
 
 
+def build_analog_stats_rows(
+    *,
+    target_event_id: str,
+    analog_event_ids: list[str],
+    n_independent_analogs: int | None,
+    results,  # StudyResult sequence for the candidate analog events
+    window_label: str = "0+5",
+    pipeline_run_id: str,
+    known_at: datetime,
+    license_class: str = "research_only",
+) -> list[dict[str, Any]]:
+    """Materialize analog stats per instrument: median/IQR of CAR over the analog set.
+
+    Missing inputs -> status insufficient_data with NULLs, never a default.
+    """
+    import hashlib
+    from datetime import UTC
+
+    by_instrument: dict[str, list[float]] = {}
+    for res in results:
+        if res.event_id not in analog_event_ids:
+            continue
+        car = res.car(window_label)
+        if car is not None:
+            by_instrument.setdefault(res.instrument_id, []).append(car)
+    rows: list[dict[str, Any]] = []
+    valid_from = known_at
+    for instrument_id in sorted({r.instrument_id for r in results if r.event_id in analog_event_ids} | set(by_instrument)):
+        cars = sorted(by_instrument.get(instrument_id, []))
+        key = f"{target_event_id}|{instrument_id}|{window_label}|{pipeline_run_id}"
+        row_id = hashlib.sha256(key.encode()).hexdigest()[:24]
+        if len(cars) >= 2:
+            median = cars[len(cars) // 2]
+            low = cars[len(cars) // 4]
+            high = cars[(3 * len(cars)) // 4]
+            rows.append(
+                {
+                    "id": row_id,
+                    "event_id": target_event_id,
+                    "instrument_id": instrument_id,
+                    "window_label": window_label,
+                    "n": len(cars),
+                    "n_independent": n_independent_analogs,
+                    "car_median": median,
+                    "car_iqr_low": low,
+                    "car_iqr_high": high,
+                    "status": "ok",
+                    "license_class": license_class,
+                    "valid_from": valid_from,
+                    "valid_to": datetime(9999, 12, 31, tzinfo=UTC),
+                    "known_at": known_at,
+                    "pipeline_run_id": pipeline_run_id,
+                    "source_ids": ["ledger", "prices"],
+                }
+            )
+        else:
+            rows.append(
+                {
+                    "id": row_id,
+                    "event_id": target_event_id,
+                    "instrument_id": instrument_id,
+                    "window_label": window_label,
+                    "n": len(cars),
+                    "n_independent": n_independent_analogs,
+                    "car_median": None,
+                    "car_iqr_low": None,
+                    "car_iqr_high": None,
+                    "status": "insufficient_data",
+                    "license_class": license_class,
+                    "valid_from": valid_from,
+                    "valid_to": datetime(9999, 12, 31, tzinfo=UTC),
+                    "known_at": known_at,
+                    "pipeline_run_id": pipeline_run_id,
+                    "source_ids": ["ledger", "prices"],
+                }
+            )
+    return rows
+
+
 def make_temporal(
     valid_from: datetime,
     known_at: datetime,
@@ -229,6 +314,7 @@ __all__ = [
     "AppendOnlyViolation",
     "NewFact",
     "append_rows",
+    "build_analog_stats_rows",
     "make_temporal",
     "now_utc",
     "supersede",

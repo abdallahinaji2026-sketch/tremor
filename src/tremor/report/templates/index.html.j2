@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tremor reports index</title>
+  <style>
+    :root {
+      --bg-base: #050506; --accent: #5E6AD2; --fg: #EDEDEF; --fg-muted: #8A8F98;
+      --border: rgba(255,255,255,.08); --surface: rgba(255,255,255,.04);
+      --ok: #3ecf8e; --warn: #f5b84c;
+      --mono: ui-monospace, "Geist Mono", "Cascadia Code", Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: Inter, "Geist Sans", system-ui, sans-serif; margin: 3rem auto; max-width: 64rem; padding: 0 24px; color: var(--fg); background: var(--bg-base); line-height: 1.5; }
+    h1 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; background: linear-gradient(to bottom, #fff, rgba(255,255,255,.72)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: .4rem; }
+    table { border-collapse: separate; border-spacing: 0; width: 100%; margin: .9rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    td, th { border-bottom: 1px solid var(--border); padding: .65rem .8rem; text-align: left; font-size: .88rem; }
+    tr:last-child td { border-bottom: none; }
+    th { background: rgba(255,255,255,.04); color: var(--fg-muted); font-family: var(--mono); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; }
+    td { font-family: var(--mono); font-size: .8rem; }
+    td.event { font-family: Inter, "Geist Sans", system-ui, sans-serif; font-size: .88rem; }
+    .meta { color: var(--fg-muted); font-size: .82rem; font-family: var(--mono); }
+    .warn { color: var(--warn); }
+    .ok { color: var(--ok); }
+    a { color: #8f9bff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Event reports index</h1>
+  <p class="meta">pipeline run {{ pipeline_run_id }} · {{ rows | length }} events · severity and confidences are separate quantities in every report</p>
+  <table>
+    <tr>
+      {% for col in ['event', 'subtype', 'n_analogs', 'n_independent_analogs', 'price_coverage', 'score_status', 'report'] %}
+      <th>{{ col }}</th>
+      {% endfor %}
+    </tr>
+    {% for row in rows %}
+    <tr>
+      <td class="event">{{ row.event_id }}</td>
+      <td>{{ row.subtype }}</td>
+      <td>{{ row.n_analogs }}</td>
+      <td{% if row.n_independent_analogs is none %} class="warn"{% endif %}>{{ row.n_independent_display }}</td>
+      <td>{{ row.price_coverage }}</td>
+      <td{% if row.score_status == 'ok' %} class="ok"{% elif row.score_status == 'insufficient_data' %} class="warn"{% endif %}>{{ row.score_status }}</td>
+      <td>{% if row.report_href %}<a href="{{ row.report_href }}">open report</a>{% else %}—{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="meta">Impersonal, non-advisory research. Analog CARs are measured historical quantities, not forecasts.</p>
+  <p class="meta">score_status: ok = every score component computed · partial = some components computed, the rest insufficient_data · insufficient_data = no score component could be computed from stored inputs.</p>
+</body>
+</html>

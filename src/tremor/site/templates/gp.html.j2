@@ -1,0 +1,43 @@
+{% extends "_base.html.j2" %}
+{% block title %}Tremor — GP: Graph Price{% endblock %}
+{% block main_attrs %}style="max-width: 72rem"{% endblock %}
+{% block body %}
+<h1>GP — Graph Price</h1>
+<p>Plotter for customizable historical price charts and volume time series. Closing-price line with
+optional moving averages and a Bollinger band; volume rendered as bars beneath the price pane.</p>
+
+<div class="controls">
+  <div class="grp">
+    <em>Ticker</em>
+    <select id="gp_ticker"></select>
+  </div>
+  <div class="grp" id="gp_ranges">
+    <em>Range</em>
+    <button type="button" class="preset" data-preset="1Y">1Y</button>
+    <button type="button" class="preset" data-preset="3Y">3Y</button>
+    <button type="button" class="preset" data-preset="5Y">5Y</button>
+    <button type="button" class="preset" data-preset="MAX">MAX</button>
+    <input type="date" id="range_start_gp_ranges" title="Window start">
+    <input type="date" id="range_end_gp_ranges" title="Window end">
+  </div>
+  <div class="grp">
+    <em>Overlays</em>
+    <label><input type="checkbox" id="gp_smaFast"> SMA <input type="number" id="gp_smaFastN" value="20" min="1" max="500" style="width:4.2rem"></label>
+    <label><input type="checkbox" id="gp_smaSlow"> SMA <input type="number" id="gp_smaSlowN" value="50" min="1" max="500" style="width:4.2rem"></label>
+    <label><input type="checkbox" id="gp_ema"> EMA <input type="number" id="gp_emaN" value="200" min="1" max="500" style="width:4.2rem"></label>
+    <label><input type="checkbox" id="gp_bb"> BB <input type="number" id="gp_bbN" value="20" min="1" max="500" style="width:4.2rem"> &times; <input type="number" id="gp_bbK" value="2" min="0.1" step="0.1" max="10" style="width:4rem"></label>
+    <label><input type="checkbox" id="gp_vol" checked> volume</label>
+  </div>
+</div>
+
+<div class="chart-host" id="gp_host"></div>
+
+<p class="meta">Indicators are computed from the bars shown, with empty bars left empty. Charts are
+descriptive displays of historical prices; they do not suggest any future direction.</p>
+{% endblock %}
+{% block scripts %}
+<script src="assets/prices.js"></script>
+<script src="assets/tremor_math.js"></script>
+<script src="assets/tremor_charts.js"></script>
+<script>window.TREMOR_CONFIG = {{ chart_json | safe }};</script>
+{% endblock %}

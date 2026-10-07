@@ -1,0 +1,70 @@
+{% extends "_base.html.j2" %}
+{% block title %}Tremor — G: Custom Chart Builder{% endblock %}
+{% block main_attrs %}style="max-width: 72rem"{% endblock %}
+{% block body %}
+<h1>G — Custom Chart Builder</h1>
+<p>Tool for constructing custom technical charts, indicators, and proprietary visual formulas. Each
+formula row is evaluated over the selected ticker's own bars, as an overlay or in a separate lower
+pane. Formulas are parsed by a small restricted language; anything that cannot be parsed is rejected
+inline, and a rejected formula is never drawn.</p>
+
+<div class="controls">
+  <div class="grp">
+    <em>Ticker</em>
+    <select id="g_ticker"></select>
+  </div>
+  <div class="grp">
+    <em>Base</em>
+    <select id="g_base">
+      <option value="line" selected>Line</option>
+      <option value="candles">Candles</option>
+    </select>
+  </div>
+  <div class="grp" id="g_ranges">
+    <em>Range</em>
+    <button type="button" class="preset" data-preset="1Y">1Y</button>
+    <button type="button" class="preset" data-preset="3Y">3Y</button>
+    <button type="button" class="preset" data-preset="5Y">5Y</button>
+    <button type="button" class="preset" data-preset="MAX">MAX</button>
+    <input type="date" id="range_start_g_ranges" title="Window start">
+    <input type="date" id="range_end_g_ranges" title="Window end">
+  </div>
+</div>
+
+<h2 style="font-size:.85rem; margin-top:1.2rem;">Formula rows</h2>
+<div id="g_rows"></div>
+<button type="button" id="g_add" style="background:transparent;border:1px solid rgba(255,255,255,.2);color:#EDEDEF;font-size:.78rem;">Add series</button>
+
+<div class="chart-host" id="g_host" style="margin-top:1rem;"></div>
+
+<details style="margin-top:1.4rem;">
+  <summary>Formula language reference</summary>
+  <p class="meta">Fields: <code>open</code>, <code>high</code>, <code>low</code>, <code>close</code>, <code>volume</code>.
+  Arithmetic: <code>+ - * /</code>, unary minus, parentheses, and <code>^</code> for powers.
+  Window parameters must be integer literals (for example <code>20</code> in <code>SMA(close, 20)</code>).</p>
+  <table style="width:100%; border-collapse:collapse; font-size:.78rem; font-family:ui-monospace,monospace;">
+    {% for sig, desc in chart.functions %}
+    <tr>
+      <td style="padding:.35rem .6rem; color:#8f9bff; white-space:nowrap;">{{ sig }}</td>
+      <td style="padding:.35rem .6rem; color:#C6CBD1;">{{ desc }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="meta" style="margin-top:.8rem;">Examples:</p>
+  <p style="display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.4rem;">
+    {% for ex in chart.examples %}
+    <code style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:6px; padding:.25rem .6rem; font-size:.75rem;">{{ ex }}</code>
+    {% endfor %}
+  </p>
+</details>
+
+<p class="meta">A bar that is missing yields an empty result for any indicator touched by it; missing
+data is never treated as zero. Anything a formula produces is a derived display series, never a
+suggestion about future movement.</p>
+{% endblock %}
+{% block scripts %}
+<script src="assets/prices.js"></script>
+<script src="assets/tremor_math.js"></script>
+<script src="assets/tremor_charts.js"></script>
+<script>window.TREMOR_CONFIG = {{ chart_json | safe }};</script>
+{% endblock %}

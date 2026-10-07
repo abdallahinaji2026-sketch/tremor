@@ -1,0 +1,13 @@
+{% extends "_base.html.j2" %}
+{% block title %}Tremor — contact{% endblock %}
+{% block body %}
+<h1>Contact</h1>
+<p>Leave a note. This form posts to Formspree; no backend, no database, no auth.</p>
+<form action="https://formspree.io/f/REPLACE_ME" method="POST">
+  <label for="name">name</label><input id="name" name="name" required>
+  <label for="email">email</label><input id="email" name="email" type="email" required>
+  <label for="org">organization</label><input id="org" name="organization">
+  <label for="msg">message</label><textarea id="msg" name="message" rows="5"></textarea>
+  <button type="submit">Send</button>
+</form>
+{% endblock %}

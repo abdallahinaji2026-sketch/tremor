@@ -1,0 +1,41 @@
+{% extends "_base.html.j2" %}
+{% block title %}Tremor — charts{% endblock %}
+{% block body %}
+<h1>Chart tools</h1>
+<p>Static chart tools built from the curated daily price snapshot. Charts are rendered in the browser
+as framework-free SVG from data embedded at build time; nothing is fetched at runtime.</p>
+
+<div class="note">
+  <strong>Research output.</strong> Everything here derives from the price feed, which carries the
+  <code>{{ chart.license_class }}</code> license class under this repo's license rules. These pages are
+  excluded from shareable site builds and are for local research use only.
+</div>
+
+<div class="tool-grid">
+  <a class="card" href="gp.html">
+    <span class="code">GP</span>
+    <h3>Graph Price</h3>
+    <p>Plotter for customizable historical price charts and volume time series.</p>
+  </a>
+  <a class="card" href="comp.html">
+    <span class="code">COMP</span>
+    <h3>Comparative Return</h3>
+    <p>Normalizes and overlays multiple performance returns on a single comparison chart.</p>
+  </a>
+  <a class="card" href="g.html">
+    <span class="code">G</span>
+    <h3>Custom Chart Builder</h3>
+    <p>Tool for constructing custom technical charts, indicators, and proprietary visual formulas.</p>
+  </a>
+  <a class="card" href="gpo.html">
+    <span class="code">GPO</span>
+    <h3>Bar Chart Price</h3>
+    <p>Displays Open-High-Low-Close (OHLC) candlestick or bar charts for price series.</p>
+  </a>
+</div>
+
+<h2 style="margin-top: 2.4rem; font-size: .9rem;">Data</h2>
+<p class="meta">{{ chart.source }}</p>
+<p class="meta">Daily bars only (Monday-Friday sessions); bars missing from the feed stay empty and are
+never filled in or zeroed. Charts inherit the feed's {{ chart.license_class }} license class.</p>
+{% endblock %}

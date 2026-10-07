@@ -22,6 +22,96 @@ from tremor.schemas.common import (
 
 MAX_HOPS = 3
 
+TARGET_EVENT_ID = "red_sea_carrier_suspension_2023_12"
+
+
+def validate_exposure_edge_rows(
+    rows: list[dict[str, Any]],
+    *,
+    required_event_id: str = TARGET_EVENT_ID,
+) -> dict[str, list[str]]:
+    """Validate curated edge rows for the Red Sea carrier-suspension event.
+
+    Each row is checked against the ExposureEdge schema (evidence mandatory,
+    hop_count 1..3, valid channel/license), must reference `required_event_id`,
+    and the set must form at least one contiguous chain. Returns
+    {row_id: [problems]} for failing rows, plus a "_set" key for set-level
+    problems.
+    """
+    failures: dict[str, list[str]] = {}
+    parsed: list[ExposureEdge] = []
+    for row in rows:
+        rid = str(row.get("id", "<unnamed>"))
+        problems: list[str] = []
+        if str(row.get("event_id", "")) != required_event_id:
+            problems.append(f"edge belongs to {row.get('event_id')!r}, expected {required_event_id!r}")
+        try:
+            edge = ExposureEdge.model_validate({k: v for k, v in row.items() if k != "event_id"})
+        except ValueError as exc:
+            problems.append(str(exc))
+            edge = None
+        if not problems and edge is not None:
+            parsed.append(edge)
+        if problems:
+            failures[rid] = problems
+    # set-level: every hop chain must be contiguous somewhere, and total path <= MAX_HOPS
+    if parsed:
+        by_from: dict[str, list[ExposureEdge]] = {}
+        for edge in parsed:
+            by_from.setdefault(edge.from_ref, []).append(edge)
+        chains = 0
+        for edge in parsed:
+            depth = 1
+            frontier = [edge.to_ref]
+            while frontier and depth < MAX_HOPS:
+                nxt = frontier.pop()
+                if nxt in by_from:
+                    depth += 1
+                    frontier.extend(e.to_ref for e in by_from[nxt])
+                else:
+                    chains += 1
+        if chains == 0:
+            failures.setdefault("_set", []).append("edges do not form a contiguous chain ending at an instrument")
+
+    # evidence notes: every ref must resolve and carry the required fields
+    from pathlib import Path as _Path
+
+    import yaml as _yaml
+
+    for row in rows:
+        rid = str(row.get("id", "<unnamed>"))
+        ref = str(row.get("evidence_ref", ""))
+        if not ref:
+            failures.setdefault(rid, []).append("missing evidence_ref")
+            continue
+        p = _Path(ref)
+        if not p.exists():
+            failures.setdefault(rid, []).append(f"evidence_ref does not resolve: {ref}")
+            continue
+        try:
+            note = _yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        except Exception as exc:
+            failures.setdefault(rid, []).append(f"evidence note unreadable: {exc}")
+            continue
+        for f in ("url", "source_type", "publication_date", "license_class", "fetched_at", "page_title", "claim", "event_id", "known_at"):
+            if note.get(f) in (None, ""):
+                failures.setdefault(rid, []).append(f"evidence note missing {f}")
+        claim = str(note.get("claim", ""))
+        if claim.count(".") > 2 or '"' in claim:
+            failures.setdefault(rid, []).append("claim must be <=2 sentences and contain no double quotes")
+        if not note.get("license_class"):
+            failures.setdefault(rid, []).append("license_class unset")
+        try:
+            from datetime import datetime as _dt
+
+            pub = _dt.fromisoformat(str(note["publication_date"])).replace(tzinfo=__import__("datetime").UTC) if "T" not in str(note["publication_date"]) else _dt.fromisoformat(str(note["publication_date"]))
+            known = _dt.fromisoformat(str(note["known_at"]).replace("Z", "+00:00"))
+            if known < pub:
+                failures.setdefault(rid, []).append("known_at must be >= publication_date")
+        except (KeyError, ValueError) as exc:
+            failures.setdefault(rid, []).append(f"bad date handling: {exc}")
+    return failures
+
 
 class ExposureEdge(TremorModel, Bitemporal, Provenance, Correction):
     """A curated, evidence-backed directed edge in the exposure graph."""

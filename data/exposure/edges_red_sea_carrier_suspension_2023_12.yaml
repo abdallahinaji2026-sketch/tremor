@@ -1,0 +1,38 @@
+rows:
+  - id: edge_redsea_bno_001
+    event_id: red_sea_carrier_suspension_2023_12
+    from_ref: bab_el_mandeb
+    to_ref: BNO
+    channel: input_cost
+    hop_count: 1
+    evidence_ref: data/exposure/evidence_redsea_bno_001.yaml
+    evidence_strength: 0.2
+    license_class: research_only
+    source_ids: ["argus_redsea_2023_12_15"]
+    pipeline_run_id: manual-curation
+    valid_from: "2023-12-15T00:00:00Z"
+    known_at: "2023-12-15T00:00:00Z"
+
+pending_sources:
+  - ticker: ZIM
+    needed: in-scope primary source (SEC EDGAR 6-K or company release naming Red Sea route avoidance)
+  - ticker: FRO
+    needed: in-scope primary source
+  - ticker: STNG
+    needed: in-scope primary source
+  - ticker: DHT
+    needed: in-scope primary source
+  - ticker: INSW
+    needed: in-scope primary source
+  - ticker: TNK
+    needed: in-scope primary source
+  - ticker: BDRY
+    needed: in-scope primary source
+
+# Dropped edges (each recorded):
+# - bab_el_mandeb -> ZIM: no in-scope primary source fetched (ZIM advisory unreachable)
+# - bab_el_mandeb -> STNG/DHT/INSW/TNK/FRO: no in-scope primary source fetched
+# - bab_el_mandeb -> BDRY: no fetched source naming it
+# - bab_el_mandeb -> USO/XLE/XOP/ITA/GLD/TLT/SPY: no fetched source for those channels
+# - ZIM/BNO/GLD/TLT instrument-to-instrument edges: disallowed by edge-shape rule
+# - bab_el_mandeb -> BNO as strong: Argus says tankers had not yet avoided the route on 15/12/23

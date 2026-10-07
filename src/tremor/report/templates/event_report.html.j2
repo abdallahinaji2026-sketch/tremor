@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tremor research report — {{ r.event_id }}</title>
+  <style>
+    :root {
+      --bg-base: #050506; --accent: #5E6AD2; --fg: #EDEDEF; --fg-muted: #8A8F98;
+      --border: rgba(255,255,255,.08); --surface: rgba(255,255,255,.04);
+      --ok: #3ecf8e; --warn: #f5b84c;
+      --mono: ui-monospace, "Geist Mono", "Cascadia Code", Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: Inter, "Geist Sans", system-ui, sans-serif; margin: 3rem auto; max-width: 56rem; padding: 0 24px; color: var(--fg); background: var(--bg-base); line-height: 1.5; }
+    h1 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; background: linear-gradient(to bottom, #fff, rgba(255,255,255,.72)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: .4rem; }
+    h2 { font-weight: 600; margin-top: 2.2rem; color: var(--fg-muted); text-transform: uppercase; font-family: var(--mono); letter-spacing: .18em; font-size: .72rem; }
+    table { border-collapse: separate; border-spacing: 0; width: 100%; margin: .9rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    td, th { border-bottom: 1px solid var(--border); padding: .65rem .8rem; text-align: left; font-size: .88rem; }
+    tr:last-child td, tr:last-child th { border-bottom: none; }
+    th { background: rgba(255,255,255,.04); color: var(--fg-muted); font-family: var(--mono); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; }
+    .meta { color: var(--fg-muted); font-size: .82rem; font-family: var(--mono); }
+    .insufficient { color: var(--warn); }
+    .chip-ok { color: var(--ok); }
+    a { color: #8f9bff; }
+    p { margin: .4rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Event research report</h1>
+  <p class="meta">
+    event {{ r.event_id }} · {{ r.event_type }} / {{ r.subtype }} · chokepoint {{ r.chokepoint_id }}<br>
+    license {{ r.license_class }} · pipeline run {{ r.pipeline_run_id }}
+  </p>
+
+  <h2>Exposure paths (evidence-backed)</h2>
+  {% if r.exposures %}
+  <table>
+    <tr><th>instrument</th><th>channel</th><th>hops</th><th>path</th><th>evidence</th></tr>
+    {% for e in r.exposures %}
+    <tr>
+      <td>{{ e.instrument_id }}</td>
+      <td>{{ e.channel }}</td>
+      <td>{{ e.n_hops }}</td>
+      <td>{{ e.path | join(' → ') }}</td>
+      <td>{{ e.evidence_refs | join(', ') }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>No evidence-backed exposure paths.</p>{% endif %}
+
+  <h2>Analog events summary</h2>
+  <p class="meta">Medians by horizon are separate measured quantities, side by side. None of them is a forecast.</p>
+  {% if r.analogs %}
+  <table>
+    <tr><th>instrument</th><th>window</th><th>n</th><th>median CAR</th><th>IQR</th><th>up/down</th><th>median CAR 0+1</th><th>median CAR 0+5</th><th>median CAR 0+20</th></tr>
+    {% for a in r.analogs %}
+    <tr>
+      <td>{{ a.instrument_id }}</td>
+      <td>{{ a.window_label }}</td>
+      <td>{{ a.sample_size }}</td>
+      <td>{% if a.car_median is not none %}{{ '%+.2f%%' | format(a.car_median * 100) }}{% else %}insufficient data{% endif %}</td>
+      <td>{% if a.car_iqr_low is not none %}{{ '%+.2f%% / %+.2f%%' | format(a.car_iqr_low * 100, a.car_iqr_high * 100) }}{% else %}—{% endif %}</td>
+      <td>{% if a.up_fraction is not none %}{{ '%.0f%% / %.0f%%' | format(a.up_fraction * 100, a.down_fraction * 100) }}{% else %}—{% endif %}</td>
+      {% for label, med in a.car_medians_by_window %}
+      <td>{% if med is not none %}{{ '%+.2f%%' | format(med * 100) }}{% else %}—{% endif %}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="insufficient">Insufficient data: no analog group reaches the minimum sample size.</p>{% endif %}
+
+  <h2>Scores (severity and confidences are separate quantities)</h2>
+  {% if r.scores %}
+  <table>
+    <tr><th>instrument</th><th>{{ r.scores[0].severity_version }}</th><th>event_confidence ({{ r.scores[0].event_confidence_version }})</th><th>exposure_confidence ({{ r.scores[0].exposure_confidence_version }})</th><th>status</th></tr>
+    {% for s in r.scores %}
+    <tr>
+      <td>{{ s.instrument_id }}</td>
+      <td>{% if s.severity_value is not none %}{{ s.severity_value | int }} / 5{% else %}insufficient_data{% endif %}</td>
+      <td>{% if s.event_confidence_value is not none %}{{ '%.2f' | format(s.event_confidence_value) }}{% else %}insufficient_data{% endif %}</td>
+      <td>{% if s.exposure_confidence_value is not none %}{{ '%.2f' | format(s.exposure_confidence_value) }}{% else %}insufficient_data{% endif %}</td>
+      <td>{{ s.status }}{% if s.reason %}: {{ s.reason }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>No scores emitted for this event.</p>{% endif %}
+
+  <h2>How unusual was this move historically?</h2>
+  <p class="meta">Descriptive, historical only: the event CAR compared with same-size CARs measured on non-event dates for the same instrument. Not a probability of anything future.</p>
+  {% if r.placebos %}
+  <table>
+    <tr><th>instrument</th><th>window</th><th>percentile in non-event CARs</th><th>n</th><th>status</th></tr>
+    {% for p in r.placebos %}
+    <tr>
+      <td>{{ p.instrument_id }}</td>
+      <td>{{ p.window_label }}</td>
+      <td>{% if p.percentile is not none %}{{ '%.0f' | format(p.percentile) }}th of {{ p.n_placebos }}{% else %}—{% endif %}</td>
+      <td>{{ p.n_placebos }}</td>
+      <td>{{ p.status }}{% if p.reason %}: {{ p.reason }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if r.placebos | selectattr('status', 'equalto', 'ok') | list | map(attribute='n_placebos') | list | sum < 30 %}
+  <p class="insufficient">The placebo sample is small, so these comparisons are coarse.</p>
+  {% endif %}
+  {% else %}
+  <p class="insufficient">No placebo comparison was computed for this event.</p>
+  {% endif %}
+
+  {% if r.confound_notes %}
+  <h2>Confounders</h2>
+  <p>{{ r.confound_notes }}</p>
+  {% endif %}
+
+  <h2>Limits</h2>
+  <table>
+    {% if r.limits %}
+    <tr><td>Number of analog events considered</td><td>{{ r.limits.n_analog_events }}</td></tr>
+    <tr><td>Are those analog events independent?</td><td>{{ r.limits.independence }}</td></tr>
+    <tr><td>Independent analog groups</td><td>{% if r.limits.n_independent_analogs is not none %}{{ r.limits.n_independent_analogs }}{% else %}not recorded{% endif %}{% if r.limits.n_lacking_cluster %} ({{ r.limits.n_lacking_cluster }} events lack cluster_id){% endif %}</td></tr>
+    <tr><td>What analog CARs are</td><td>{{ r.limits.historical_note }}</td></tr>
+    <tr><td>Why the count is small</td><td>{{ r.limits.independence_note }}</td></tr>
+    {% else %}
+    <tr><td>Analog set</td><td>not computed for this report</td></tr>
+    {% endif %}
+  </table>
+
+  <h2>Data sources and license classes</h2>
+  <table>
+    <tr><th>source</th><th>license_class</th></tr>
+    {% for sid, cls in r.sources %}
+    <tr><td>{{ sid }}</td><td>{{ cls }}</td></tr>
+    {% else %}
+    <tr><td colspan="2">no sources recorded</td></tr>
+    {% endfor %}
+  </table>
+
+  <p class="meta">Impersonal, non-advisory research. No directives, sizes, or prices.</p>
+</body>
+</html>
