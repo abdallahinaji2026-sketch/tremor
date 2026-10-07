@@ -407,8 +407,11 @@
     var box = root.document.createElement("div");
     box.id = key;
     box.style.cssText = "position:absolute;top:8px;right:8px;background:rgba(10,10,12,.9);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;font:11px ui-monospace,monospace;color:#EDEDEF;display:none;max-width:60%;z-index:5;";
-    if (host.parentElement) host.parentElement.style.position = "relative";
-    host.parentElement.appendChild(box);
+    // Anchor the readout to the chart host (not the page column) so it stays
+    // glued to the chart being hovered. The host keeps its legend and readout
+    // across redraws; renderChart only replaces the <svg> child.
+    host.style.position = "relative";
+    host.appendChild(box);
     return {
       valueActor: function (idx, rows, dateLabel) {
         box.textContent = "";
