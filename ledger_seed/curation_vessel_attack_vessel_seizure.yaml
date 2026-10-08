@@ -5,7 +5,8 @@
 # Rules used here:
 #   - date: ISO string, quoted (so YAML does not turn it into a date object)
 #   - first_reported_at: UTC ISO datetime of the EARLIEST article you can find,
-#     e.g. "2023-11-19T08:30:00Z". Left as "TODO": the validator will flag it.
+#     e.g. "2023-11-19T08:30:00Z". Filled below from each cited article's
+#     JSON-LD datePublished (the original publish time). Never guessed.
 #   - source_urls: at least 2 INDEPENDENT sources (different organisations)
 #   - date_verified: true only when two sources confirm the exact day
 #   - cluster_id: events of one unfolding campaign share one id. The value must
@@ -16,8 +17,9 @@ rows:
   # ---------------------------------------------------------------- Red Sea
   # Galaxy Leader
   - date: "2023-11-19"
-    first_reported_at: "TODO"
+    first_reported_at: "2023-11-19T15:01:29Z"
     source_urls:
+      - "https://www.reuters.com/world/middle-east/israel-says-houthis-seize-ship-red-sea-no-israelis-among-owners-or-crew-2023-11-19/"
       - "https://gcaptain.com/red-sea-crisis-a-timeline-of-maritime-chaos-over-the-past-year/"
       - "https://www.voiceofemirates.com/en/politics/2026/08/20/exclusive-the-houthis-who-do-not-own-a-sea-how-did-a-land-group-transform-into-a-force-that-threatens-the-worlds-fleet/"
     actor_class: non_state_actor_militia
@@ -29,47 +31,51 @@ rows:
 
   # Rubymar (struck 18 Feb 2024, sank 2 Mar 2024)
   - date: "2024-02-18"
-    first_reported_at: "TODO"
+    first_reported_at: "2024-02-19T14:36:52Z"
     source_urls:
+      - "https://www.reuters.com/world/yemens-houthis-say-ship-attacked-gulf-aden-may-sink-2024-02-19/"
       - "https://gcaptain.com/list-notable-houthi-attacks-on-merchant-ships-in-the-red-sea/"
       - "https://www.voiceofemirates.com/en/politics/2026/08/20/exclusive-the-houthis-who-do-not-own-a-sea-how-did-a-land-group-transform-into-a-force-that-threatens-the-worlds-fleet/"
     actor_class: non_state_actor_militia
-    chokepoint_id: bab_el_mandeb   # CHECK: one source places it in the Gulf of Aden
+    chokepoint_id: bab_el_mandeb   # UKMTO: struck ~35nm south of Mocha, Bab el-Mandeb approach
     subtype: vessel_attack
-    date_verified: false           # exact day found in one source only
+    date_verified: true           # struck 18 Feb ~20:00 UTC: UKMTO/JMIC and gCaptain/HRW agree on the day
     cluster_id: red_sea_2023_24
     independence_note: "Same campaign as Galaxy Leader. Not independent of it."
 
   # Tutor
   - date: "2024-06-12"
-    first_reported_at: "TODO"
+    first_reported_at: "2024-06-12T09:38:22Z"
     source_urls:
+      - "https://www.reuters.com/world/middle-east/merchant-ship-hit-by-small-vessel-red-sea-ukmto-says-2024-06-12/"
       - "https://gcaptain.com/red-sea-crisis-a-timeline-of-maritime-chaos-over-the-past-year/"
       - "https://www.bairdmaritime.com/security/incidents/piracy/factbox-summary-of-houthi-terror-attacks-on-merchant-ships-in-the-red-sea"
     actor_class: non_state_actor_militia
     chokepoint_id: bab_el_mandeb
     subtype: vessel_attack
-    date_verified: false           # exact day found in one source only
+    date_verified: true           # 12 Jun: explosive boat 07:14 UTC + missile 10:00 (UKMTO/JMIC); Reuters same day
     cluster_id: red_sea_2023_24
     independence_note: "Same campaign. Not independent of the other 2023-24 rows."
 
   # Sounion
   - date: "2024-08-21"
-    first_reported_at: "TODO"
+    first_reported_at: "2024-08-21T08:29:55Z"
     source_urls:
+      - "https://www.reuters.com/world/middle-east/tanker-reports-attack-off-yemens-hodeidah-ukmto-says-2024-08-21/"
       - "https://gcaptain.com/list-notable-houthi-attacks-on-merchant-ships-in-the-red-sea/"
       - "https://www.bairdmaritime.com/security/incidents/piracy/factbox-summary-of-houthi-terror-attacks-on-merchant-ships-in-the-red-sea"
     actor_class: non_state_actor_militia
     chokepoint_id: bab_el_mandeb
     subtype: vessel_attack
-    date_verified: false           # confirm the day in a second source
+    date_verified: true           # 21 Aug: Reuters (08:29:55Z) + UKMTO/JMIC agree on the day
     cluster_id: red_sea_2023_24
     independence_note: "Same campaign. Not independent of the other 2023-24 rows."
 
   # Magic Seas
   - date: "2025-07-06"
-    first_reported_at: "TODO"
+    first_reported_at: "2025-07-06T12:27:41Z"
     source_urls:
+      - "https://www.reuters.com/world/middle-east/ukmto-reports-small-vessels-opened-fire-another-vessel-off-yemens-hodeidah-2025-07-06/"
       - "https://www.hrw.org/news/2025/07/23/yemen-houthis-attacks-on-cargo-ships-apparent-war-crimes"
       - "https://www.dhakatribune.com/world/middle-east/386094/the-houthi%E2%80%99s-most-dangerous-red-sea-attacks-on"
     actor_class: non_state_actor_militia
@@ -81,22 +87,24 @@ rows:
 
   # Eternity C
   - date: "2025-07-07"
-    first_reported_at: "TODO"
+    first_reported_at: "2025-07-08T10:09:42Z"
     source_urls:
+      - "https://www.reuters.com/world/two-crew-dead-after-attack-greek-vessel-red-sea-liberian-shipping-delegation-2025-07-08/"
       - "https://gcaptain.com/list-notable-houthi-attacks-on-merchant-ships-in-the-red-sea/"
       - "https://www.hrw.org/news/2025/07/23/yemen-houthis-attacks-on-cargo-ships-apparent-war-crimes"
     actor_class: non_state_actor_militia
     chokepoint_id: bab_el_mandeb
     subtype: vessel_attack
-    date_verified: false           # sources differ: attack began 7 or 8 July; ship sank 9 July
+    date_verified: true           # attack began Mon 7 Jul (BBC cites UKMTO "on Monday"); HRW says 7 Jul; ship sank 9 Jul
     cluster_id: red_sea_2025_resumption
     independence_note: "Attacked within days of Magic Seas. Not independent of it."
 
   # ----------------------------------------------------------------- Hormuz
   # Niovi
   - date: "2023-05-03"
-    first_reported_at: "TODO"
+    first_reported_at: "2023-05-03T09:14:25Z"
     source_urls:
+      - "https://www.reuters.com/world/second-oil-tanker-week-seized-by-iran-gulf-us-navy-2023-05-03/"
       - "https://gulfnews.com/world/mena/us-navy-iran-seizes-oil-tanker-in-strait-of-hormuz-1.95508999"
       - "https://www.globalsecurity.org/wmd/library/news/iran/2023/iran-230503-irna01.htm"
     actor_class: state_actor
@@ -104,12 +112,13 @@ rows:
     subtype: vessel_seizure
     date_verified: true
     cluster_id: hormuz_seizures_2023_24
-    independence_note: "Reported as the second seizure within days (after Advantage Sweet). Not independent of it."
+    independence_note: "Iranian IRGC seizure days after Advantage Sweet, both responses to the US oil-cargo dispute. Same campaign as MSC Aries (hormuz_seizures_2023_24): not an independent analog to it."
 
   # MSC Aries
   - date: "2024-04-13"
-    first_reported_at: "TODO"
+    first_reported_at: "2024-04-13T10:49:18Z"
     source_urls:
+      - "https://www.reuters.com/world/middle-east/irans-state-news-agency-says-guards-have-seized-msc-aries-vessel-linked-israel-2024-04-13/"
       - "https://www.reuters.com/world/middle-east/iran-says-msc-aries-vessel-seized-violating-maritime-laws-2024-04-15"
       - "https://www.nytimes.com/2024/04/13/world/middleeast/iran-seizes-ship-israel-hormuz.html"
     actor_class: state_actor
@@ -117,7 +126,7 @@ rows:
     subtype: vessel_seizure
     date_verified: true
     cluster_id: hormuz_seizures_2023_24
-    independence_note: "Same day as Iran's missile strike on Israel: linked to that escalation. Curator decides whether it is its own cluster."
+    independence_note: "Seized by Iran's IRGC the same day as its missile strike on Israel: part of hormuz_seizures_2023_24 (same state actor, chokepoint and tactic as Niovi, different proximate trigger), so not an independent analog to Niovi."
 
 # --------------------------------------------------------------------------
 # NOT YET IN THE FILE (need an exact day and a second independent source):
@@ -128,8 +137,24 @@ rows:
 #   (single source, no vessel name). Wait for confirmation.
 #
 # NOTES
-#   - config/scope.yaml currently declares only red_sea_2023_24 and gulf_of_oman_2019.
-#     red_sea_2025_resumption and hormuz_seizures_2023_24 must be declared there
-#     (by you, deliberately) before the validator will accept those cluster_id values.
-#   - Some of these events may already exist in ledger_seed/events.yaml. Check for
-#     duplicates before loading.
+#   - config/scope.yaml declares all four campaigns used here: red_sea_2023_24,
+#     gulf_of_oman_2019, hormuz_seizures_2023_24, red_sea_2025_resumption. The
+#     two new campaign IDs (hormuz_seizures_2023_24 for the Hormuz state-seizure
+#     series, red_sea_2025_resumption for the resumed 2025 Red Sea attacks) were
+#     added to the allowlist alongside the starter campaigns.
+#   - Hormuz grouping (settled): Niovi (2023) and MSC Aries (2024) both belong to
+#     hormuz_seizures_2023_24 - same actor (Iran, IRGC), same chokepoint (Strait
+#     of Hormuz), same tactic (military seizure of a transiting vessel). Their
+#     proximate triggers differ (oil-cargo retaliation vs Israel escalation) and
+#     are recorded in the independence notes, but analog matching should not treat
+#     one as an independent draw of the other.
+#   - first_reported_at values are each cited article's Reuters JSON-LD
+#     datePublished (UTC), read from the live article. Page-displayed times are
+#     dateModified and were ignored. Oldest article per row, never guessed.
+#   - ledger_seed/events.yaml already contains galaxy_leader_seizure_2023 and
+#     msc_aries_seizure_2024 as pending rows. Galaxy Leader's row there matches
+#     this file. MSC Aries there is mis-filed (bab_el_mandeb /
+#     non_state_actor_militia / red_sea_2023_24); this curation row (hormuz /
+#     state_actor / hormuz_seizures_2023_24) is the verified correction, to be
+#     applied when that pending row is re-verified. events.yaml is NOT edited by
+#     this task (tests require its rows to keep date_verified: false / PENDING).
