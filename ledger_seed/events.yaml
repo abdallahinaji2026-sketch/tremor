@@ -313,7 +313,7 @@ events:
     first_reported_precision: minute
     actor_class: state_actor
     title: Niovi seized by Iran in the Strait of Hormuz
-    vessels: []
+    vessels: [Niovi]
     campaign_id: hormuz_seizures_2023_24
     verification_status: verified
     date_verified: true
@@ -350,7 +350,7 @@ events:
     first_reported_precision: minute
     actor_class: non_state_actor_militia
     title: Rubymar struck in the Bab el-Mandeb and later sinks
-    vessels: []
+    vessels: [Rubymar]
     campaign_id: red_sea_2023_24
     verification_status: verified
     date_verified: true
@@ -394,7 +394,7 @@ events:
     first_reported_precision: minute
     actor_class: non_state_actor_militia
     title: Tutor attacked with an explosive boat in the Red Sea
-    vessels: []
+    vessels: [Tutor]
     campaign_id: red_sea_2023_24
     verification_status: verified
     date_verified: true
@@ -430,7 +430,7 @@ events:
     first_reported_precision: minute
     actor_class: non_state_actor_militia
     title: Sounion attacked and set ablaze in the Red Sea
-    vessels: []
+    vessels: [Sounion]
     campaign_id: red_sea_2023_24
     verification_status: verified
     date_verified: true
@@ -472,7 +472,7 @@ events:
     first_reported_precision: minute
     actor_class: non_state_actor_militia
     title: Magic Seas attacked by small craft off Yemen
-    vessels: []
+    vessels: [Magic Seas]
     campaign_id: red_sea_2025_resumption
     verification_status: verified
     date_verified: true
@@ -518,7 +518,7 @@ events:
     first_reported_precision: minute
     actor_class: non_state_actor_militia
     title: Eternity C attacked in the Red Sea; crew killed
-    vessels: []
+    vessels: [Eternity C]
     campaign_id: red_sea_2025_resumption
     verification_status: verified
     date_verified: true

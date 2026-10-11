@@ -8,8 +8,10 @@ Semantics
   * Curation owns: date, first_reported_at, first_reported_precision,
     source_urls, actor_class, chokepoint_id, subtype, date_verified,
     independence_note, cluster_id, campaign_id (optional), causally_linked_to,
-    confounded, confound_reason. Everything else on an existing ledger event is
-    never changed.
+    confounded, confound_reason and vessels. Everything else on an existing
+    ledger event is never changed. An omitted `vessels` key leaves the ledger's
+    list untouched; an explicit list (even []) is applied when the row updates
+    an existing event.
   * title/confound_notes are SEED-ON-CREATE: written only when an event is
     ADDed; on an existing event a difference is an INFO line, never a write.
   * cluster_id: unset->set is an UPDATE, equal is UNCHANGED, set to a
@@ -48,7 +50,7 @@ class MergeWriteError(ValueError):
 
 
 #: Fields the curation row drives on an existing event (when `--update-existing`).
-OWNED_SCALAR_FIELDS = frozenset(
+OWNED_FIELDS = frozenset(
     {
         "occurred_at",
         "occurred_at_precision",
@@ -63,6 +65,7 @@ OWNED_SCALAR_FIELDS = frozenset(
         "causally_linked_to",
         "confounded",
         "confound_reason",
+        "vessels",
     }
 )
 
@@ -101,7 +104,15 @@ def _scalar_yaml(value: Any) -> str:
         return "true" if value else "false"
     if value is None:
         return "null"
-    return yaml.safe_dump(value, allow_unicode=True).strip()
+    if isinstance(value, (list, tuple)):
+        # The ledger keeps short lists inline: `vessels: [Rubymar]`, `...: []`.
+        return yaml.safe_dump(list(value), default_flow_style=True, allow_unicode=True).strip()
+    text = yaml.safe_dump(value, allow_unicode=True).strip()
+    # A root-level plain scalar comes back with a `...` document-end marker
+    # ("verified\n..."); drop it so the value can be written back on one line.
+    if text.endswith("\n..."):
+        text = text[: -len("\n...")].rstrip()
+    return text
 
 
 def _parse_iso(value: str) -> datetime:
@@ -195,6 +206,7 @@ def _owned_values(row: dict[str, Any]) -> dict[str, Any]:
         "causally_linked_to": row.get("causally_linked_to"),
         "confounded": bool(row.get("confounded", False)),
         "confound_reason": row.get("confound_reason"),
+        "vessels": tuple(row.get("vessels") or ()),
     }
 
 
@@ -213,6 +225,7 @@ def _owned_values_event(event: LedgerEvent) -> dict[str, Any]:
         "causally_linked_to": event.causally_linked_to,
         "confounded": event.confounded,
         "confound_reason": event.confound_reason,
+        "vessels": tuple(event.vessels),
     }
 
 
@@ -273,7 +286,11 @@ def plan_merge(
             updates: dict[str, Any] = {}
             info: list[str] = []
 
-            for fld in sorted(OWNED_SCALAR_FIELDS):
+            for fld in sorted(OWNED_FIELDS):
+                if fld == "vessels" and "vessels" not in row:
+                    # An omitted `vessels` means "leave the ledger's list alone";
+                    # only an explicit list (even an empty one) is applied.
+                    continue
                 if wanted[fld] != have[fld]:
                     diffs.append(f"{fld}: ledger={have[fld]!r} curation={wanted[fld]!r}")
                     updates[fld] = wanted[fld]
@@ -305,6 +322,18 @@ def plan_merge(
                 ledger_value = getattr(existing, fld, "") or ""
                 if curation_value and curation_value != ledger_value:
                     info.append(f"'{fld}' differs but is seed-on-create on {event_id}; ledger value kept")
+
+            # `verification_status` is never curated directly: it follows
+            # `date_verified`, so an event can never read `date_verified: true`
+            # while still being `pending`. A `rejected` status is left alone.
+            if "date_verified" in updates and existing.verification_status.value != "rejected":
+                desired_status = "verified" if updates["date_verified"] else "pending"
+                if desired_status != existing.verification_status.value:
+                    diffs.append(
+                        f"verification_status: ledger={existing.verification_status.value!r} "
+                        f"curation={desired_status!r} (follows date_verified)"
+                    )
+                    updates["verification_status"] = desired_status
 
             plans.append(
                 RowPlan(

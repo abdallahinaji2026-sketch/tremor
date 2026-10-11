@@ -336,6 +336,79 @@ def test_seed_on_create_difference_is_info_not_update(tmp_path: Path) -> None:
     assert "title" not in plan.rows[0].updates
 
 
+def test_vessels_difference_is_an_update(tmp_path: Path) -> None:
+    path = _write_ledger(tmp_path, [_event(id="test_attack_2024", vessels=["Old Name"])])
+    plan = _plan([_row(vessels=["New Name"])], tmp_path)
+    assert plan.rows[0].outcome == "UPDATE"
+    assert plan.rows[0].updates["vessels"] == ("New Name",)
+
+
+def test_omitted_vessels_leaves_the_ledger_list_alone(tmp_path: Path) -> None:
+    """No `vessels` key in the row must never blank an existing list."""
+    path = _write_ledger(tmp_path, [_event(id="test_attack_2024", vessels=["Hand Written"])])
+    row = _row(id="test_attack_2024")
+    assert "vessels" not in row
+    plan = _plan([row], tmp_path)
+    assert plan.rows[0].outcome == "UNCHANGED"
+    assert "vessels" not in plan.rows[0].updates
+
+
+def test_explicit_empty_vessels_clears_the_list(tmp_path: Path) -> None:
+    path = _write_ledger(tmp_path, [_event(id="test_attack_2024", vessels=["Hand Written"])])
+    plan = _plan([_row(vessels=[])], tmp_path)
+    assert plan.rows[0].outcome == "UPDATE"
+    assert plan.rows[0].updates["vessels"] == ()
+
+
+def test_vessels_update_is_written_inline_and_preserves_the_file(tmp_path: Path) -> None:
+    path = _write_ledger(tmp_path, [_event(id="test_attack_2024", vessels=["Old Name"])])
+    plan = plan_merge(
+        [_row(vessels=["Front Altair", "Kokuka Courageous"])],
+        path,
+        registry=_registry(),
+        cache=_cache(),
+    )
+    apply_merge(plan, path, update_existing=True)
+    text = path.read_text(encoding="utf-8")
+    assert "vessels: [Front Altair, Kokuka Courageous]" in text
+    reloaded = {e.id: e for e in load_ledger(path).events}
+    assert reloaded["test_attack_2024"].vessels == ("Front Altair", "Kokuka Courageous")
+
+
+def test_date_verified_flip_also_flips_verification_status(tmp_path: Path) -> None:
+    path = _write_ledger(
+        tmp_path,
+        [_event(id="test_attack_2024", date_verified=False, verification_status="pending")],
+    )
+    plan = _plan([_row(date_verified=True)], tmp_path)
+    assert plan.rows[0].outcome == "UPDATE"
+    assert plan.rows[0].updates["date_verified"] is True
+    assert plan.rows[0].updates["verification_status"] == "verified"
+
+
+def test_rejected_status_is_not_resurrected_by_date_verified(tmp_path: Path) -> None:
+    path = _write_ledger(
+        tmp_path,
+        [_event(id="test_attack_2024", date_verified=False, verification_status="rejected")],
+    )
+    plan = _plan([_row(date_verified=True)], tmp_path)
+    assert "verification_status" not in plan.rows[0].updates
+
+
+def test_date_verified_update_writes_both_lines(tmp_path: Path) -> None:
+    path = _write_ledger(
+        tmp_path,
+        [_event(id="test_attack_2024", date_verified=False, verification_status="pending")],
+    )
+    apply_merge(_plan([_row(date_verified=True)], tmp_path), path, update_existing=True)
+    text = path.read_text(encoding="utf-8")
+    assert "date_verified: true" in text
+    assert "verification_status: verified" in text
+    reloaded = {e.id: e for e in load_ledger(path).events}
+    assert reloaded["test_attack_2024"].date_verified is True
+    assert reloaded["test_attack_2024"].verification_status.value == "verified"
+
+
 def test_rows_are_ordered_by_occurred_at_then_id(tmp_path: Path) -> None:
     path = _write_ledger(tmp_path, [_event()])
     rows = [

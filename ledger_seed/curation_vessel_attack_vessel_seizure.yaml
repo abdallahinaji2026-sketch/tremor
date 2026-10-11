@@ -24,6 +24,7 @@ rows:
     first_reported_at: "2023-11-19T14:15:00Z"   # UKMTO Warning 002/NOV/2023: Issued 19 NOV 23 1415 UTC
     first_reported_precision: minute
     title: "Galaxy Leader seized by Houthi forces"
+    vessels: [Galaxy Leader]
     confound_notes: >-
       Opens the red_sea_2023_24 campaign; same cluster as Rubymar, Tutor and
       Sounion, so related and not an independent draw.
@@ -45,6 +46,7 @@ rows:
     first_reported_at: "2024-02-18T21:29:00Z"   # UKMTO Warning Incident 032 Update 001: Issued 18 Feb 2024 2129 UTC
     first_reported_precision: minute
     title: "Rubymar struck in the Bab el-Mandeb and later sinks"
+    vessels: [Rubymar]
     confound_notes: >-
       Inside the red_sea_2023_24 campaign, about three months after Galaxy
       Leader and with the same actor and chokepoint: related, not an
@@ -67,6 +69,7 @@ rows:
     first_reported_at: "2024-06-12T09:38:22Z"
     first_reported_precision: minute
     title: "Tutor attacked with an explosive boat in the Red Sea"
+    vessels: [Tutor]
     confound_notes: >-
       Same campaign (red_sea_2023_24) and actor as the other 2023-24 Red Sea
       rows; related, not an independent draw.
@@ -87,6 +90,7 @@ rows:
     first_reported_at: "2024-08-21T07:40:00Z"   # UKMTO Warning Incident 110 Update 001: Issued 21 Aug 2024 0740 UTC
     first_reported_precision: minute
     title: "Sounion attacked and set ablaze in the Red Sea"
+    vessels: [Sounion]
     confound_notes: >-
       Same campaign (red_sea_2023_24) and actor as the other 2023-24 Red Sea
       rows; related, not an independent draw.
@@ -108,6 +112,7 @@ rows:
     first_reported_at: "2025-07-06T11:25:00Z"   # UKMTO Warning 026-25: Report Time 1125 UTC 06 Jul 2025
     first_reported_precision: minute
     title: "Magic Seas attacked by small craft off Yemen"
+    vessels: [Magic Seas]
     confound_notes: >-
       Attacked one day before Eternity C; both are in red_sea_2025_resumption
       and fall inside the same confound window, so they are not independent.
@@ -133,6 +138,7 @@ rows:
     first_reported_at: "2025-07-07T16:34:00Z"   # UKMTO Warning 027-25: Report Time 1634 UTC 07 Jul 2025
     first_reported_precision: minute
     title: "Eternity C attacked in the Red Sea; crew killed"
+    vessels: [Eternity C]
     confound_notes: >-
       Attacked one day after Magic Seas; both are in red_sea_2025_resumption
       and fall inside the same confound window, so they are not independent.
@@ -159,6 +165,7 @@ rows:
     first_reported_at: "2023-05-03T09:14:25Z"
     first_reported_precision: minute
     title: "Niovi seized by Iran in the Strait of Hormuz"
+    vessels: [Niovi]
     confound_notes: >-
       Part of hormuz_seizures_2023_24 (Iran, IRGC, Strait of Hormuz), the same
       campaign as MSC Aries; related, not an independent analog.
@@ -179,6 +186,7 @@ rows:
     first_reported_at: "2024-04-13T07:45:00Z"   # UKMTO Warning Incident 063: Issued 13 Apr 2024 0745 UTC
     first_reported_precision: minute
     title: "MSC Aries seized by Iran in the Strait of Hormuz"
+    vessels: [MSC Aries]
     confound_notes: >-
       Same campaign as Niovi (hormuz_seizures_2023_24, same state actor and
       chokepoint but a different proximate trigger); related, not an
