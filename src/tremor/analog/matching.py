@@ -78,7 +78,7 @@ def match_analogs(
     event_id: str,
     target_features: AnalogFeatures,
     target_first_reported_at: datetime,
-    candidates: Iterable[tuple[str, AnalogFeatures, datetime, LicenseClass]],
+    candidates: Iterable[tuple[str, AnalogFeatures, datetime, LicenseClass] | tuple[str, AnalogFeatures, datetime, LicenseClass, bool]],
     pipeline_run_id: str,
     source_ids: Sequence[str],
     now: datetime,
@@ -86,6 +86,7 @@ def match_analogs(
     target_cluster_id: str | None = None,
     cluster_of: dict[str, str | None] | None = None,
     exclude_same_cluster: bool = True,
+    exclude_confounded: bool = True,
 ) -> AnalogSet:
     """Rank strictly-prior candidates by similarity; enforce the n>=5 floor.
 
@@ -96,8 +97,15 @@ def match_analogs(
     """
     cluster_of = cluster_of or {}
     links: list[AnalogLink] = []
-    for analog_id, features, first_reported_at, license_class in candidates:
+    for c in candidates:
+        if len(c) >= 5:
+            analog_id, features, first_reported_at, license_class, confounded_cand = c
+        else:
+            analog_id, features, first_reported_at, license_class = c  # type: ignore[misc]
+            confounded_cand = False
         if analog_id == event_id:
+            continue
+        if exclude_confounded and confounded_cand:
             continue
         try:
             check_analog_eligibility(

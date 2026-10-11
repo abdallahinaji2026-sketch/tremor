@@ -117,6 +117,7 @@ def _match_all_analogs(events: Sequence[LedgerEvent], *, run_id: str, now: datet
             ),
             other.first_reported_at,
             other.license_class,
+            getattr(other, 'confounded', False),
         )
         for other in events
     ]

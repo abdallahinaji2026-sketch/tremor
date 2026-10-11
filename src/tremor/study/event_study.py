@@ -153,7 +153,8 @@ class StudyResult:
     n_estimation_obs: int
     windows: tuple[EventWindowResult, ...]
     confounded: bool
-    confound_notes: str | None
+    confound_notes: str | None = None
+    confound_reason: str | None = None
 
     def car(self, label: str) -> float | None:
         for window in self.windows:
@@ -284,6 +285,7 @@ def study_pair(
         n_estimation_obs=model.n_obs,
         windows=tuple(results),
         confounded=confounded,
+        confound_reason=confounding.note(day0) if confounding else None,
         confound_notes=confounding.note(day0) if confounding else None,
     )
 
