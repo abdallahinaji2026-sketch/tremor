@@ -7,6 +7,8 @@ Commands:
   license check    -- show a derived license class for a set of inputs
   publish dry-run  -- demonstrate the publish gate refusing non-commercial_ok rows
   ledger show      -- list curated ledger events and verification status
+  curation merge   -- fold validated curation rows into events.yaml (offline, dry-run default)
+  curation enrich  -- fetch source metadata into the sources cache (network; dry-run default)
   prices fetch     -- fetch daily bars to data/curated/prices.csv (research_only)
   study run        -- run the event study over a price CSV
   site build       -- render the static site into site/ (chart pages when not shareable)
@@ -87,6 +89,60 @@ def _cmd_ledger_show(args: argparse.Namespace) -> int:  # noqa: ARG001
     if Path(REJECTS_PATH).exists():
         rejects = json.loads(Path(REJECTS_PATH).read_text(encoding="utf-8"))
     print(ledger_summary(load_gated_events(), rejects=rejects))
+    return 0
+
+
+def _curation_files(override: Sequence[str] | None) -> list[Path]:
+    from pathlib import Path
+
+    if override:
+        return [Path(p) for p in override]
+    return sorted(Path("ledger_seed").glob("curation_*.yaml"))
+
+
+def _cmd_curation_merge(args: argparse.Namespace) -> int:
+    """Fold validated curation rows into events.yaml. Offline; dry-run by default."""
+    from tremor.ledger.loader import LEDGER_PATH
+    from tremor.ledger.merge import apply_merge, describe, plan_merge
+    from tremor.ledger.models import load_curation_template
+
+    if args.update_existing and not args.apply:
+        print("--update-existing requires --apply", file=sys.stderr)
+        return 2
+    files = _curation_files(args.curation)
+    rows = []
+    for path in files:
+        rows.extend(load_curation_template(path))
+    plan = plan_merge(rows, args.ledger or LEDGER_PATH)
+    print(describe(plan))
+    if plan.blocked:
+        print(
+            "\nmerge refused: blocked rows present (REJECT/CONFLICT/POSSIBLE_DUPLICATE); "
+            "nothing is written (atomic). Fix them, then re-run.",
+            file=sys.stderr,
+        )
+        return 2
+    if not args.apply:
+        print(
+            "\ndry-run: nothing written. Re-run with --apply to write ADDs, "
+            "--apply --update-existing to also write UPDATEs."
+        )
+        return 0
+    added, updated = apply_merge(plan, args.ledger or LEDGER_PATH, update_existing=args.update_existing)
+    edited = f", {updated} UPDATE(s)" if args.update_existing and updated else ""
+    print(f"\nwrote {added} ADD(s){edited} to {args.ledger or LEDGER_PATH}")
+    return 0
+
+
+def _cmd_curation_enrich(args: argparse.Namespace) -> int:
+    """Fetch source metadata into the cache. Network; dry-run by default."""
+    from tremor.ledger.enrich import report, run_enrich
+
+    files = _curation_files(args.curation)
+    results = run_enrich(files, apply=args.apply, timeout=args.timeout, limit=args.limit)
+    print(report(results))
+    if not args.apply:
+        print("\ndry-run: ledger_seed/sources_cache.yaml not written. Re-run with --apply to write it.")
     return 0
 
 
@@ -202,6 +258,21 @@ def build_parser() -> argparse.ArgumentParser:
     led_sub = led_p.add_subparsers(dest="cmd", required=True)
     led_show = led_sub.add_parser("show", help="list ledger events and verification status")
     led_show.set_defaults(func=_cmd_ledger_show)
+
+    cur_p = sub.add_parser("curation", help="curation drafts (merge is offline, enrich fetches)")
+    cur_sub = cur_p.add_subparsers(dest="cmd", required=True)
+    cur_merge = cur_sub.add_parser("merge", help="fold validated curation rows into events.yaml (file to file, offline)")
+    cur_merge.add_argument("--curation", action="append", default=None, help="curation file; repeatable; defaults to ledger_seed/curation_*.yaml")
+    cur_merge.add_argument("--ledger", default=None, help="ledger file to merge into (default ledger_seed/events.yaml)")
+    cur_merge.add_argument("--apply", action="store_true", help="write ADDs")
+    cur_merge.add_argument("--update-existing", action="store_true", help="with --apply, also write UPDATEs to curation-owned fields")
+    cur_merge.set_defaults(func=_cmd_curation_merge)
+    cur_enrich = cur_sub.add_parser("enrich", help="fetch source metadata into sources_cache.yaml (network; dry-run default)")
+    cur_enrich.add_argument("--curation", action="append", default=None, help="curation file; repeatable; defaults to ledger_seed/curation_*.yaml")
+    cur_enrich.add_argument("--timeout", type=int, default=20, help="per-request timeout in seconds")
+    cur_enrich.add_argument("--limit", type=int, default=None, help="cap fetch attempts per run")
+    cur_enrich.add_argument("--apply", action="store_true", help="write ledger_seed/sources_cache.yaml")
+    cur_enrich.set_defaults(func=_cmd_curation_enrich)
 
     prices_p = sub.add_parser("prices", help="price ingestion")
     prices_sub = prices_p.add_subparsers(dest="cmd", required=True)

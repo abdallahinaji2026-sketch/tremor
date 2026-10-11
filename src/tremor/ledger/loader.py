@@ -18,6 +18,7 @@ from typing import Any
 
 from tremor.config.scope import Scope, get_scope
 from tremor.ledger.models import (
+    BEACHHEAD_SUBTYPES,
     LedgerEvent,
     load_ledger,
     load_sanity_cases,
@@ -169,6 +170,29 @@ def to_source_rows(
     return rows
 
 
+def find_campaign_without_cluster(events: Iterable[LedgerEvent]) -> list[str]:
+    """Events that name a campaign but carry no cluster_id.
+
+    A cluster is one unfolding situation inside a campaign (see gate_ledger_event).
+    A campaign event with no cluster_id cannot be grouped for independence, and the
+    report build hard-fails on a beachhead subtype (vessel_attack/vessel_seizure)
+    in that state. cluster_id is explicit, never derived here.
+    """
+    return [e.id for e in events if e.campaign_id and not e.cluster_id]
+
+
+def assert_beachhead_has_cluster(events: Iterable[LedgerEvent]) -> list[str]:
+    """Return beachhead events that have a campaign but no cluster_id (build-blocks).
+
+    The report pipeline calls this and raises when it returns a non-empty list.
+    """
+    return [
+        e.id
+        for e in events
+        if e.campaign_id and not e.cluster_id and e.subtype in BEACHHEAD_SUBTYPES
+    ]
+
+
 def ledger_summary(events: list[LedgerEvent], rejects: Sequence[dict[str, Any]] | None = None) -> str:
     """Human-readable ledger state, for the CLI."""
     lines = [f"ledger events: {len(events)}"]
@@ -176,6 +200,9 @@ def ledger_summary(events: list[LedgerEvent], rejects: Sequence[dict[str, Any]] 
     lines.append(f"  unverified dates : {len(unverified)} of {len(events)}")
     if rejects is not None:
         lines.append(f"  rejected rows    : {len(rejects)} (future-dated, known_at < valid_from)")
+    no_cluster = find_campaign_without_cluster(events)
+    if no_cluster:
+        lines.append(f"  campaign without cluster_id: {', '.join(no_cluster)}")
     for event in events:
         flag = "UNVERIFIED" if not event.date_verified else "verified"
         campaign = f" campaign={event.campaign_id}" if event.campaign_id else ""
@@ -187,9 +214,12 @@ def ledger_summary(events: list[LedgerEvent], rejects: Sequence[dict[str, Any]] 
 
 
 __all__ = [
+    "BEACHHEAD_SUBTYPES",
     "LEDGER_PATH",
     "REJECTS_PATH",
     "LedgerValidationError",
+    "assert_beachhead_has_cluster",
+    "find_campaign_without_cluster",
     "gate_ledger_event",
     "ledger_summary",
     "load_gated_events",

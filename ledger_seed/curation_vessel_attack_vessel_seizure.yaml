@@ -19,8 +19,14 @@
 rows:
   # ---------------------------------------------------------------- Red Sea
   # Galaxy Leader
-  - date: "2023-11-19"
+  - id: galaxy_leader_seizure_2023
+    date: "2023-11-19"
     first_reported_at: "2023-11-19T14:15:00Z"   # UKMTO Warning 002/NOV/2023: Issued 19 NOV 23 1415 UTC
+    first_reported_precision: minute
+    title: "Galaxy Leader seized by Houthi forces"
+    confound_notes: >-
+      Opens the red_sea_2023_24 campaign; same cluster as Rubymar, Tutor and
+      Sounion, so related and not an independent draw.
     source_urls:
       - "https://www.ukmto.org/-/media/ukmto/warnings/indian-ocean/2023/nov/ukmto-warning-002-nov-23.pdf"
       - "https://www.reuters.com/world/middle-east/israel-says-houthis-seize-ship-red-sea-no-israelis-among-owners-or-crew-2023-11-19/"
@@ -34,8 +40,15 @@ rows:
     independence_note: "Start of the 2023-24 campaign. Same cluster as Rubymar, Tutor and Sounion."
 
   # Rubymar (struck 18 Feb 2024, sank 2 Mar 2024)
-  - date: "2024-02-18"
+  - id: rubymar_attack_2024
+    date: "2024-02-18"
     first_reported_at: "2024-02-18T21:29:00Z"   # UKMTO Warning Incident 032 Update 001: Issued 18 Feb 2024 2129 UTC
+    first_reported_precision: minute
+    title: "Rubymar struck in the Bab el-Mandeb and later sinks"
+    confound_notes: >-
+      Inside the red_sea_2023_24 campaign, about three months after Galaxy
+      Leader and with the same actor and chokepoint: related, not an
+      independent draw.
     source_urls:
       - "https://www.ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/feb/20240218-ukmto-warning-incident-032-update-001.pdf"
       - "https://www.reuters.com/world/yemens-houthis-say-ship-attacked-gulf-aden-may-sink-2024-02-19/"
@@ -49,8 +62,14 @@ rows:
     independence_note: "Same campaign as Galaxy Leader. Not independent of it."
 
   # Tutor
-  - date: "2024-06-12"
+  - id: tutor_attack_2024
+    date: "2024-06-12"
     first_reported_at: "2024-06-12T09:38:22Z"
+    first_reported_precision: minute
+    title: "Tutor attacked with an explosive boat in the Red Sea"
+    confound_notes: >-
+      Same campaign (red_sea_2023_24) and actor as the other 2023-24 Red Sea
+      rows; related, not an independent draw.
     source_urls:
       - "https://www.reuters.com/world/middle-east/merchant-ship-hit-by-small-vessel-red-sea-ukmto-says-2024-06-12/"
       - "https://gcaptain.com/red-sea-crisis-a-timeline-of-maritime-chaos-over-the-past-year/"
@@ -63,8 +82,14 @@ rows:
     independence_note: "Same campaign. Not independent of the other 2023-24 rows."
 
   # Sounion
-  - date: "2024-08-21"
+  - id: sounion_attack_2024
+    date: "2024-08-21"
     first_reported_at: "2024-08-21T07:40:00Z"   # UKMTO Warning Incident 110 Update 001: Issued 21 Aug 2024 0740 UTC
+    first_reported_precision: minute
+    title: "Sounion attacked and set ablaze in the Red Sea"
+    confound_notes: >-
+      Same campaign (red_sea_2023_24) and actor as the other 2023-24 Red Sea
+      rows; related, not an independent draw.
     source_urls:
       - "https://www.ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/aug/20240821-incident-110-warning---attack---update-001.pdf"
       - "https://www.reuters.com/world/middle-east/tanker-reports-attack-off-yemens-hodeidah-ukmto-says-2024-08-21/"
@@ -78,8 +103,14 @@ rows:
     independence_note: "Same campaign. Not independent of the other 2023-24 rows."
 
   # Magic Seas
-  - date: "2025-07-06"
+  - id: magic_seas_attack_2025
+    date: "2025-07-06"
     first_reported_at: "2025-07-06T11:25:00Z"   # UKMTO Warning 026-25: Report Time 1125 UTC 06 Jul 2025
+    first_reported_precision: minute
+    title: "Magic Seas attacked by small craft off Yemen"
+    confound_notes: >-
+      Attacked one day before Eternity C; both are in red_sea_2025_resumption
+      and fall inside the same confound window, so they are not independent.
     source_urls:
       - "https://www.ukmto.org/-/media/ukmto/products/20250706-ukmto_warning_incident_026-25-oshmg-uo.pdf"
       - "https://www.reuters.com/world/middle-east/ukmto-reports-small-vessels-opened-fire-another-vessel-off-yemens-hodeidah-2025-07-06/"
@@ -97,8 +128,14 @@ rows:
     independence_note: "Campaign resumed after a pause of about six months. Same cluster as Eternity C."
 
   # Eternity C
-  - date: "2025-07-07"
+  - id: eternity_c_attack_2025
+    date: "2025-07-07"
     first_reported_at: "2025-07-07T16:34:00Z"   # UKMTO Warning 027-25: Report Time 1634 UTC 07 Jul 2025
+    first_reported_precision: minute
+    title: "Eternity C attacked in the Red Sea; crew killed"
+    confound_notes: >-
+      Attacked one day after Magic Seas; both are in red_sea_2025_resumption
+      and fall inside the same confound window, so they are not independent.
     source_urls:
       - "https://www.ukmto.org/-/media/ukmto/products/20250707-ukmto_warning_incident_027-25-oshmg-uo.pdf"
       - "https://www.reuters.com/world/two-crew-dead-after-attack-greek-vessel-red-sea-liberian-shipping-delegation-2025-07-08/"
@@ -117,8 +154,14 @@ rows:
 
   # ----------------------------------------------------------------- Hormuz
   # Niovi
-  - date: "2023-05-03"
+  - id: niovi_seizure_2023
+    date: "2023-05-03"
     first_reported_at: "2023-05-03T09:14:25Z"
+    first_reported_precision: minute
+    title: "Niovi seized by Iran in the Strait of Hormuz"
+    confound_notes: >-
+      Part of hormuz_seizures_2023_24 (Iran, IRGC, Strait of Hormuz), the same
+      campaign as MSC Aries; related, not an independent analog.
     source_urls:
       - "https://www.reuters.com/world/second-oil-tanker-week-seized-by-iran-gulf-us-navy-2023-05-03/"
       - "https://gulfnews.com/world/mena/us-navy-iran-seizes-oil-tanker-in-strait-of-hormuz-1.95508999"
@@ -131,8 +174,15 @@ rows:
     independence_note: "Iranian IRGC seizure days after Advantage Sweet, both responses to the US oil-cargo dispute. Same campaign as MSC Aries (hormuz_seizures_2023_24): not an independent analog to it."
 
   # MSC Aries
-  - date: "2024-04-13"
+  - id: msc_aries_seizure_2024
+    date: "2024-04-13"
     first_reported_at: "2024-04-13T07:45:00Z"   # UKMTO Warning Incident 063: Issued 13 Apr 2024 0745 UTC
+    first_reported_precision: minute
+    title: "MSC Aries seized by Iran in the Strait of Hormuz"
+    confound_notes: >-
+      Same campaign as Niovi (hormuz_seizures_2023_24, same state actor and
+      chokepoint but a different proximate trigger); related, not an
+      independent analog.
     source_urls:
       - "https://www.ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/apr/ukmto-warning-incident-063-boarding.pdf"
       - "https://www.reuters.com/world/middle-east/irans-state-news-agency-says-guards-have-seized-msc-aries-vessel-linked-israel-2024-04-13/"
@@ -142,6 +192,10 @@ rows:
     chokepoint_id: hormuz
     subtype: vessel_seizure
     date_verified: true
+    confounded: true
+    confound_reason: >-
+      Seized on the same day as Iran's drone-and-missile strike on Israel
+      (13 Apr 2024), an overlapping event inside the confound radius.
     cluster_id: hormuz_seizures_2023_24
     independence_note: "Seized by Iran's IRGC the same day as its missile strike on Israel: part of hormuz_seizures_2023_24 (same state actor, chokepoint and tactic as Niovi, different proximate trigger), so not an independent analog to Niovi."
 

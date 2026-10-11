@@ -198,8 +198,9 @@ def test_build_reports_materializes_stats_and_writes_gated_pages(
     assert all(r[7] == "research_only" for r in rows)
     # median/IQR are computed where the sample allows, NULLs where it does not
     assert any(r[4] is not None for r in rows)
-    # n_independent stays NULL ("not recorded") while no analog carries a cluster
-    assert all(r[3] is None for r in rows)
+    # n_independent is computed from distinct cluster_ids now that the seed
+    # events carry cluster_id (it stays NULL only for an event with no analogs)
+    assert any(r[3] is not None for r in rows)
 
     again = build_reports(out_dir=tmp_path, con=con, pipeline_run_id="v2-test-run", now=NOW)
     assert again.analog_stats_rows_written == 0  # idempotent on the natural key

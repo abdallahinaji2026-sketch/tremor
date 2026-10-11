@@ -61,6 +61,7 @@ events:
     title: Attacks on tankers in the Gulf of Oman
     vessels: [Stena Impero, Maran Pacific, Nordic Defender]
     campaign_id: gulf_of_oman_2019
+    cluster_id: gulf_of_oman_2019
     verification_status: pending
     date_verified: false
     confound_notes: >-
@@ -92,6 +93,7 @@ events:
     title: Stena Impero seized in the Gulf
     vessels: [Stena Impero]
     campaign_id: gulf_of_oman_2019
+    cluster_id: gulf_of_oman_2019
     verification_status: pending
     date_verified: false
     confound_notes: >-
@@ -156,6 +158,7 @@ events:
     title: Galaxy Leader seized by Houthi forces
     vessels: [Galaxy Leader]
     campaign_id: red_sea_2023_24
+    cluster_id: red_sea_2023_24
     verification_status: verified
     date_verified: true
     confound_notes: >-
@@ -200,6 +203,7 @@ events:
     title: Container carriers suspend Red Sea transits
     vessels: []
     campaign_id: red_sea_2023_24
+    cluster_id: red_sea_2023_24
     verification_status: pending
     date_verified: false
     confound_notes: >-
@@ -233,6 +237,7 @@ events:
     title: US and UK airstrikes on Houthi positions
     vessels: []
     campaign_id: red_sea_2023_24
+    cluster_id: red_sea_2023_24
     verification_status: pending
     date_verified: false
     confound_notes: >-
@@ -265,6 +270,7 @@ events:
     title: MSC Aries seized by Iran in the Strait of Hormuz
     vessels: [MSC Aries]
     campaign_id: hormuz_seizures_2023_24
+    cluster_id: hormuz_seizures_2023_24
     verification_status: verified
     date_verified: true
     confounded: true
@@ -296,6 +302,257 @@ events:
         url: null
         license_class: research_only
         retrieved_at: 2024-04-13T00:00:00Z
+
+  - id: niovi_seizure_2023
+    event_type: chokepoint_disruption
+    subtype: vessel_seizure
+    chokepoint_id: hormuz
+    occurred_at: '2023-05-03T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2023-05-03T09:14:25Z'
+    first_reported_precision: minute
+    actor_class: state_actor
+    title: Niovi seized by Iran in the Strait of Hormuz
+    vessels: []
+    campaign_id: hormuz_seizures_2023_24
+    verification_status: verified
+    date_verified: true
+    cluster_id: hormuz_seizures_2023_24
+    confound_notes: Part of hormuz_seizures_2023_24 (Iran, IRGC, Strait of Hormuz), the same campaign as MSC Aries; related, not
+      an independent analog.
+    sources:
+      - id: src_436deff841bd
+        title: Iran seizes second oil tanker in a week in Gulf, US Navy says
+        publisher: Reuters
+        url: https://reuters.com/world/second-oil-tanker-week-seized-by-iran-gulf-us-navy-2023-05-03/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_d404419223e5
+        title: 'US Navy: Iran seizes oil tanker in Strait of Hormuz'
+        publisher: Gulf News
+        url: https://gulfnews.com/world/mena/us-navy-iran-seizes-oil-tanker-in-strait-of-hormuz-1.95508999
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:38.978539Z'
+      - id: src_7201c7ac45b0
+        title: IRGC seizes foreign oil tanker in Strait of Hormuz
+        publisher: GlobalSecurity.org
+        url: https://globalsecurity.org/wmd/library/news/iran/2023/iran-230503-irna01.htm
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:40.376052Z'
+
+  - id: rubymar_attack_2024
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: bab_el_mandeb
+    occurred_at: '2024-02-18T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2024-02-18T21:29:00Z'
+    first_reported_precision: minute
+    actor_class: non_state_actor_militia
+    title: Rubymar struck in the Bab el-Mandeb and later sinks
+    vessels: []
+    campaign_id: red_sea_2023_24
+    verification_status: verified
+    date_verified: true
+    cluster_id: red_sea_2023_24
+    confound_notes: 'Inside the red_sea_2023_24 campaign, about three months after Galaxy Leader and with the same actor and chokepoint:
+      related, not an independent draw.'
+    sources:
+      - id: src_28eaa9c47f80
+        title: UKMTO Warning Incident 032 Update 001, issued 18 Feb 2024 21:29 UTC
+        publisher: UKMTO
+        url: https://ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/feb/20240218-ukmto-warning-incident-032-update-001.pdf
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_5a4d6bc2891c
+        title: Yemen's Houthis say ship attacked in Gulf of Aden may sink
+        publisher: Reuters
+        url: https://reuters.com/world/yemens-houthis-say-ship-attacked-gulf-aden-may-sink-2024-02-19/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_d2ab2313184f
+        title: 'List: Notable Houthi Attacks on Merchant Ships in the Red Sea'
+        publisher: gCaptain
+        url: https://gcaptain.com/list-notable-houthi-attacks-on-merchant-ships-in-the-red-sea/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:48:59.932215Z'
+      - id: src_68ad8c487f92
+        title: Exclusive - The Houthis, who do not own a sea... How did a land group transform into a force that threatens the
+          world's fleet?
+        publisher: Voice of Emirates
+        url: https://voiceofemirates.com/en/politics/2026/08/20/exclusive-the-houthis-who-do-not-own-a-sea-how-did-a-land-group-transform-into-a-force-that-threatens-the-worlds-fleet/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:48:47.011781Z'
+
+  - id: tutor_attack_2024
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: bab_el_mandeb
+    occurred_at: '2024-06-12T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2024-06-12T09:38:22Z'
+    first_reported_precision: minute
+    actor_class: non_state_actor_militia
+    title: Tutor attacked with an explosive boat in the Red Sea
+    vessels: []
+    campaign_id: red_sea_2023_24
+    verification_status: verified
+    date_verified: true
+    cluster_id: red_sea_2023_24
+    confound_notes: Same campaign (red_sea_2023_24) and actor as the other 2023-24 Red Sea rows; related, not an independent draw.
+    sources:
+      - id: src_9e3858a0126c
+        title: Houthis say they targeted Greek-owned ship damaged in Red Sea
+        publisher: Reuters
+        url: https://reuters.com/world/middle-east/merchant-ship-hit-by-small-vessel-red-sea-ukmto-says-2024-06-12/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_ea0ded49671d
+        title: 'Red Sea Crisis: A Timeline of Maritime Chaos Over the Past Year'
+        publisher: gCaptain
+        url: https://gcaptain.com/red-sea-crisis-a-timeline-of-maritime-chaos-over-the-past-year/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:48:36.203128Z'
+      - id: src_72077de285ac
+        title: FACTBOX | Summary of Houthi terror attacks on merchant ships in the Red Sea
+        publisher: Baird Maritime
+        url: https://bairdmaritime.com/security/incidents/piracy/factbox-summary-of-houthi-terror-attacks-on-merchant-ships-in-the-red-sea
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:08.601058Z'
+
+  - id: sounion_attack_2024
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: bab_el_mandeb
+    occurred_at: '2024-08-21T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2024-08-21T07:40:00Z'
+    first_reported_precision: minute
+    actor_class: non_state_actor_militia
+    title: Sounion attacked and set ablaze in the Red Sea
+    vessels: []
+    campaign_id: red_sea_2023_24
+    verification_status: verified
+    date_verified: true
+    cluster_id: red_sea_2023_24
+    confound_notes: Same campaign (red_sea_2023_24) and actor as the other 2023-24 Red Sea rows; related, not an independent draw.
+    sources:
+      - id: src_2e068b8c2146
+        title: UKMTO Warning Incident 110 Update 001, issued 21 Aug 2024 07:40 UTC
+        publisher: UKMTO
+        url: https://ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/aug/20240821-incident-110-warning---attack---update-001.pdf
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_edd90753ea7b
+        title: Tanker adrift after multiple attacks in Red Sea, UK maritime agency says
+        publisher: Reuters
+        url: https://reuters.com/world/middle-east/tanker-reports-attack-off-yemens-hodeidah-ukmto-says-2024-08-21/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_d2ab2313184f
+        title: 'List: Notable Houthi Attacks on Merchant Ships in the Red Sea'
+        publisher: gCaptain
+        url: https://gcaptain.com/list-notable-houthi-attacks-on-merchant-ships-in-the-red-sea/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:48:59.932215Z'
+      - id: src_72077de285ac
+        title: FACTBOX | Summary of Houthi terror attacks on merchant ships in the Red Sea
+        publisher: Baird Maritime
+        url: https://bairdmaritime.com/security/incidents/piracy/factbox-summary-of-houthi-terror-attacks-on-merchant-ships-in-the-red-sea
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:08.601058Z'
+
+  - id: magic_seas_attack_2025
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: bab_el_mandeb
+    occurred_at: '2025-07-06T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2025-07-06T11:25:00Z'
+    first_reported_precision: minute
+    actor_class: non_state_actor_militia
+    title: Magic Seas attacked by small craft off Yemen
+    vessels: []
+    campaign_id: red_sea_2025_resumption
+    verification_status: verified
+    date_verified: true
+    cluster_id: red_sea_2025_resumption
+    confound_notes: Attacked one day before Eternity C; both are in red_sea_2025_resumption and fall inside the same confound
+      window, so they are not independent.
+    confounded: true
+    confound_reason: Attacked within two calendar days of Eternity C (7 Jul 2025); the two overlap inside the confound window
+      and are not independent.
+    sources:
+      - id: src_8365f2ebd74a
+        title: UKMTO Warning 026-25, report time 11:25 UTC 06 Jul 2025
+        publisher: UKMTO
+        url: https://ukmto.org/-/media/ukmto/products/20250706-ukmto_warning_incident_026-25-oshmg-uo.pdf
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_ad37e0acac70
+        title: Crew rescued in Red Sea after attack on Greek vessel near Yemen, maritime security firms say
+        publisher: Reuters
+        url: https://reuters.com/world/middle-east/ukmto-reports-small-vessels-opened-fire-another-vessel-off-yemens-hodeidah-2025-07-06/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_a53b4305cb28
+        title: 'Yemen: Houthis'' Attacks on Cargo Ships Apparent War Crimes'
+        publisher: Human Rights Watch
+        url: https://hrw.org/news/2025/07/23/yemen-houthis-attacks-on-cargo-ships-apparent-war-crimes
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:21.975527Z'
+      - id: src_203f689523b7
+        title: The Houthi's most dangerous Red Sea attacks on commercial ships
+        publisher: Dhaka Tribune
+        url: https://dhakatribune.com/world/middle-east/386094/the-houthi%E2%80%99s-most-dangerous-red-sea-attacks-on
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+
+  - id: eternity_c_attack_2025
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: bab_el_mandeb
+    occurred_at: '2025-07-07T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2025-07-07T16:34:00Z'
+    first_reported_precision: minute
+    actor_class: non_state_actor_militia
+    title: Eternity C attacked in the Red Sea; crew killed
+    vessels: []
+    campaign_id: red_sea_2025_resumption
+    verification_status: verified
+    date_verified: true
+    cluster_id: red_sea_2025_resumption
+    confound_notes: Attacked one day after Magic Seas; both are in red_sea_2025_resumption and fall inside the same confound window,
+      so they are not independent.
+    confounded: true
+    confound_reason: Attacked within two calendar days of Magic Seas (6 Jul 2025); the two overlap inside the confound window
+      and are not independent.
+    sources:
+      - id: src_4a3d24048cb3
+        title: UKMTO Warning 027-25, report time 16:34 UTC 07 Jul 2025
+        publisher: UKMTO
+        url: https://ukmto.org/-/media/ukmto/products/20250707-ukmto_warning_incident_027-25-oshmg-uo.pdf
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_e74c8a930ffc
+        title: Latest Red Sea attack on Greek ship kills four crew, wounds two
+        publisher: Reuters
+        url: https://reuters.com/world/two-crew-dead-after-attack-greek-vessel-red-sea-liberian-shipping-delegation-2025-07-08/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_d2ab2313184f
+        title: 'List: Notable Houthi Attacks on Merchant Ships in the Red Sea'
+        publisher: gCaptain
+        url: https://gcaptain.com/list-notable-houthi-attacks-on-merchant-ships-in-the-red-sea/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:48:59.932215Z'
+      - id: src_a53b4305cb28
+        title: 'Yemen: Houthis'' Attacks on Cargo Ships Apparent War Crimes'
+        publisher: Human Rights Watch
+        url: https://hrw.org/news/2025/07/23/yemen-houthis-attacks-on-cargo-ships-apparent-war-crimes
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:21.975527Z'
 
 # ---------------------------------------------------------------------------
 # OUT-OF-SLICE SANITY CASES

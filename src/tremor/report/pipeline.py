@@ -31,7 +31,7 @@ from tremor.analog import features_for, independent_analog_count, match_analogs
 from tremor.db.append import append_rows, build_analog_stats_rows
 from tremor.db.connection import DERIVED_DIR, REPO_ROOT, connect
 from tremor.exposure import CuratedExposureFile, build_exposure_graph, load_exposure_files
-from tremor.ledger.loader import load_gated_events
+from tremor.ledger.loader import assert_beachhead_has_cluster, load_gated_events
 from tremor.ledger.models import LedgerEvent
 from tremor.report.index import IndexRow, write_index
 from tremor.report.render import (
@@ -207,6 +207,15 @@ def build_reports(
     con = con if con is not None else connect()
 
     events = load_gated_events()
+    missing_cluster = assert_beachhead_has_cluster(events)
+    if missing_cluster:
+        # cluster_id is explicit and never derived; a beachhead event that joined a
+        # campaign without one cannot be grouped for independence. Backfill it in
+        # the ledger (see `tremor curation merge`) rather than guessing here.
+        raise ReportBuildError(
+            "beachhead events have a campaign but no cluster_id: "
+            + ", ".join(missing_cluster)
+        )
     m2: M2Result = run_m2(price_csv=str(csv_path))
     analog_sets = _match_all_analogs(events, run_id=run_id, now=now)
     cluster_of = {e.id: e.cluster_id for e in events}
@@ -288,7 +297,7 @@ def build_reports(
                 independence=(
                     "not recorded: no cluster_id on analogs yet; analog groups may be non-independent"
                     if all(o.cluster_id is None for o in events)
-                    else "distinct cluster_ids were used; analogs in the target's cluster were excluded"
+                    else "distinct cluster_ids were used; analogs in the event's own cluster were excluded"
                 ),
                 n_independent_analogs=n_independent,
                 n_lacking_cluster=n_lacking,

@@ -1,0 +1,69 @@
+# Tremor source registry: domain -> publisher, license_class, source_type, origin.
+#
+# Used by:
+#   - `tremor curation merge`  : the registry is the authority for publisher and
+#     license_class when it builds ledger `sources` from a curation row.
+#   - `tremor curation enrich` : publisher fallback chain is registry -> og:site_name.
+#
+# An unknown domain is a hard REJECT in `tremor curation merge` (never defaulted).
+# Unknown domains are listed by `tremor curation enrich` for manual addition here.
+#
+# source_type mirrors LedgerEvent.source_type_for(url): government (host .gov/.mil),
+# academic (host .edu), open_web (everything else). It is metadata today; scoring
+# still derives source_type from the URL host. See the note on ukmto.org.
+version: "1"
+
+domains:
+  ukmto.org:
+    publisher: UKMTO
+    license_class: research_only
+    # Host is .org, so the derived type is open_web; UKMTO is in fact a government
+    # maritime authority. Left as the derived value until scoring is wired to the
+    # registry (changing it would move source_type_count and corroboration).
+    source_type: open_web
+    origin: UKMTO (UK Maritime Trade Operations)
+  reuters.com:
+    publisher: Reuters
+    license_class: research_only
+    source_type: open_web
+    origin: Reuters
+  gcaptain.com:
+    publisher: gCaptain
+    license_class: research_only
+    source_type: open_web
+    origin: gCaptain
+  hrw.org:
+    publisher: Human Rights Watch
+    license_class: research_only
+    source_type: open_web
+    origin: Human Rights Watch
+  bairdmaritime.com:
+    publisher: Baird Maritime
+    license_class: research_only
+    source_type: open_web
+    origin: Baird Maritime
+  gulfnews.com:
+    publisher: Gulf News
+    license_class: research_only
+    source_type: open_web
+    origin: Gulf News
+  globalsecurity.org:
+    publisher: GlobalSecurity.org
+    license_class: research_only
+    source_type: open_web
+    origin: GlobalSecurity.org
+  nytimes.com:
+    publisher: The New York Times
+    license_class: research_only
+    source_type: open_web
+    origin: The New York Times
+  dhakatribune.com:
+    publisher: Dhaka Tribune
+    license_class: research_only
+    source_type: open_web
+    origin: Dhaka Tribune
+  voiceofemirates.com:
+    publisher: Voice of Emirates
+    license_class: research_only
+    source_type: open_web
+    origin: Voice of Emirates
