@@ -1,10 +1,30 @@
 version: '1'
 sources:
+  https://aljazeera.com/news/2019/7/19/iran-seizes-british-oil-tanker-in-strait-of-hormuz:
+    title: Iran seizes British oil tanker in Strait of Hormuz
+    publisher: Al Jazeera
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
   ? https://bairdmaritime.com/security/incidents/piracy/factbox-summary-of-houthi-terror-attacks-on-merchant-ships-in-the-red-sea
   : title: FACTBOX | Summary of Houthi terror attacks on merchant ships in the Red Sea
     publisher: Baird Maritime / Work Boat World
     retrieved_at: '2026-10-11T17:49:08.601058Z'
     retrieval_method: fetch
+  https://bbc.com/news/uk-49053383:
+    title: Iran seizes British tanker in Strait of Hormuz
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/world-middle-east-48245204:
+    title: Four ships 'sabotaged' in the Gulf of Oman amid tensions
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/world-middle-east-48619771:
+    title: 'Gulf of Oman tanker ''attacks'': Crews rescued amid rising tensions'
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
   https://dhakatribune.com/world/middle-east/386094/the-houthi%E2%80%99s-most-dangerous-red-sea-attacks-on:
     title: The Houthi's most dangerous Red Sea attacks on commercial ships
     publisher: Dhaka Tribune
@@ -25,6 +45,11 @@ sources:
     publisher: null
     retrieved_at: '2026-10-11T17:49:40.376052Z'
     retrieval_method: fetch
+  ? https://gov.uk/government/publications/strait-of-hormuz-incident-uk-government-letter-to-un-security-council-president/letter-to-the-united-nations-security-council-president-about-the-strait-of-hormuz-incident
+  : title: Letter to the United Nations Security Council President about the Strait of Hormuz incident
+    publisher: UK Government
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
   https://gulfnews.com/world/mena/us-navy-iran-seizes-oil-tanker-in-strait-of-hormuz-1.95508999:
     title: 'US Navy: Iran seizes oil tanker in Strait of Hormuz'
     publisher: 'Gulf News: Latest UAE news, Dubai news, Business, travel news, Dubai Gold rate, prayer time, cinema'
@@ -35,6 +60,16 @@ sources:
     publisher: Human Rights Watch
     retrieved_at: '2026-10-11T17:49:21.975527Z'
     retrieval_method: fetch
+  https://maritime.dot.gov/msci/2019-003a-gulf-oman-vessel-attacks:
+    title: 2019-003A-Gulf of Oman-Vessel Attacks
+    publisher: US Maritime Administration
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://mofa.gov.ae/en/MediaHub/News/2019/2019/5/13/13-05-2019-UAE-territorial-waters:
+    title: UAE Ministry of Foreign Affairs statement on the Fujairah sabotage
+    publisher: UAE Ministry of Foreign Affairs
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
   https://nytimes.com/2024/04/13/world/middleeast/iran-seizes-ship-israel-hormuz.html:
     title: Iran Seizes Israel-Linked Container Ship
     publisher: The New York Times
@@ -83,6 +118,11 @@ sources:
   https://reuters.com/world/yemens-houthis-say-ship-attacked-gulf-aden-may-sink-2024-02-19/:
     title: Yemen's Houthis say ship attacked in Gulf of Aden may sink
     publisher: Reuters
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://theguardian.com/world/2019/jun/13/oil-tankers-blasts-reports-gulf-of-oman-us-navy:
+    title: Two oil tankers attacked in Gulf of Oman
+    publisher: The Guardian
     retrieved_at: '2026-10-11T17:50:00Z'
     retrieval_method: manual
   https://ukmto.org/-/media/ukmto/products/20250706-ukmto_warning_incident_026-25-oshmg-uo.pdf:

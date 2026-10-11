@@ -67,3 +67,37 @@ domains:
     license_class: research_only
     source_type: open_web
     origin: Voice of Emirates
+  aljazeera.com:
+    publisher: Al Jazeera
+    license_class: research_only
+    source_type: open_web
+    origin: Al Jazeera
+  bbc.com:
+    publisher: BBC
+    license_class: research_only
+    source_type: open_web
+    origin: BBC
+  gov.uk:
+    publisher: UK Government
+    license_class: research_only
+    # Host is .gov.uk, not .gov, so the derived type is open_web even though this
+    # is a government site. Left as the derived value, like ukmto.org.
+    source_type: open_web
+    origin: UK Government (GOV.UK)
+  maritime.dot.gov:
+    publisher: US Maritime Administration
+    license_class: research_only
+    source_type: government
+    origin: US Maritime Administration (MARAD)
+  mofa.gov.ae:
+    publisher: UAE Ministry of Foreign Affairs
+    license_class: research_only
+    # Host is .gov.ae, not .gov, so the derived type is open_web even though this
+    # is a government site. Left as the derived value, like ukmto.org.
+    source_type: open_web
+    origin: UAE Ministry of Foreign Affairs and International Cooperation
+  theguardian.com:
+    publisher: The Guardian
+    license_class: research_only
+    source_type: open_web
+    origin: The Guardian
