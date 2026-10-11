@@ -93,7 +93,7 @@ def test_campaign_grouping_is_recorded() -> None:
     events = {e.id: e for e in load_gated_events()}
     assert events["galaxy_leader_seizure_2023"].campaign_id == "red_sea_2023_24"
     assert events["stena_impero_seizure_2019"].campaign_id == "gulf_of_oman_2019"
-    assert events["fujairah_sabotage_2019"].campaign_id is None
+    assert events["fujairah_sabotage_2019"].campaign_id == "gulf_of_oman_2019"
 
 
 def test_every_campaign_is_in_the_scope_allowlist() -> None:

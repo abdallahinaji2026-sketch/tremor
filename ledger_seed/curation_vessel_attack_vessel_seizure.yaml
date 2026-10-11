@@ -207,6 +207,70 @@ rows:
     cluster_id: hormuz_seizures_2023_24
     independence_note: "Seized by Iran's IRGC the same day as its missile strike on Israel: part of hormuz_seizures_2023_24 (same state actor, chokepoint and tactic as Niovi, different proximate trigger), so not an independent analog to Niovi."
 
+  # ------------------------------------------------------- Gulf of Oman 2019
+  # Four ships sabotaged at the Fujairah anchorage.
+  - id: fujairah_sabotage_2019
+    date: "2019-05-12"
+    first_reported_at: "2019-05-12T19:05:35Z"   # BBC JSON-LD datePublished; earliest verified publication
+    first_reported_precision: minute
+    title: "Four vessels sabotaged off Fujairah"
+    vessels: [Amjad, Al Marzoqah, A. Michel, Andrea Victory]
+    confound_notes: >-
+      Opens the 2019 Gulf of Oman campaign; same cluster as the 13 June attacks
+      and the 19 July Stena Impero seizure, so related and not an independent draw.
+    source_urls:
+      - "https://www.mofa.gov.ae/en/MediaHub/News/2019/2019/5/13/13-05-2019-UAE-territorial-waters"
+      - "https://www.bbc.com/news/world-middle-east-48245204"
+    actor_class: unknown
+    chokepoint_id: hormuz
+    subtype: vessel_attack
+    date_verified: true
+    cluster_id: gulf_of_oman_2019
+    independence_note: "Start of the 2019 Gulf of Oman campaign. Same cluster as 13 June and 19 July."
+
+  # Front Altair + Kokuka Courageous.
+  - id: gulf_of_oman_attacks_2019
+    date: "2019-06-13"
+    first_reported_at: "2019-06-13T07:07:06Z"   # BBC JSON-LD datePublished; earliest verified publication
+    first_reported_precision: minute
+    title: "Front Altair and Kokuka Courageous attacked in the Gulf of Oman"
+    vessels: [Front Altair, Kokuka Courageous]
+    confound_notes: >-
+      Inside the 2019 Gulf of Oman campaign; same cluster as the 12 May
+      sabotage and the 19 July Stena Impero seizure.
+    source_urls:
+      - "https://www.maritime.dot.gov/msci/2019-003a-gulf-oman-vessel-attacks"
+      - "https://www.bbc.com/news/world-middle-east-48619771"
+      - "https://www.theguardian.com/world/2019/jun/13/oil-tankers-blasts-reports-gulf-of-oman-us-navy"
+    actor_class: unknown
+    chokepoint_id: hormuz
+    subtype: vessel_attack
+    date_verified: true
+    cluster_id: gulf_of_oman_2019
+    independence_note: "Front Altair and Kokuka Courageous, one incident. Same campaign cluster as the 12 May sabotage."
+
+  # Stena Impero seized.
+  - id: stena_impero_seizure_2019
+    date: "2019-07-19"
+    first_reported_at: "2019-07-19T18:08:58Z"   # BBC JSON-LD datePublished; earliest verified publication
+    first_reported_precision: minute
+    title: "Stena Impero seized in the Strait of Hormuz"
+    vessels: [Stena Impero]
+    confound_notes: >-
+      Inside the 2019 Gulf of Oman campaign; a month after the 13 June attacks,
+      so outside the +-2 session confound radius. Abqaiq (2019-09-16) is a
+      separate out-of-slice sanity case, not in the ledger.
+    source_urls:
+      - "https://www.gov.uk/government/publications/strait-of-hormuz-incident-uk-government-letter-to-un-security-council-president/letter-to-the-united-nations-security-council-president-about-the-strait-of-hormuz-incident"
+      - "https://www.bbc.com/news/uk-49053383"
+      - "https://www.aljazeera.com/news/2019/7/19/iran-seizes-british-oil-tanker-in-strait-of-hormuz"
+    actor_class: state_actor
+    chokepoint_id: hormuz
+    subtype: vessel_seizure
+    date_verified: true
+    cluster_id: gulf_of_oman_2019
+    independence_note: "Stena Impero seizure; same campaign cluster as the 12 May sabotage and 13 June attacks."
+
 # --------------------------------------------------------------------------
 # NOT YET IN THE FILE (need an exact day and a second independent source):
 #   - Advantage Sweet (Hormuz, April 2023)
@@ -245,3 +309,19 @@ rows:
 #   - ledger_seed/events.yaml now carries the merged verified rows for
 #     galaxy_leader_seizure_2023 (Red Sea) and msc_aries_seizure_2024 (Hormuz,
 #     state_actor, hormuz_seizures_2023_24) at these timestamps.
+#   - Gulf of Oman 2019 rows (landed 2026-10-11): fujairah_sabotage_2019,
+#     gulf_of_oman_attacks_2019, stena_impero_seizure_2019. first_reported_at is
+#     the earliest verified publication, the BBC JSON-LD datePublished fetched
+#     from the live article (12 May 19:05:35Z, 13 Jun 07:07:06Z, 19 Jul
+#     18:08:58Z). UKMTO's 2019 warnings are NOT in an accessible archive
+#     (ukmto.org/recent-incidents lists only recent incidents), so no earlier
+#     primary-source timestamp could be verified. The incident/report times are
+#     earlier (12 May ~02:00Z; 13 Jun 03:12Z first distress call; 19 Jul ~15:00Z)
+#     but are not publication times, so they were not used. All three days are
+#     confirmed by >= 2 independent sources, so date_verified: true. Fujairah's
+#     four vessel names (Amjad, Al Marzoqah, A. Michel, Andrea Victory) are the
+#     BBC/AP list for the 12 May anchorage sabotage.
+#   - Corrected 2026-10-11: the earlier draft listed Stena Impero / Maran Pacific
+#     / Nordic Defender as the 13 June vessels and called 13 June "one day before"
+#     the Stena Impero seizure. Both were wrong: the 13 June vessels are Front
+#     Altair and Kokuka Courageous, and 19 July is 36 days after 13 June.

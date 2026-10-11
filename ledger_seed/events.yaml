@@ -4,15 +4,18 @@
 # GDELT is candidate generation only and never writes here.
 #
 # !! VERIFICATION STATUS !!
-# galaxy_leader_seizure_2023 and msc_aries_seizure_2024 are VERIFIED against
-# primary sources (merged from ledger_seed/curation_vessel_attack_vessel_seizure.yaml;
-# first_reported_at = the earliest published timestamp among source_urls - for a
-# UKMTO/CENTCOM warning the Issued/report time wins, otherwise each cited article's
-# JSON-LD datePublished; never guessed).
-# The other six seed events below are `verification_status: pending` and their dates
-# are UNVERIFIED. They were transcribed from a summary list, not from primary
-# sources. Do NOT treat them as confirmed until the founder has checked each date.
-# The `date_verified: false` field is a deliberate marker, not decoration.
+# Eleven events are VERIFIED, having been merged from
+# ledger_seed/curation_vessel_attack_vessel_seizure.yaml: the eight Red Sea /
+# Strait of Hormuz rows plus the three 2019 Gulf of Oman rows (12 May, 13 June,
+# 19 July). first_reported_at = the earliest published timestamp among
+# source_urls - for a UKMTO/CENTCOM warning the Issued/report time wins,
+# otherwise each cited article's JSON-LD datePublished; never guessed.
+# The other three seed events below (ever_given_2021,
+# red_sea_carrier_suspension_2023_12, us_uk_strikes_houthis_2024_01) are
+# `verification_status: pending` and their dates are UNVERIFIED. They were
+# transcribed from a summary list, not from primary sources. Do NOT treat them as
+# confirmed until the founder has checked each date. The `date_verified: false`
+# field is a deliberate marker, not decoration.
 
 version: 1
 slice: maritime_chokepoint_disruption
@@ -24,30 +27,31 @@ events:
     chokepoint_id: hormuz
     occurred_at: 2019-05-12T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2019-05-12T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2019-05-12T19:05:35Z
+    first_reported_precision: minute
     actor_class: unknown
-    title: Tanker sabotaged off Fujairah
-    vessels: [unnamed tanker]
-    campaign_id: null
-    verification_status: pending
-    date_verified: false
+    title: Four vessels sabotaged off Fujairah
+    vessels: [Amjad, Al Marzoqah, A. Michel, Andrea Victory]
+    campaign_id: gulf_of_oman_2019
+    cluster_id: gulf_of_oman_2019
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
       No other listed chokepoint event within +-2 trading sessions. Occurred inside
       the wider May 2019 Gulf escalation; treat regional spillover as unquantified.
     sources:
-      - id: src-fujairah-2019-reuters
-        title: Reuters, "Tanker attacked off UAE port of Fujairah"
-        publisher: Reuters
-        url: null
+      - id: src-fujairah-2019-mofa
+        title: UAE Ministry of Foreign Affairs statement on the Fujairah sabotage
+        publisher: UAE Ministry of Foreign Affairs
+        url: https://www.mofa.gov.ae/en/MediaHub/News/2019/2019/5/13/13-05-2019-UAE-territorial-waters
         license_class: research_only
-        retrieved_at: 2019-05-13T00:00:00Z
-      - id: src-fujairah-2019-imo
-        title: IMO / local maritime authority incident summary
-        publisher: unknown
-        url: null
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-fujairah-2019-bbc
+        title: BBC, "Four ships sabotaged in the Gulf of Oman"
+        publisher: BBC
+        url: https://www.bbc.com/news/world-middle-east-48245204
         license_class: research_only
-        retrieved_at: 2019-05-14T00:00:00Z
+        retrieved_at: 2026-10-11T17:50:00Z
 
   - id: gulf_of_oman_attacks_2019
     event_type: chokepoint_disruption
@@ -55,31 +59,38 @@ events:
     chokepoint_id: hormuz
     occurred_at: 2019-06-13T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2019-06-13T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2019-06-13T07:07:06Z
+    first_reported_precision: minute
     actor_class: unknown
-    title: Attacks on tankers in the Gulf of Oman
-    vessels: [Stena Impero, Maran Pacific, Nordic Defender]
+    title: Front Altair and Kokuka Courageous attacked in the Gulf of Oman
+    vessels: [Front Altair, Kokuka Courageous]
     campaign_id: gulf_of_oman_2019
     cluster_id: gulf_of_oman_2019
-    verification_status: pending
-    date_verified: false
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
-      One day before the Stena Impero seizure. These two are near-simultaneous and
-      will be flagged confounded against each other by the +-2 session scan.
+      Same 2019 Gulf of Oman campaign as the 12 May Fujairah sabotage and the
+      19 July Stena Impero seizure. 19 July is ~25 trading sessions later, well
+      outside the +-2 session confound radius.
     sources:
-      - id: src-goa-2019-reuters
-        title: Reuters, "Two tankers attacked in Gulf of Oman"
-        publisher: Reuters
-        url: null
+      - id: src-goa-2019-marad
+        title: MARAD, "2019-003A Gulf of Oman vessel attacks"
+        publisher: US Maritime Administration
+        url: https://www.maritime.dot.gov/msci/2019-003a-gulf-oman-vessel-attacks
         license_class: research_only
-        retrieved_at: 2019-06-13T00:00:00Z
-      - id: src-goa-2019-imo
-        title: IMO incident reporting summary
-        publisher: IMO
-        url: null
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-goa-2019-bbc
+        title: BBC, Gulf of Oman tanker attacks, crews rescued
+        publisher: BBC
+        url: https://www.bbc.com/news/world-middle-east-48619771
         license_class: research_only
-        retrieved_at: 2019-06-14T00:00:00Z
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-goa-2019-guardian
+        title: The Guardian, "Two oil tankers attacked in Gulf of Oman"
+        publisher: The Guardian
+        url: https://www.theguardian.com/world/2019/jun/13/oil-tankers-blasts-reports-gulf-of-oman-us-navy
+        license_class: research_only
+        retrieved_at: 2026-10-11T17:50:00Z
 
   - id: stena_impero_seizure_2019
     event_type: chokepoint_disruption
@@ -87,32 +98,38 @@ events:
     chokepoint_id: hormuz
     occurred_at: 2019-07-19T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2019-07-19T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2019-07-19T18:08:58Z
+    first_reported_precision: minute
     actor_class: state_actor
-    title: Stena Impero seized in the Gulf
+    title: Stena Impero seized in the Strait of Hormuz
     vessels: [Stena Impero]
     campaign_id: gulf_of_oman_2019
     cluster_id: gulf_of_oman_2019
-    verification_status: pending
-    date_verified: false
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
       A month after the Gulf of Oman attacks, so outside the +-2 session confound
       radius, but part of the same 2019 campaign. Abqaiq (2019-09-16) is ~40
       sessions later and is NOT in the ledger: it is an out-of-slice sanity case.
     sources:
-      - id: src-impero-2019-reuters
-        title: Reuters, "Iran seizes British-flagged tanker Stena Impero"
-        publisher: Reuters
-        url: null
+      - id: src-impero-2019-govuk
+        title: UK government, letter to the UN Security Council President on the Strait of Hormuz incident
+        publisher: UK Government
+        url: https://www.gov.uk/government/publications/strait-of-hormuz-incident-uk-government-letter-to-un-security-council-president/letter-to-the-united-nations-security-council-president-about-the-strait-of-hormuz-incident
         license_class: research_only
-        retrieved_at: 2019-07-19T00:00:00Z
-      - id: src-impero-2019-imo
-        title: IMO incident reporting summary
-        publisher: IMO
-        url: null
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-impero-2019-bbc
+        title: BBC, "Iran seizes British tanker in Strait of Hormuz"
+        publisher: BBC
+        url: https://www.bbc.com/news/uk-49053383
         license_class: research_only
-        retrieved_at: 2019-07-20T00:00:00Z
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-impero-2019-aljazeera
+        title: Al Jazeera, "Iran seizes British oil tanker in Strait of Hormuz"
+        publisher: Al Jazeera
+        url: https://www.aljazeera.com/news/2019/7/19/iran-seizes-british-oil-tanker-in-strait-of-hormuz
+        license_class: research_only
+        retrieved_at: 2026-10-11T17:50:00Z
 
   - id: ever_given_2021
     event_type: chokepoint_disruption
