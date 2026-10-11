@@ -25,6 +25,21 @@ sources:
     publisher: BBC
     retrieved_at: '2026-10-11T17:50:00Z'
     retrieval_method: manual
+  https://bbc.com/news/world-middle-east-56505413:
+    title: Egypt's Suez Canal blocked by huge container ship
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/world-middle-east-67731853:
+    title: Shipping firms pause Red Sea journeys over attacks
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/world-middle-east-67955727:
+    title: What we know about strikes on Houthis and strategy behind them
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
   https://dhakatribune.com/world/middle-east/386094/the-houthi%E2%80%99s-most-dangerous-red-sea-attacks-on:
     title: The Houthi's most dangerous Red Sea attacks on commercial ships
     publisher: Dhaka Tribune
@@ -40,11 +55,21 @@ sources:
     publisher: gCaptain
     retrieved_at: '2026-10-11T17:48:36.203128Z'
     retrieval_method: fetch
+  https://gcaptain.com/shipping-giants-pause-red-sea-voyages/:
+    title: 'UPDATED LIST: Shipping Giants Pause Red Sea Voyages as Attacks Mount'
+    publisher: gCaptain
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
   https://globalsecurity.org/wmd/library/news/iran/2023/iran-230503-irna01.htm:
     title: IRGC seizes foreign oil tanker in Strait of Hormuz
     publisher: null
     retrieved_at: '2026-10-11T17:49:40.376052Z'
     retrieval_method: fetch
+  https://gov.uk/government/news/joint-statement-on-strikes-against-houthi-military-targets-12-january-2023:
+    title: 'Joint statement on strikes against Houthi military targets: 12 January 2024'
+    publisher: UK Government
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
   ? https://gov.uk/government/publications/strait-of-hormuz-incident-uk-government-letter-to-un-security-council-president/letter-to-the-united-nations-security-council-president-about-the-strait-of-hormuz-incident
   : title: Letter to the United Nations Security Council President about the Strait of Hormuz incident
     publisher: UK Government
@@ -122,6 +147,11 @@ sources:
     retrieval_method: manual
   https://theguardian.com/world/2019/jun/13/oil-tankers-blasts-reports-gulf-of-oman-us-navy:
     title: Two oil tankers attacked in Gulf of Oman
+    publisher: The Guardian
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://theguardian.com/world/2021/mar/24/huge-container-ship-blocks-suez-canal-evergreen:
+    title: Giant ship blocking Suez canal partially refloated
     publisher: The Guardian
     retrieved_at: '2026-10-11T17:50:00Z'
     retrieval_method: manual

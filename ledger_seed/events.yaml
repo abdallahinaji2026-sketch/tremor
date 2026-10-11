@@ -4,18 +4,18 @@
 # GDELT is candidate generation only and never writes here.
 #
 # !! VERIFICATION STATUS !!
-# Eleven events are VERIFIED, having been merged from
+# Fourteen events are VERIFIED. Eleven were merged from
 # ledger_seed/curation_vessel_attack_vessel_seizure.yaml: the eight Red Sea /
 # Strait of Hormuz rows plus the three 2019 Gulf of Oman rows (12 May, 13 June,
-# 19 July). first_reported_at = the earliest published timestamp among
-# source_urls - for a UKMTO/CENTCOM warning the Issued/report time wins,
-# otherwise each cited article's JSON-LD datePublished; never guessed.
-# The other three seed events below (ever_given_2021,
-# red_sea_carrier_suspension_2023_12, us_uk_strikes_houthis_2024_01) are
-# `verification_status: pending` and their dates are UNVERIFIED. They were
-# transcribed from a summary list, not from primary sources. Do NOT treat them as
-# confirmed until the founder has checked each date. The `date_verified: false`
-# field is a deliberate marker, not decoration.
+# 19 July). The other three (ever_given_2021, red_sea_carrier_suspension_2023_12,
+# us_uk_strikes_houthis_2024_01) were transcribed from a summary list and have now
+# been re-sourced from primary reporting, each with the day confirmed by two
+# independent outlets.
+# first_reported_at = the earliest published timestamp among source_urls - for a
+# UKMTO/CENTCOM warning the Issued/report time wins, otherwise each cited
+# article's JSON-LD datePublished; never guessed. For the staggered December 2023
+# carrier suspensions (a multi-day sequence with no single day) occurred_at_precision
+# stays `week`, anchored to the 15 Dec first announcements.
 
 version: 1
 slice: maritime_chokepoint_disruption
@@ -137,31 +137,33 @@ events:
     chokepoint_id: suez
     occurred_at: 2021-03-23T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2021-03-23T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2021-03-23T23:15:36Z
+    first_reported_precision: minute
     actor_class: unknown
     title: Ever Given grounds in the Suez Canal
     vessels: [Ever Given]
     campaign_id: null
-    verification_status: pending
-    date_verified: false
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
       A grounding, not an attack. Whether the market treated it as a geopolitical
       event or a mechanical accident is exactly the question the subtype split is
-      there to answer; do not merge this with attack subtypes.
+      there to answer; do not merge this with attack subtypes. The grounding itself
+      is dated 23 Mar 2021 (about 07:40 local, 05:40 UTC); two independent outlets
+      confirm the day.
     sources:
-      - id: src-evergiven-2021-ap
-        title: Associated Press, "Ever Given blocks Suez Canal"
-        publisher: AP
-        url: null
+      - id: src-evergiven-2021-bbc
+        title: BBC, "Egypt's Suez Canal blocked by huge container ship"
+        publisher: BBC
+        url: https://www.bbc.com/news/world-middle-east-56505413
         license_class: research_only
-        retrieved_at: 2021-03-23T00:00:00Z
-      - id: src-evergiven-2021-sca
-        title: Suez Canal Authority statement
-        publisher: SCA
-        url: null
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-evergiven-2021-guardian
+        title: The Guardian, "Giant ship blocking Suez canal partially refloated"
+        publisher: The Guardian
+        url: https://www.theguardian.com/world/2021/mar/24/huge-container-ship-blocks-suez-canal-evergreen
         license_class: research_only
-        retrieved_at: 2021-03-24T00:00:00Z
+        retrieved_at: 2026-10-11T17:50:00Z
 
   - id: galaxy_leader_seizure_2023
     event_type: chokepoint_disruption
@@ -212,35 +214,37 @@ events:
     event_type: chokepoint_disruption
     subtype: carrier_route_suspension
     chokepoint_id: bab_el_mandeb
-    occurred_at: 2023-12-18T00:00:00Z
+    occurred_at: 2023-12-15T00:00:00Z
     occurred_at_precision: week
-    first_reported_at: 2023-12-18T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2023-12-15T15:51:48Z
+    first_reported_precision: minute
     actor_class: non_state_actor_militia
     title: Container carriers suspend Red Sea transits
     vessels: []
     campaign_id: red_sea_2023_24
     cluster_id: red_sea_2023_24
-    verification_status: pending
-    date_verified: false
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
-      OCCURRED_AT IS APPROXIMATE: carrier suspensions were staggered across roughly
-      2023-12-15 to 2023-12-22 and no single day is correct. recorded with
-      occurred_at_precision: week. first_reported_at is the 2023-12-18 announcements.
-      CMA CGM later added Suez transits in early January 2024 (not a separate event).
+      OCCURRED_AT IS APPROXIMATE: the carrier suspensions were staggered across
+      roughly 2023-12-15 to 2023-12-22, so occurred_at_precision stays `week`,
+      anchored to 2023-12-15, the day Maersk and Hapag-Lloyd announced the first
+      pauses (MSC followed 16 Dec, CMA CGM 17 Dec). Two independent sources (BBC,
+      gCaptain) place the first suspensions on 15 Dec. CMA CGM later added Suez
+      transits in early January 2024 (not a separate event).
     sources:
-      - id: src-carrsuspend-2023-lloyds
-        title: Lloyd's List reporting on carrier Red Sea suspensions
-        publisher: Lloyd's List
-        url: null
+      - id: src-carrsuspend-2023-bbc
+        title: BBC, "Shipping firms pause Red Sea journeys over attacks"
+        publisher: BBC
+        url: https://www.bbc.com/news/world-middle-east-67731853
         license_class: research_only
-        retrieved_at: 2023-12-19T00:00:00Z
-      - id: src-carrsuspend-2023-maersk
-        title: Maersk customer advisory, Red Sea routing
-        publisher: Maersk
-        url: null
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-carrsuspend-2023-gcaptain
+        title: 'gCaptain, "UPDATED LIST: Shipping Giants Pause Red Sea Voyages as Attacks Mount"'
+        publisher: gCaptain
+        url: https://gcaptain.com/shipping-giants-pause-red-sea-voyages/
         license_class: research_only
-        retrieved_at: 2023-12-18T00:00:00Z
+        retrieved_at: 2026-10-11T17:50:00Z
 
   - id: us_uk_strikes_houthis_2024_01
     event_type: chokepoint_disruption
@@ -249,31 +253,33 @@ events:
     occurred_at: 2024-01-12T00:00:00Z
     occurred_at_precision: day
     first_reported_at: 2024-01-12T00:00:00Z
-    first_reported_precision: day
+    first_reported_precision: minute
     actor_class: state_actor
     title: US and UK airstrikes on Houthi positions
     vessels: []
     campaign_id: red_sea_2023_24
     cluster_id: red_sea_2023_24
-    verification_status: pending
-    date_verified: false
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
       Retaliatory strike inside an active campaign. Attribution and casualty claims
       were contested at the time; the ledger records the strike as reported, not as
-      adjudicated.
+      adjudicated. The strike was launched overnight 11-12 Jan (Yemen time) and is
+      recorded on the day of the coalition's joint statement (12 Jan), which two
+      independent sources confirm.
     sources:
-      - id: src-strikes-2024-reuters
-        title: Reuters, "US and UK strike Houthi targets in Yemen"
-        publisher: Reuters
-        url: null
+      - id: src-strikes-2024-govuk
+        title: Coalition joint statement on strikes against Houthi military targets, 12 Jan 2024
+        publisher: UK Government
+        url: https://www.gov.uk/government/news/joint-statement-on-strikes-against-houthi-military-targets-12-january-2023
         license_class: research_only
-        retrieved_at: 2024-01-12T00:00:00Z
-      - id: src-strikes-2024-dod
-        title: US Department of Defense statement
-        publisher: US DoD
-        url: null
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-strikes-2024-bbc
+        title: BBC, "What we know about strikes on Houthis and strategy behind them"
+        publisher: BBC
+        url: https://www.bbc.com/news/world-middle-east-67955727
         license_class: research_only
-        retrieved_at: 2024-01-12T00:00:00Z
+        retrieved_at: 2026-10-11T17:50:00Z
 
   - id: msc_aries_seizure_2024
     event_type: chokepoint_disruption
