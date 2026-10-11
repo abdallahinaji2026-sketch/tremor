@@ -133,3 +133,48 @@ rows:
 #     (by you, deliberately) before the validator will accept those cluster_id values.
 #   - Some of these events may already exist in ledger_seed/events.yaml. Check for
 #     duplicates before loading.
+
+
+
+
+
+
+
+
+
+  # ------------------------------------------------------- Gulf of Oman 2019
+  - date: "2019-05-12"
+    first_reported_at: "TODO"
+    source_urls:
+      - "https://www.pressreader.com/uae/the-national-news/20190721/281560882382028"
+      - "https://rte.ie/news/world/2019/0613/1055091-gulf-of-oman/"
+    actor_class: unknown
+    chokepoint_id: hormuz
+    subtype: vessel_attack
+    date_verified: false   # both sources are retrospective; find a contemporaneous one
+    cluster_id: gulf_of_oman_2019
+    independence_note: "Start of the 2019 Gulf of Oman campaign. Same cluster as 13 June and 19 July."
+
+  - date: "2019-06-13"
+    first_reported_at: "TODO"
+    source_urls:
+      - "https://gulfbusiness.com/en/2019/middle-east/two-tankers-struck-in-suspected-attacks-in-gulf-of-oman/"
+      - "https://www.rivieramm.com/news-content-hub/governments-concerned-shipowners-condemn-apparent-co-ordinated-attacks-on-tankers-55189"
+    actor_class: unknown
+    chokepoint_id: hormuz
+    subtype: vessel_attack
+    date_verified: true
+    cluster_id: gulf_of_oman_2019
+    independence_note: "Front Altair and Kokuka Courageous, one incident. Same campaign as 12 May."
+
+  - date: "2019-07-19"
+    first_reported_at: "TODO"
+    source_urls:
+      - "https://www.aljazeera.com/news/2019/07/iran-seized-british-oil-tanker-gulf-190719180058275.html"
+      - "https://www.fox4news.com/news/irans-revolutionary-guard-seizes-two-uk-operated-tankers-in-strait-of-hormuz"
+    actor_class: state_actor
+    chokepoint_id: hormuz
+    subtype: vessel_seizure
+    date_verified: true
+    cluster_id: gulf_of_oman_2019
+    independence_note: "Stena Impero. Seized after the Grace 1 detention at Gibraltar. Same campaign cluster."
