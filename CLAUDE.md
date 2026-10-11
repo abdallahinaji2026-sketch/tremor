@@ -16,6 +16,27 @@ Tremor calls an LLM for **extraction** and **drafting** only.
 
 Enforcement lives in code (`src/tremor/schemas/forbidden.py`), not in this file alone.
 
+## Curation: `first_reported_at` is the earliest published timestamp among `source_urls`
+
+For every curated event, `first_reported_at` is the **earliest published timestamp
+among `source_urls`** (UTC ISO datetime). Rules that follow from it:
+
+- For a press article the timestamp is the article's JSON-LD `datePublished`
+  (the original publish time), never the page-displayed `dateModified`.
+- When a primary source (UKMTO, CENTCOM, a Houthi statement, IRNA) published the
+  event earlier than the press article, that source is added to `source_urls` and
+  its timestamp wins.
+- The value is never guessed. If no source has a known publish timestamp, the row
+  does not enter the ledger (see the curation template's "not yet in the file"
+  list).
+- `occurred_at` (when the event happened) and `first_reported_at` (when it was
+  first published) are separate, and `first_reported_at` may legitimately precede
+  `occurred_at` by a few hours (clock skew between outlets) but not by days.
+
+Ledger/schema enforcement lives in `src/tremor/ledger/models.py` and
+`src/tremor/ledger/loader.py`; the curation template with the written rule is
+`ledger_seed/curation_vessel_attack_vessel_seizure.yaml`.
+
 ## Analog eligibility: world time only, never `known_at`
 
 One function decides this: `tremor.schemas.analog.check_analog_eligibility`.

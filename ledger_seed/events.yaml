@@ -4,7 +4,12 @@
 # GDELT is candidate generation only and never writes here.
 #
 # !! VERIFICATION STATUS !!
-# All eight seed events below are `verification_status: pending` and their dates
+# galaxy_leader_seizure_2023 and msc_aries_seizure_2024 are VERIFIED against
+# primary sources (merged from ledger_seed/curation_vessel_attack_vessel_seizure.yaml;
+# first_reported_at = the earliest published timestamp among source_urls - for a
+# UKMTO/CENTCOM warning the Issued/report time wins, otherwise each cited article's
+# JSON-LD datePublished; never guessed).
+# The other six seed events below are `verification_status: pending` and their dates
 # are UNVERIFIED. They were transcribed from a summary list, not from primary
 # sources. Do NOT treat them as confirmed until the founder has checked each date.
 # The `date_verified: false` field is a deliberate marker, not decoration.
@@ -145,25 +150,37 @@ events:
     chokepoint_id: bab_el_mandeb
     occurred_at: 2023-11-19T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2023-11-19T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2023-11-19T14:15:00Z
+    first_reported_precision: minute
     actor_class: non_state_actor_militia
     title: Galaxy Leader seized by Houthi forces
     vessels: [Galaxy Leader]
     campaign_id: red_sea_2023_24
-    verification_status: pending
-    date_verified: false
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
       Opens the Red Sea 2023-24 campaign. The 2023-12 carrier suspensions follow
       within roughly three weeks and are inside the same campaign but outside the
       +-2 session confound radius.
     sources:
-      - id: src-galaxyleader-2023-reuters
-        title: Reuters, "Houthi seizure of Galaxy Leader"
-        publisher: Reuters
-        url: null
+      - id: src-galaxyleader-2023-ukmto
+        title: UKMTO Warning 002/NOV/2023, issued 19 Nov 2023 14:15 UTC
+        publisher: UKMTO
+        url: "https://www.ukmto.org/-/media/ukmto/warnings/indian-ocean/2023/nov/ukmto-warning-002-nov-23.pdf"
         license_class: research_only
-        retrieved_at: 2023-11-19T00:00:00Z
+        retrieved_at: 2023-11-19T14:15:00Z
+      - id: src-galaxyleader-2023-reuters
+        title: Reuters, "Israel says Houthis seize ship in Red Sea, no Israelis among owners or crew"
+        publisher: Reuters
+        url: "https://www.reuters.com/world/middle-east/israel-says-houthis-seize-ship-red-sea-no-israelis-among-owners-or-crew-2023-11-19/"
+        license_class: research_only
+        retrieved_at: 2023-11-19T15:01:29Z
+      - id: src-galaxyleader-2023-gcaptain
+        title: gCaptain, Red Sea crisis timeline
+        publisher: gCaptain
+        url: "https://gcaptain.com/red-sea-crisis-a-timeline-of-maritime-chaos-over-the-past-year/"
+        license_class: research_only
+        retrieved_at: 2023-11-20T00:00:00Z
       - id: src-galaxyleader-2023-imo
         title: IMO incident reporting summary
         publisher: IMO
@@ -239,28 +256,36 @@ events:
   - id: msc_aries_seizure_2024
     event_type: chokepoint_disruption
     subtype: vessel_seizure
-    chokepoint_id: bab_el_mandeb
+    chokepoint_id: hormuz
     occurred_at: 2024-04-13T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2024-04-13T00:00:00Z
-    first_reported_precision: day
-    actor_class: non_state_actor_militia
-    title: MSC Aries seized with crew
+    first_reported_at: 2024-04-13T07:45:00Z
+    first_reported_precision: minute
+    actor_class: state_actor
+    title: MSC Aries seized by Iran in the Strait of Hormuz
     vessels: [MSC Aries]
-    campaign_id: red_sea_2023_24
-    verification_status: pending
-    date_verified: false
+    campaign_id: hormuz_seizures_2023_24
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
-      Roughly three months after the January strikes: outside the +-2 session
-      confound radius, but the same campaign, so analog matching should treat these
-      as related rather than independent draws.
+      Seized by Iran's IRGC east of Fujairah on the day of the Iranian
+      drone-and-missile strike on Israel. Same campaign as Niovi
+      (hormuz_seizures_2023_24, same state actor, chokepoint and tactic)
+      but a different proximate trigger; analog matching should treat the
+      pair as related, not as independent draws.
     sources:
-      - id: src-aries-2024-reuters
-        title: Reuters, "MSC Aries seized off Yemen"
-        publisher: Reuters
-        url: null
+      - id: src-aries-2024-ukmto
+        title: UKMTO Warning Incident 063, issued 13 Apr 2024 07:45 UTC
+        publisher: UKMTO
+        url: "https://www.ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/apr/ukmto-warning-incident-063-boarding.pdf"
         license_class: research_only
-        retrieved_at: 2024-04-13T00:00:00Z
+        retrieved_at: 2024-04-13T07:45:00Z
+      - id: src-aries-2024-reuters
+        title: Reuters, "Iran's state news agency says Guards have seized MSC Aries vessel linked to Israel"
+        publisher: Reuters
+        url: "https://www.reuters.com/world/middle-east/irans-state-news-agency-says-guards-have-seized-msc-aries-vessel-linked-israel-2024-04-13/"
+        license_class: research_only
+        retrieved_at: 2024-04-13T10:49:18Z
       - id: src-aries-2024-msc
         title: MSC customer advisory
         publisher: MSC

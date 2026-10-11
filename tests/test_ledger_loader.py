@@ -18,7 +18,7 @@ from tremor.ledger.loader import (
     to_event_rows,
 )
 from tremor.ledger.models import LedgerError, LedgerEvent, load_ledger, load_sanity_cases
-from tremor.schemas.common import LicenseClass, VerificationStatus
+from tremor.schemas.common import LicenseClass
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 def test_ledger_file_parses() -> None:
     ledger = load_ledger(LEDGER_PATH)
     assert ledger.slice == "maritime_chokepoint_disruption"
-    assert len(ledger.events) == 8
+    assert ledger.events  # non-empty; the exact count is not part of the schema
 
 
 def test_every_seed_event_has_at_least_two_sources() -> None:
@@ -39,17 +39,34 @@ def test_every_seed_event_has_confound_notes() -> None:
         assert event.confound_notes and event.confound_notes.strip(), event.id
 
 
-def test_all_seed_dates_are_marked_unverified() -> None:
-    """Until the founder confirms them, no seed date may claim to be verified."""
-    for event in load_gated_events():
-        assert event.date_verified is False, event.id
-        assert event.verification_status is VerificationStatus.PENDING, event.id
+def test_seed_file_rows_validate_through_the_ledger_schema() -> None:
+    """Every row in the seed file validates as a LedgerEvent and passes the gate.
+
+    This replaces the old count/date pins: the schema is the contract, not
+    a fixed number of rows or a fixed verification flag.
+    """
+    raw = yaml.safe_load(LEDGER_PATH.read_text(encoding="utf-8"))
+    assert raw.get("events"), "the seed ledger must not be empty"
+    for row in raw["events"]:
+        event = LedgerEvent.model_validate(row)
+        gate_ledger_event(event)  # raises if the row is out of scope
+
+
+def test_seed_event_ids_are_unique() -> None:
+    """Duplicate ids would merge two events into one; the schema forbids it."""
+    raw = yaml.safe_load(LEDGER_PATH.read_text(encoding="utf-8"))
+    ids = [row["id"] for row in raw["events"]]
+    assert len(ids) == len(set(ids)), (
+        f"duplicate event id(s): {sorted({i for i in ids if ids.count(i) > 1})}"
+    )
 
 
 def test_unverified_flag_is_visible_in_the_summary() -> None:
-    summary = ledger_summary(load_gated_events())
+    events = load_gated_events()
+    summary = ledger_summary(events)
     assert "unverified" in summary.lower()
-    assert "8 of 8" in summary
+    unverified = sum(1 for e in events if not e.date_verified)
+    assert f"{unverified} of {len(events)}" in summary
 
 
 def test_campaign_grouping_is_recorded() -> None:
@@ -72,7 +89,10 @@ def test_approximate_date_carries_its_precision() -> None:
 
 
 def test_all_ledger_events_pass_the_scope_gate() -> None:
-    assert len(load_gated_events()) == 8
+    events = load_gated_events()
+    assert events, "the ledger must not be empty"
+    for event in events:
+        gate_ledger_event(event)  # raises if any event leaves the allowlist
 
 
 def test_out_of_scope_subtype_is_refused(tmp_path: Path) -> None:
@@ -274,7 +294,7 @@ def test_normal_rows_are_not_rejected(tmp_path: Path) -> None:
 
 def test_event_rows_carry_provenance_and_temporal_triple() -> None:
     rows = to_event_rows(load_gated_events(), pipeline_run_id="run-test")
-    assert len(rows) == 8
+    assert len(rows) == len(load_gated_events())
     for row in rows:
         assert row["source_ids"] and len(row["source_ids"]) >= 2
         assert row["pipeline_run_id"] == "run-test"

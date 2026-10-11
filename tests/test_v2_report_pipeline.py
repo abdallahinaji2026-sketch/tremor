@@ -10,6 +10,7 @@ import pytest
 import yaml
 
 from tremor.exposure import ExposureLoadError, build_exposure_graph, load_exposure_file, load_exposure_files
+from tremor.ledger.loader import load_gated_events
 from tremor.report.index import INDEX_COLUMNS, IndexRow, render_index
 from tremor.report.render import build_score_summaries, gate_report_text, license_audit
 
@@ -181,7 +182,7 @@ def test_build_reports_materializes_stats_and_writes_gated_pages(
     result = build_reports(out_dir=tmp_path, con=con, pipeline_run_id="v2-test-run", now=NOW)
 
     # one artifact + one report per ledger event
-    assert len(result.events) == 8
+    assert len(result.events) == len(load_gated_events())
     for artifact in result.events:
         assert (tmp_path / artifact.report_name).exists()
 
