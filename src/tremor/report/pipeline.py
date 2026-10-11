@@ -141,6 +141,27 @@ def _match_all_analogs(events: Sequence[LedgerEvent], *, run_id: str, now: datet
     }
 
 
+def _confounded_exclusions(event: LedgerEvent, events: Sequence[LedgerEvent]) -> int:
+    """Candidates dropped from THIS target's analog pool solely because they are
+    flagged confounded.
+
+    Counts a candidate only when it would otherwise have qualified: strictly
+    prior to the target, not the target itself, and not in the target's cluster.
+    The analog engine drops confounded candidates by default, so this is the
+    number the Limits box must report as excluded.
+    """
+    n = 0
+    for other in events:
+        if other.id == event.id or not other.confounded:
+            continue
+        if other.first_reported_at >= event.first_reported_at:
+            continue
+        if other.cluster_id is not None and other.cluster_id == event.cluster_id:
+            continue
+        n += 1
+    return n
+
+
 def _exposure_summaries(graph, event_id: str, edge_file: CuratedExposureFile | None, instruments) -> list[ExposureSummary]:
     """Render the event's evidence-backed paths into report rows.
 
@@ -271,6 +292,7 @@ def build_reports(
                 ),
                 n_independent_analogs=n_independent,
                 n_lacking_cluster=n_lacking,
+                n_excluded_as_confounded=_confounded_exclusions(event, events),
             ),
             sources=tuple(sources),
             shareable=False,

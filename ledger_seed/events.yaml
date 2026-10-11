@@ -267,6 +267,10 @@ events:
     campaign_id: hormuz_seizures_2023_24
     verification_status: verified
     date_verified: true
+    confounded: true
+    confound_reason: >-
+      Seized on the same day as Iran's drone-and-missile strike on Israel
+      (13 Apr 2024), an overlapping event inside the confound radius.
     confound_notes: >-
       Seized by Iran's IRGC east of Fujairah on the day of the Iranian
       drone-and-missile strike on Israel. Same campaign as Niovi

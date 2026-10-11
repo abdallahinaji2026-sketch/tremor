@@ -118,7 +118,7 @@
     <tr><td>Number of analog events considered</td><td>{{ r.limits.n_analog_events }}</td></tr>
     <tr><td>Are those analog events independent?</td><td>{{ r.limits.independence }}</td></tr>
     <tr><td>Independent analog groups</td><td>{% if r.limits.n_independent_analogs is not none %}{{ r.limits.n_independent_analogs }}{% else %}not recorded{% endif %}{% if r.limits.n_lacking_cluster %} ({{ r.limits.n_lacking_cluster }} events lack cluster_id){% endif %}</td></tr>
-    {% if r.limits.n_excluded_as_confounded is defined %}<tr><td>Excluded as confounded</td><td>{{ r.limits.n_excluded_as_confounded }}</td></tr>{% endif %}
+    <tr><td>Excluded as confounded</td><td>{{ r.limits.n_excluded_as_confounded }}</td></tr>
     <tr><td>What analog CARs are</td><td>{{ r.limits.historical_note }}</td></tr>
     <tr><td>Why the count is small</td><td>{{ r.limits.independence_note }}</td></tr>
     {% else %}

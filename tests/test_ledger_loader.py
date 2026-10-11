@@ -69,6 +69,26 @@ def test_unverified_flag_is_visible_in_the_summary() -> None:
     assert f"{unverified} of {len(events)}" in summary
 
 
+def test_msc_aries_is_marked_confounded_with_a_reason() -> None:
+    events = {e.id: e for e in load_gated_events()}
+    aries = events["msc_aries_seizure_2024"]
+    assert aries.confounded is True
+    assert aries.confound_reason and "strike" in aries.confound_reason.lower()
+
+
+def test_magic_seas_and_eternity_c_are_marked_confounded() -> None:
+    from tremor.ledger.models import load_curation_template
+
+    rows = load_curation_template(
+        REPO_ROOT / "ledger_seed" / "curation_vessel_attack_vessel_seizure.yaml"
+    )
+    by_date = {r["date"]: r for r in rows}
+    magic = by_date["2025-07-06"]
+    eternity = by_date["2025-07-07"]
+    assert magic.get("confounded") is True and magic.get("confound_reason")
+    assert eternity.get("confounded") is True and eternity.get("confound_reason")
+
+
 def test_campaign_grouping_is_recorded() -> None:
     events = {e.id: e for e in load_gated_events()}
     assert events["galaxy_leader_seizure_2023"].campaign_id == "red_sea_2023_24"

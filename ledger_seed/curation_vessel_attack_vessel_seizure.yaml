@@ -89,6 +89,10 @@ rows:
     chokepoint_id: bab_el_mandeb
     subtype: vessel_attack
     date_verified: true
+    confounded: true
+    confound_reason: >-
+      Attacked within two calendar days of Eternity C (7 Jul 2025); the two
+      overlap inside the confound window and are not independent.
     cluster_id: red_sea_2025_resumption
     independence_note: "Campaign resumed after a pause of about six months. Same cluster as Eternity C."
 
@@ -104,6 +108,10 @@ rows:
     chokepoint_id: bab_el_mandeb
     subtype: vessel_attack
     date_verified: true           # attack began Mon 7 Jul (BBC cites UKMTO "on Monday"); HRW says 7 Jul; ship sank 9 Jul
+    confounded: true
+    confound_reason: >-
+      Attacked within two calendar days of Magic Seas (6 Jul 2025); the two
+      overlap inside the confound window and are not independent.
     cluster_id: red_sea_2025_resumption
     independence_note: "Attacked within days of Magic Seas. Not independent of it."
 
