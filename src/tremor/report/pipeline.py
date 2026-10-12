@@ -31,7 +31,7 @@ from tremor.analog import features_for, independent_analog_count, match_analogs
 from tremor.db.append import append_rows, build_analog_stats_rows
 from tremor.db.connection import DERIVED_DIR, REPO_ROOT, connect
 from tremor.exposure import CuratedExposureFile, build_exposure_graph, load_exposure_files
-from tremor.ledger.loader import load_gated_events
+from tremor.ledger.loader import assert_beachhead_has_cluster, load_gated_events
 from tremor.ledger.models import LedgerEvent
 from tremor.report.index import IndexRow, write_index
 from tremor.report.render import (
@@ -117,6 +117,7 @@ def _match_all_analogs(events: Sequence[LedgerEvent], *, run_id: str, now: datet
             ),
             other.first_reported_at,
             other.license_class,
+            getattr(other, 'confounded', False),
         )
         for other in events
     ]
@@ -138,6 +139,27 @@ def _match_all_analogs(events: Sequence[LedgerEvent], *, run_id: str, now: datet
         )
         for event in events
     }
+
+
+def _confounded_exclusions(event: LedgerEvent, events: Sequence[LedgerEvent]) -> int:
+    """Candidates dropped from THIS target's analog pool solely because they are
+    flagged confounded.
+
+    Counts a candidate only when it would otherwise have qualified: strictly
+    prior to the target, not the target itself, and not in the target's cluster.
+    The analog engine drops confounded candidates by default, so this is the
+    number the Limits box must report as excluded.
+    """
+    n = 0
+    for other in events:
+        if other.id == event.id or not other.confounded:
+            continue
+        if other.first_reported_at >= event.first_reported_at:
+            continue
+        if other.cluster_id is not None and other.cluster_id == event.cluster_id:
+            continue
+        n += 1
+    return n
 
 
 def _exposure_summaries(graph, event_id: str, edge_file: CuratedExposureFile | None, instruments) -> list[ExposureSummary]:
@@ -185,6 +207,15 @@ def build_reports(
     con = con if con is not None else connect()
 
     events = load_gated_events()
+    missing_cluster = assert_beachhead_has_cluster(events)
+    if missing_cluster:
+        # cluster_id is explicit and never derived; a beachhead event that joined a
+        # campaign without one cannot be grouped for independence. Backfill it in
+        # the ledger (see `tremor curation merge`) rather than guessing here.
+        raise ReportBuildError(
+            "beachhead events have a campaign but no cluster_id: "
+            + ", ".join(missing_cluster)
+        )
     m2: M2Result = run_m2(price_csv=str(csv_path))
     analog_sets = _match_all_analogs(events, run_id=run_id, now=now)
     cluster_of = {e.id: e.cluster_id for e in events}
@@ -266,10 +297,11 @@ def build_reports(
                 independence=(
                     "not recorded: no cluster_id on analogs yet; analog groups may be non-independent"
                     if all(o.cluster_id is None for o in events)
-                    else "distinct cluster_ids were used; analogs in the target's cluster were excluded"
+                    else "distinct cluster_ids were used; analogs in the event's own cluster were excluded"
                 ),
                 n_independent_analogs=n_independent,
                 n_lacking_cluster=n_lacking,
+                n_excluded_as_confounded=_confounded_exclusions(event, events),
             ),
             sources=tuple(sources),
             shareable=False,

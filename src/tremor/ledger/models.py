@@ -93,6 +93,8 @@ class LedgerEvent(TremorModel):
     #: Required in practice, not optional: a curated event without a note about
     #: what else was happening is not curated.
     confound_notes: str = Field(min_length=1)
+    confounded: bool = False
+    confound_reason: str | None = None
     sources: tuple[LedgerSource, ...] = Field(min_length=LEDGER_MIN_SOURCES)
 
     @model_validator(mode="after")

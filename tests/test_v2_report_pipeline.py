@@ -10,6 +10,7 @@ import pytest
 import yaml
 
 from tremor.exposure import ExposureLoadError, build_exposure_graph, load_exposure_file, load_exposure_files
+from tremor.ledger.loader import load_gated_events
 from tremor.report.index import INDEX_COLUMNS, IndexRow, render_index
 from tremor.report.render import build_score_summaries, gate_report_text, license_audit
 
@@ -181,7 +182,7 @@ def test_build_reports_materializes_stats_and_writes_gated_pages(
     result = build_reports(out_dir=tmp_path, con=con, pipeline_run_id="v2-test-run", now=NOW)
 
     # one artifact + one report per ledger event
-    assert len(result.events) == 8
+    assert len(result.events) == len(load_gated_events())
     for artifact in result.events:
         assert (tmp_path / artifact.report_name).exists()
 
@@ -197,8 +198,9 @@ def test_build_reports_materializes_stats_and_writes_gated_pages(
     assert all(r[7] == "research_only" for r in rows)
     # median/IQR are computed where the sample allows, NULLs where it does not
     assert any(r[4] is not None for r in rows)
-    # n_independent stays NULL ("not recorded") while no analog carries a cluster
-    assert all(r[3] is None for r in rows)
+    # n_independent is computed from distinct cluster_ids now that the seed
+    # events carry cluster_id (it stays NULL only for an event with no analogs)
+    assert any(r[3] is not None for r in rows)
 
     again = build_reports(out_dir=tmp_path, con=con, pipeline_run_id="v2-test-run", now=NOW)
     assert again.analog_stats_rows_written == 0  # idempotent on the natural key
@@ -208,6 +210,8 @@ def test_build_reports_materializes_stats_and_writes_gated_pages(
     assert "bab_el_mandeb" in red_sea and "BNO" in red_sea
     assert "evidence_redsea_bno_001.yaml" in red_sea
     assert "event_confidence (confidence_v2)" in red_sea
+    # the Limits box always reports the confounded-exclusion count
+    assert "Excluded as confounded" in red_sea
 
     # every other event borrows no exposure edges
     other = (tmp_path / "report_ever_given_2021.html").read_text(encoding="utf-8")
@@ -221,3 +225,30 @@ def test_build_reports_materializes_stats_and_writes_gated_pages(
     for column in INDEX_COLUMNS:
         assert f">{column}<" in index
     gate_report_text(index)
+
+
+# -- confounded events are excluded from the analog pool and reported ---------------
+
+def test_confounded_exclusions_counts_only_otherwise_eligible_priors() -> None:
+    from types import SimpleNamespace
+
+    from tremor.report.pipeline import _confounded_exclusions
+
+    def ev(eid: str, day: int, *, confounded: bool = False, cluster: str | None = None):
+        return SimpleNamespace(
+            id=eid,
+            confounded=confounded,
+            first_reported_at=datetime(2024, 1, day, tzinfo=UTC),
+            cluster_id=cluster,
+        )
+
+    target = ev("target", 10, cluster="c")
+    events = [
+        target,
+        ev("eligible_confounded", 5, confounded=True),                     # counts
+        ev("later_confounded", 20, confounded=True),                       # not prior
+        ev("same_cluster_confounded", 4, confounded=True, cluster="c"),    # same cluster
+        ev("target_itself", 10, confounded=True, cluster="c"),             # the target
+        ev("clean_prior", 3),                                              # not confounded
+    ]
+    assert _confounded_exclusions(target, events) == 1

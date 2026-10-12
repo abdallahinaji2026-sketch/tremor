@@ -74,6 +74,7 @@ class LimitsSummary:
     n_independent_analogs: int | None = None  # None == not recorded
     #: how many analogs have no cluster_id (and so could not be grouped by campaign)
     n_lacking_cluster: int = 0
+    n_excluded_as_confounded: int = 0
     historical_note: str = (
         "Analog CARs are measured historical quantities. They describe what happened, "
         "and must not be read as a forecast or expectation."

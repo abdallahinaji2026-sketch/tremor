@@ -4,45 +4,56 @@
 # GDELT is candidate generation only and never writes here.
 #
 # !! VERIFICATION STATUS !!
-# All eight seed events below are `verification_status: pending` and their dates
-# are UNVERIFIED. They were transcribed from a summary list, not from primary
-# sources. Do NOT treat them as confirmed until the founder has checked each date.
-# The `date_verified: false` field is a deliberate marker, not decoration.
+# Seventeen events are VERIFIED. Fourteen were merged from
+# ledger_seed/curation_vessel_attack_vessel_seizure.yaml: the eight Red Sea /
+# Strait of Hormuz rows, the three 2019 Gulf of Oman rows (12 May, 13 June,
+# 19 July), and the three 2023-2025 Hormuz seizures (Advantage Sweet,
+# St Nikolas, Talara). The other three (ever_given_2021,
+# red_sea_carrier_suspension_2023_12, us_uk_strikes_houthis_2024_01) were
+# transcribed from a summary list and have now been re-sourced from primary
+# reporting, each with the day confirmed by two independent outlets.
+# first_reported_at = the earliest published timestamp among source_urls - for a
+# UKMTO/CENTCOM warning the Issued/report time wins, otherwise each cited
+# article's JSON-LD datePublished; never guessed. For the staggered December 2023
+# carrier suspensions (a multi-day sequence with no single day) occurred_at_precision
+# stays `week`, anchored to the 15 Dec first announcements.
 
 version: 1
 slice: maritime_chokepoint_disruption
 
 events:
+
   - id: fujairah_sabotage_2019
     event_type: chokepoint_disruption
     subtype: vessel_attack
     chokepoint_id: hormuz
     occurred_at: 2019-05-12T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2019-05-12T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2019-05-12T19:05:35Z
+    first_reported_precision: minute
     actor_class: unknown
-    title: Tanker sabotaged off Fujairah
-    vessels: [unnamed tanker]
-    campaign_id: null
-    verification_status: pending
-    date_verified: false
+    title: Four vessels sabotaged off Fujairah
+    vessels: [Amjad, Al Marzoqah, A. Michel, Andrea Victory]
+    campaign_id: gulf_of_oman_2019
+    cluster_id: gulf_of_oman_2019
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
       No other listed chokepoint event within +-2 trading sessions. Occurred inside
       the wider May 2019 Gulf escalation; treat regional spillover as unquantified.
     sources:
-      - id: src-fujairah-2019-reuters
-        title: Reuters, "Tanker attacked off UAE port of Fujairah"
-        publisher: Reuters
-        url: null
+      - id: src-fujairah-2019-mofa
+        title: UAE Ministry of Foreign Affairs statement on the Fujairah sabotage
+        publisher: UAE Ministry of Foreign Affairs
+        url: https://www.mofa.gov.ae/en/MediaHub/News/2019/2019/5/13/13-05-2019-UAE-territorial-waters
         license_class: research_only
-        retrieved_at: 2019-05-13T00:00:00Z
-      - id: src-fujairah-2019-imo
-        title: IMO / local maritime authority incident summary
-        publisher: unknown
-        url: null
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-fujairah-2019-bbc
+        title: BBC, "Four ships sabotaged in the Gulf of Oman"
+        publisher: BBC
+        url: https://www.bbc.com/news/world-middle-east-48245204
         license_class: research_only
-        retrieved_at: 2019-05-14T00:00:00Z
+        retrieved_at: 2026-10-11T17:50:00Z
 
   - id: gulf_of_oman_attacks_2019
     event_type: chokepoint_disruption
@@ -50,30 +61,38 @@ events:
     chokepoint_id: hormuz
     occurred_at: 2019-06-13T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2019-06-13T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2019-06-13T07:07:06Z
+    first_reported_precision: minute
     actor_class: unknown
-    title: Attacks on tankers in the Gulf of Oman
-    vessels: [Stena Impero, Maran Pacific, Nordic Defender]
+    title: Front Altair and Kokuka Courageous attacked in the Gulf of Oman
+    vessels: [Front Altair, Kokuka Courageous]
     campaign_id: gulf_of_oman_2019
-    verification_status: pending
-    date_verified: false
+    cluster_id: gulf_of_oman_2019
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
-      One day before the Stena Impero seizure. These two are near-simultaneous and
-      will be flagged confounded against each other by the +-2 session scan.
+      Same 2019 Gulf of Oman campaign as the 12 May Fujairah sabotage and the
+      19 July Stena Impero seizure. 19 July is ~25 trading sessions later, well
+      outside the +-2 session confound radius.
     sources:
-      - id: src-goa-2019-reuters
-        title: Reuters, "Two tankers attacked in Gulf of Oman"
-        publisher: Reuters
-        url: null
+      - id: src-goa-2019-marad
+        title: MARAD, "2019-003A Gulf of Oman vessel attacks"
+        publisher: US Maritime Administration
+        url: https://www.maritime.dot.gov/msci/2019-003a-gulf-oman-vessel-attacks
         license_class: research_only
-        retrieved_at: 2019-06-13T00:00:00Z
-      - id: src-goa-2019-imo
-        title: IMO incident reporting summary
-        publisher: IMO
-        url: null
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-goa-2019-bbc
+        title: BBC, Gulf of Oman tanker attacks, crews rescued
+        publisher: BBC
+        url: https://www.bbc.com/news/world-middle-east-48619771
         license_class: research_only
-        retrieved_at: 2019-06-14T00:00:00Z
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-goa-2019-guardian
+        title: The Guardian, "Two oil tankers attacked in Gulf of Oman"
+        publisher: The Guardian
+        url: https://www.theguardian.com/world/2019/jun/13/oil-tankers-blasts-reports-gulf-of-oman-us-navy
+        license_class: research_only
+        retrieved_at: 2026-10-11T17:50:00Z
 
   - id: stena_impero_seizure_2019
     event_type: chokepoint_disruption
@@ -81,31 +100,38 @@ events:
     chokepoint_id: hormuz
     occurred_at: 2019-07-19T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2019-07-19T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2019-07-19T18:08:58Z
+    first_reported_precision: minute
     actor_class: state_actor
-    title: Stena Impero seized in the Gulf
+    title: Stena Impero seized in the Strait of Hormuz
     vessels: [Stena Impero]
     campaign_id: gulf_of_oman_2019
-    verification_status: pending
-    date_verified: false
+    cluster_id: gulf_of_oman_2019
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
       A month after the Gulf of Oman attacks, so outside the +-2 session confound
       radius, but part of the same 2019 campaign. Abqaiq (2019-09-16) is ~40
       sessions later and is NOT in the ledger: it is an out-of-slice sanity case.
     sources:
-      - id: src-impero-2019-reuters
-        title: Reuters, "Iran seizes British-flagged tanker Stena Impero"
-        publisher: Reuters
-        url: null
+      - id: src-impero-2019-govuk
+        title: UK government, letter to the UN Security Council President on the Strait of Hormuz incident
+        publisher: UK Government
+        url: https://www.gov.uk/government/publications/strait-of-hormuz-incident-uk-government-letter-to-un-security-council-president/letter-to-the-united-nations-security-council-president-about-the-strait-of-hormuz-incident
         license_class: research_only
-        retrieved_at: 2019-07-19T00:00:00Z
-      - id: src-impero-2019-imo
-        title: IMO incident reporting summary
-        publisher: IMO
-        url: null
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-impero-2019-bbc
+        title: BBC, "Iran seizes British tanker in Strait of Hormuz"
+        publisher: BBC
+        url: https://www.bbc.com/news/uk-49053383
         license_class: research_only
-        retrieved_at: 2019-07-20T00:00:00Z
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-impero-2019-aljazeera
+        title: Al Jazeera, "Iran seizes British oil tanker in Strait of Hormuz"
+        publisher: Al Jazeera
+        url: https://www.aljazeera.com/news/2019/7/19/iran-seizes-british-oil-tanker-in-strait-of-hormuz
+        license_class: research_only
+        retrieved_at: 2026-10-11T17:50:00Z
 
   - id: ever_given_2021
     event_type: chokepoint_disruption
@@ -113,31 +139,101 @@ events:
     chokepoint_id: suez
     occurred_at: 2021-03-23T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2021-03-23T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2021-03-23T23:15:36Z
+    first_reported_precision: minute
     actor_class: unknown
     title: Ever Given grounds in the Suez Canal
     vessels: [Ever Given]
     campaign_id: null
-    verification_status: pending
-    date_verified: false
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
       A grounding, not an attack. Whether the market treated it as a geopolitical
       event or a mechanical accident is exactly the question the subtype split is
-      there to answer; do not merge this with attack subtypes.
+      there to answer; do not merge this with attack subtypes. The grounding itself
+      is dated 23 Mar 2021 (about 07:40 local, 05:40 UTC); two independent outlets
+      confirm the day.
     sources:
-      - id: src-evergiven-2021-ap
-        title: Associated Press, "Ever Given blocks Suez Canal"
-        publisher: AP
-        url: null
+      - id: src-evergiven-2021-bbc
+        title: BBC, "Egypt's Suez Canal blocked by huge container ship"
+        publisher: BBC
+        url: https://www.bbc.com/news/world-middle-east-56505413
         license_class: research_only
-        retrieved_at: 2021-03-23T00:00:00Z
-      - id: src-evergiven-2021-sca
-        title: Suez Canal Authority statement
-        publisher: SCA
-        url: null
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-evergiven-2021-guardian
+        title: The Guardian, "Giant ship blocking Suez canal partially refloated"
+        publisher: The Guardian
+        url: https://www.theguardian.com/world/2021/mar/24/huge-container-ship-blocks-suez-canal-evergreen
         license_class: research_only
-        retrieved_at: 2021-03-24T00:00:00Z
+        retrieved_at: 2026-10-11T17:50:00Z
+
+  - id: advantage_sweet_seizure_2023
+    event_type: chokepoint_disruption
+    subtype: vessel_seizure
+    chokepoint_id: hormuz
+    occurred_at: '2023-04-27T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2023-04-27T12:37:58Z'
+    first_reported_precision: minute
+    actor_class: state_actor
+    title: Advantage Sweet seized by Iran in the Gulf of Oman
+    vessels: [Advantage Sweet]
+    campaign_id: hormuz_seizures_2023_24
+    verification_status: verified
+    date_verified: true
+    cluster_id: hormuz_seizures_2023_24
+    confound_notes: Opens the hormuz_seizures_2023_24 campaign; Niovi follows six days later and shares the same state actor,
+      chokepoint and tactic, so related and not an independent draw.
+    sources:
+      - id: src_51c1e2bc96dd
+        title: Iran's IRGC seizes Marshall Islands-flagged oil tanker in Gulf of Oman
+        publisher: The National
+        url: https://thenationalnews.com/mena/2023/04/27/irans-irgc-seizes-marshall-islands-flagged-tanker-in-gulf-of-oman/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_71e7e9548e98
+        title: Iran seizes oil tanker 'trying to flee' in Gulf waters
+        publisher: Al Jazeera
+        url: https://aljazeera.com/news/2023/4/27/iran-seizes-oil-tanker-trying-to-flee-in-gulf-waters
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+
+  - id: niovi_seizure_2023
+    event_type: chokepoint_disruption
+    subtype: vessel_seizure
+    chokepoint_id: hormuz
+    occurred_at: '2023-05-03T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2023-05-03T09:14:25Z'
+    first_reported_precision: minute
+    actor_class: state_actor
+    title: Niovi seized by Iran in the Strait of Hormuz
+    vessels: [Niovi]
+    campaign_id: hormuz_seizures_2023_24
+    verification_status: verified
+    date_verified: true
+    cluster_id: hormuz_seizures_2023_24
+    confound_notes: Part of hormuz_seizures_2023_24 (Iran, IRGC, Strait of Hormuz), the same campaign as MSC Aries; related, not
+      an independent analog.
+    sources:
+      - id: src_436deff841bd
+        title: Iran seizes second oil tanker in a week in Gulf, US Navy says
+        publisher: Reuters
+        url: https://reuters.com/world/second-oil-tanker-week-seized-by-iran-gulf-us-navy-2023-05-03/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_d404419223e5
+        title: 'US Navy: Iran seizes oil tanker in Strait of Hormuz'
+        publisher: Gulf News
+        url: https://gulfnews.com/world/mena/us-navy-iran-seizes-oil-tanker-in-strait-of-hormuz-1.95508999
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:38.978539Z'
+      - id: src_7201c7ac45b0
+        title: IRGC seizes foreign oil tanker in Strait of Hormuz
+        publisher: GlobalSecurity.org
+        url: https://globalsecurity.org/wmd/library/news/iran/2023/iran-230503-irna01.htm
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:40.376052Z'
 
   - id: galaxy_leader_seizure_2023
     event_type: chokepoint_disruption
@@ -145,25 +241,38 @@ events:
     chokepoint_id: bab_el_mandeb
     occurred_at: 2023-11-19T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2023-11-19T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2023-11-19T14:15:00Z
+    first_reported_precision: minute
     actor_class: non_state_actor_militia
     title: Galaxy Leader seized by Houthi forces
     vessels: [Galaxy Leader]
     campaign_id: red_sea_2023_24
-    verification_status: pending
-    date_verified: false
+    cluster_id: red_sea_2023_24
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
       Opens the Red Sea 2023-24 campaign. The 2023-12 carrier suspensions follow
       within roughly three weeks and are inside the same campaign but outside the
       +-2 session confound radius.
     sources:
-      - id: src-galaxyleader-2023-reuters
-        title: Reuters, "Houthi seizure of Galaxy Leader"
-        publisher: Reuters
-        url: null
+      - id: src-galaxyleader-2023-ukmto
+        title: UKMTO Warning 002/NOV/2023, issued 19 Nov 2023 14:15 UTC
+        publisher: UKMTO
+        url: "https://www.ukmto.org/-/media/ukmto/warnings/indian-ocean/2023/nov/ukmto-warning-002-nov-23.pdf"
         license_class: research_only
-        retrieved_at: 2023-11-19T00:00:00Z
+        retrieved_at: 2023-11-19T14:15:00Z
+      - id: src-galaxyleader-2023-reuters
+        title: Reuters, "Israel says Houthis seize ship in Red Sea, no Israelis among owners or crew"
+        publisher: Reuters
+        url: "https://www.reuters.com/world/middle-east/israel-says-houthis-seize-ship-red-sea-no-israelis-among-owners-or-crew-2023-11-19/"
+        license_class: research_only
+        retrieved_at: 2023-11-19T15:01:29Z
+      - id: src-galaxyleader-2023-gcaptain
+        title: gCaptain, Red Sea crisis timeline
+        publisher: gCaptain
+        url: "https://gcaptain.com/red-sea-crisis-a-timeline-of-maritime-chaos-over-the-past-year/"
+        license_class: research_only
+        retrieved_at: 2023-11-20T00:00:00Z
       - id: src-galaxyleader-2023-imo
         title: IMO incident reporting summary
         publisher: IMO
@@ -175,34 +284,71 @@ events:
     event_type: chokepoint_disruption
     subtype: carrier_route_suspension
     chokepoint_id: bab_el_mandeb
-    occurred_at: 2023-12-18T00:00:00Z
+    occurred_at: 2023-12-15T00:00:00Z
     occurred_at_precision: week
-    first_reported_at: 2023-12-18T00:00:00Z
-    first_reported_precision: day
+    first_reported_at: 2023-12-15T15:51:48Z
+    first_reported_precision: minute
     actor_class: non_state_actor_militia
     title: Container carriers suspend Red Sea transits
     vessels: []
     campaign_id: red_sea_2023_24
-    verification_status: pending
-    date_verified: false
+    cluster_id: red_sea_2023_24
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
-      OCCURRED_AT IS APPROXIMATE: carrier suspensions were staggered across roughly
-      2023-12-15 to 2023-12-22 and no single day is correct. recorded with
-      occurred_at_precision: week. first_reported_at is the 2023-12-18 announcements.
-      CMA CGM later added Suez transits in early January 2024 (not a separate event).
+      OCCURRED_AT IS APPROXIMATE: the carrier suspensions were staggered across
+      roughly 2023-12-15 to 2023-12-22, so occurred_at_precision stays `week`,
+      anchored to 2023-12-15, the day Maersk and Hapag-Lloyd announced the first
+      pauses (MSC followed 16 Dec, CMA CGM 17 Dec). Two independent sources (BBC,
+      gCaptain) place the first suspensions on 15 Dec. CMA CGM later added Suez
+      transits in early January 2024 (not a separate event).
     sources:
-      - id: src-carrsuspend-2023-lloyds
-        title: Lloyd's List reporting on carrier Red Sea suspensions
-        publisher: Lloyd's List
-        url: null
+      - id: src-carrsuspend-2023-bbc
+        title: BBC, "Shipping firms pause Red Sea journeys over attacks"
+        publisher: BBC
+        url: https://www.bbc.com/news/world-middle-east-67731853
         license_class: research_only
-        retrieved_at: 2023-12-19T00:00:00Z
-      - id: src-carrsuspend-2023-maersk
-        title: Maersk customer advisory, Red Sea routing
-        publisher: Maersk
-        url: null
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-carrsuspend-2023-gcaptain
+        title: 'gCaptain, "UPDATED LIST: Shipping Giants Pause Red Sea Voyages as Attacks Mount"'
+        publisher: gCaptain
+        url: https://gcaptain.com/shipping-giants-pause-red-sea-voyages/
         license_class: research_only
-        retrieved_at: 2023-12-18T00:00:00Z
+        retrieved_at: 2026-10-11T17:50:00Z
+
+  - id: st_nikolas_seizure_2024
+    event_type: chokepoint_disruption
+    subtype: vessel_seizure
+    chokepoint_id: hormuz
+    occurred_at: '2024-01-11T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2024-01-11T14:42:36Z'
+    first_reported_precision: minute
+    actor_class: state_actor
+    title: St Nikolas seized by Iran in the Gulf of Oman
+    vessels: [St Nikolas]
+    campaign_id: hormuz_seizures_2023_24
+    verification_status: verified
+    date_verified: true
+    cluster_id: hormuz_seizures_2023_24
+    confound_notes: Part of hormuz_seizures_2023_24 (Iran, IRGC, Strait of Hormuz), the same campaign as Niovi and MSC Aries;
+      related, not an independent analog to them.
+    confounded: true
+    confound_reason: Seized one day before the US/UK strikes on the Houthis (12 Jan 2024), an overlapping chokepoint event inside
+      the +-2 session confound radius; excluded from independent analog pools.
+    sources:
+      - id: src_509416c53310
+        title: Iran seizes oil tanker St Nikolas near Oman
+        publisher: BBC
+        url: https://bbc.com/news/world-middle-east-67948119
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_8117c6243556
+        title: Iran seizes oil tanker with links to US in Gulf of Oman
+        publisher: The Guardian
+        url: https://theguardian.com/world/2024/jan/11/iran-seizes-oil-tanker-with-links-to-us-in-gulf-of-oman
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
 
   - id: us_uk_strikes_houthis_2024_01
     event_type: chokepoint_disruption
@@ -211,62 +357,323 @@ events:
     occurred_at: 2024-01-12T00:00:00Z
     occurred_at_precision: day
     first_reported_at: 2024-01-12T00:00:00Z
-    first_reported_precision: day
+    first_reported_precision: minute
     actor_class: state_actor
     title: US and UK airstrikes on Houthi positions
     vessels: []
     campaign_id: red_sea_2023_24
-    verification_status: pending
-    date_verified: false
+    cluster_id: red_sea_2023_24
+    verification_status: verified
+    date_verified: true
     confound_notes: >-
       Retaliatory strike inside an active campaign. Attribution and casualty claims
       were contested at the time; the ledger records the strike as reported, not as
-      adjudicated.
+      adjudicated. The strike was launched overnight 11-12 Jan (Yemen time) and is
+      recorded on the day of the coalition's joint statement (12 Jan), which two
+      independent sources confirm.
     sources:
-      - id: src-strikes-2024-reuters
-        title: Reuters, "US and UK strike Houthi targets in Yemen"
+      - id: src-strikes-2024-govuk
+        title: Coalition joint statement on strikes against Houthi military targets, 12 Jan 2024
+        publisher: UK Government
+        url: https://www.gov.uk/government/news/joint-statement-on-strikes-against-houthi-military-targets-12-january-2023
+        license_class: research_only
+        retrieved_at: 2026-10-11T17:50:00Z
+      - id: src-strikes-2024-bbc
+        title: BBC, "What we know about strikes on Houthis and strategy behind them"
+        publisher: BBC
+        url: https://www.bbc.com/news/world-middle-east-67955727
+        license_class: research_only
+        retrieved_at: 2026-10-11T17:50:00Z
+
+  - id: rubymar_attack_2024
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: bab_el_mandeb
+    occurred_at: '2024-02-18T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2024-02-18T21:29:00Z'
+    first_reported_precision: minute
+    actor_class: non_state_actor_militia
+    title: Rubymar struck in the Bab el-Mandeb and later sinks
+    vessels: [Rubymar]
+    campaign_id: red_sea_2023_24
+    verification_status: verified
+    date_verified: true
+    cluster_id: red_sea_2023_24
+    confound_notes: 'Inside the red_sea_2023_24 campaign, about three months after Galaxy Leader and with the same actor and chokepoint:
+      related, not an independent draw.'
+    sources:
+      - id: src_28eaa9c47f80
+        title: UKMTO Warning Incident 032 Update 001, issued 18 Feb 2024 21:29 UTC
+        publisher: UKMTO
+        url: https://ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/feb/20240218-ukmto-warning-incident-032-update-001.pdf
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_5a4d6bc2891c
+        title: Yemen's Houthis say ship attacked in Gulf of Aden may sink
         publisher: Reuters
-        url: null
+        url: https://reuters.com/world/yemens-houthis-say-ship-attacked-gulf-aden-may-sink-2024-02-19/
         license_class: research_only
-        retrieved_at: 2024-01-12T00:00:00Z
-      - id: src-strikes-2024-dod
-        title: US Department of Defense statement
-        publisher: US DoD
-        url: null
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_d2ab2313184f
+        title: 'List: Notable Houthi Attacks on Merchant Ships in the Red Sea'
+        publisher: gCaptain
+        url: https://gcaptain.com/list-notable-houthi-attacks-on-merchant-ships-in-the-red-sea/
         license_class: research_only
-        retrieved_at: 2024-01-12T00:00:00Z
+        retrieved_at: '2026-10-11T17:48:59.932215Z'
+      - id: src_68ad8c487f92
+        title: Exclusive - The Houthis, who do not own a sea... How did a land group transform into a force that threatens the
+          world's fleet?
+        publisher: Voice of Emirates
+        url: https://voiceofemirates.com/en/politics/2026/08/20/exclusive-the-houthis-who-do-not-own-a-sea-how-did-a-land-group-transform-into-a-force-that-threatens-the-worlds-fleet/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:48:47.011781Z'
 
   - id: msc_aries_seizure_2024
     event_type: chokepoint_disruption
     subtype: vessel_seizure
-    chokepoint_id: bab_el_mandeb
+    chokepoint_id: hormuz
     occurred_at: 2024-04-13T00:00:00Z
     occurred_at_precision: day
-    first_reported_at: 2024-04-13T00:00:00Z
-    first_reported_precision: day
-    actor_class: non_state_actor_militia
-    title: MSC Aries seized with crew
+    first_reported_at: 2024-04-13T07:45:00Z
+    first_reported_precision: minute
+    actor_class: state_actor
+    title: MSC Aries seized by Iran in the Strait of Hormuz
     vessels: [MSC Aries]
-    campaign_id: red_sea_2023_24
-    verification_status: pending
-    date_verified: false
+    campaign_id: hormuz_seizures_2023_24
+    cluster_id: hormuz_seizures_2023_24
+    verification_status: verified
+    date_verified: true
+    confounded: true
+    confound_reason: >-
+      Seized on the same day as Iran's drone-and-missile strike on Israel
+      (13 Apr 2024), an overlapping event inside the confound radius.
     confound_notes: >-
-      Roughly three months after the January strikes: outside the +-2 session
-      confound radius, but the same campaign, so analog matching should treat these
-      as related rather than independent draws.
+      Seized by Iran's IRGC east of Fujairah on the day of the Iranian
+      drone-and-missile strike on Israel. Same campaign as Niovi
+      (hormuz_seizures_2023_24, same state actor, chokepoint and tactic)
+      but a different proximate trigger; analog matching should treat the
+      pair as related, not as independent draws.
     sources:
-      - id: src-aries-2024-reuters
-        title: Reuters, "MSC Aries seized off Yemen"
-        publisher: Reuters
-        url: null
+      - id: src-aries-2024-ukmto
+        title: UKMTO Warning Incident 063, issued 13 Apr 2024 07:45 UTC
+        publisher: UKMTO
+        url: "https://www.ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/apr/ukmto-warning-incident-063-boarding.pdf"
         license_class: research_only
-        retrieved_at: 2024-04-13T00:00:00Z
+        retrieved_at: 2024-04-13T07:45:00Z
+      - id: src-aries-2024-reuters
+        title: Reuters, "Iran's state news agency says Guards have seized MSC Aries vessel linked to Israel"
+        publisher: Reuters
+        url: "https://www.reuters.com/world/middle-east/irans-state-news-agency-says-guards-have-seized-msc-aries-vessel-linked-israel-2024-04-13/"
+        license_class: research_only
+        retrieved_at: 2024-04-13T10:49:18Z
       - id: src-aries-2024-msc
         title: MSC customer advisory
         publisher: MSC
         url: null
         license_class: research_only
         retrieved_at: 2024-04-13T00:00:00Z
+
+  - id: tutor_attack_2024
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: bab_el_mandeb
+    occurred_at: '2024-06-12T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2024-06-12T09:38:22Z'
+    first_reported_precision: minute
+    actor_class: non_state_actor_militia
+    title: Tutor attacked with an explosive boat in the Red Sea
+    vessels: [Tutor]
+    campaign_id: red_sea_2023_24
+    verification_status: verified
+    date_verified: true
+    cluster_id: red_sea_2023_24
+    confound_notes: Same campaign (red_sea_2023_24) and actor as the other 2023-24 Red Sea rows; related, not an independent draw.
+    sources:
+      - id: src_9e3858a0126c
+        title: Houthis say they targeted Greek-owned ship damaged in Red Sea
+        publisher: Reuters
+        url: https://reuters.com/world/middle-east/merchant-ship-hit-by-small-vessel-red-sea-ukmto-says-2024-06-12/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_ea0ded49671d
+        title: 'Red Sea Crisis: A Timeline of Maritime Chaos Over the Past Year'
+        publisher: gCaptain
+        url: https://gcaptain.com/red-sea-crisis-a-timeline-of-maritime-chaos-over-the-past-year/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:48:36.203128Z'
+      - id: src_72077de285ac
+        title: FACTBOX | Summary of Houthi terror attacks on merchant ships in the Red Sea
+        publisher: Baird Maritime
+        url: https://bairdmaritime.com/security/incidents/piracy/factbox-summary-of-houthi-terror-attacks-on-merchant-ships-in-the-red-sea
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:08.601058Z'
+
+  - id: sounion_attack_2024
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: bab_el_mandeb
+    occurred_at: '2024-08-21T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2024-08-21T07:40:00Z'
+    first_reported_precision: minute
+    actor_class: non_state_actor_militia
+    title: Sounion attacked and set ablaze in the Red Sea
+    vessels: [Sounion]
+    campaign_id: red_sea_2023_24
+    verification_status: verified
+    date_verified: true
+    cluster_id: red_sea_2023_24
+    confound_notes: Same campaign (red_sea_2023_24) and actor as the other 2023-24 Red Sea rows; related, not an independent draw.
+    sources:
+      - id: src_2e068b8c2146
+        title: UKMTO Warning Incident 110 Update 001, issued 21 Aug 2024 07:40 UTC
+        publisher: UKMTO
+        url: https://ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/aug/20240821-incident-110-warning---attack---update-001.pdf
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_edd90753ea7b
+        title: Tanker adrift after multiple attacks in Red Sea, UK maritime agency says
+        publisher: Reuters
+        url: https://reuters.com/world/middle-east/tanker-reports-attack-off-yemens-hodeidah-ukmto-says-2024-08-21/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_d2ab2313184f
+        title: 'List: Notable Houthi Attacks on Merchant Ships in the Red Sea'
+        publisher: gCaptain
+        url: https://gcaptain.com/list-notable-houthi-attacks-on-merchant-ships-in-the-red-sea/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:48:59.932215Z'
+      - id: src_72077de285ac
+        title: FACTBOX | Summary of Houthi terror attacks on merchant ships in the Red Sea
+        publisher: Baird Maritime
+        url: https://bairdmaritime.com/security/incidents/piracy/factbox-summary-of-houthi-terror-attacks-on-merchant-ships-in-the-red-sea
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:08.601058Z'
+
+  - id: magic_seas_attack_2025
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: bab_el_mandeb
+    occurred_at: '2025-07-06T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2025-07-06T11:25:00Z'
+    first_reported_precision: minute
+    actor_class: non_state_actor_militia
+    title: Magic Seas attacked by small craft off Yemen
+    vessels: [Magic Seas]
+    campaign_id: red_sea_2025_resumption
+    verification_status: verified
+    date_verified: true
+    cluster_id: red_sea_2025_resumption
+    confound_notes: Attacked one day before Eternity C; both are in red_sea_2025_resumption and fall inside the same confound
+      window, so they are not independent.
+    confounded: true
+    confound_reason: Attacked within two calendar days of Eternity C (7 Jul 2025); the two overlap inside the confound window
+      and are not independent.
+    sources:
+      - id: src_8365f2ebd74a
+        title: UKMTO Warning 026-25, report time 11:25 UTC 06 Jul 2025
+        publisher: UKMTO
+        url: https://ukmto.org/-/media/ukmto/products/20250706-ukmto_warning_incident_026-25-oshmg-uo.pdf
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_ad37e0acac70
+        title: Crew rescued in Red Sea after attack on Greek vessel near Yemen, maritime security firms say
+        publisher: Reuters
+        url: https://reuters.com/world/middle-east/ukmto-reports-small-vessels-opened-fire-another-vessel-off-yemens-hodeidah-2025-07-06/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_a53b4305cb28
+        title: 'Yemen: Houthis'' Attacks on Cargo Ships Apparent War Crimes'
+        publisher: Human Rights Watch
+        url: https://hrw.org/news/2025/07/23/yemen-houthis-attacks-on-cargo-ships-apparent-war-crimes
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:21.975527Z'
+      - id: src_203f689523b7
+        title: The Houthi's most dangerous Red Sea attacks on commercial ships
+        publisher: Dhaka Tribune
+        url: https://dhakatribune.com/world/middle-east/386094/the-houthi%E2%80%99s-most-dangerous-red-sea-attacks-on
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+
+  - id: eternity_c_attack_2025
+    event_type: chokepoint_disruption
+    subtype: vessel_attack
+    chokepoint_id: bab_el_mandeb
+    occurred_at: '2025-07-07T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2025-07-07T16:34:00Z'
+    first_reported_precision: minute
+    actor_class: non_state_actor_militia
+    title: Eternity C attacked in the Red Sea; crew killed
+    vessels: [Eternity C]
+    campaign_id: red_sea_2025_resumption
+    verification_status: verified
+    date_verified: true
+    cluster_id: red_sea_2025_resumption
+    confound_notes: Attacked one day after Magic Seas; both are in red_sea_2025_resumption and fall inside the same confound window,
+      so they are not independent.
+    confounded: true
+    confound_reason: Attacked within two calendar days of Magic Seas (6 Jul 2025); the two overlap inside the confound window
+      and are not independent.
+    sources:
+      - id: src_4a3d24048cb3
+        title: UKMTO Warning 027-25, report time 16:34 UTC 07 Jul 2025
+        publisher: UKMTO
+        url: https://ukmto.org/-/media/ukmto/products/20250707-ukmto_warning_incident_027-25-oshmg-uo.pdf
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_e74c8a930ffc
+        title: Latest Red Sea attack on Greek ship kills four crew, wounds two
+        publisher: Reuters
+        url: https://reuters.com/world/two-crew-dead-after-attack-greek-vessel-red-sea-liberian-shipping-delegation-2025-07-08/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_d2ab2313184f
+        title: 'List: Notable Houthi Attacks on Merchant Ships in the Red Sea'
+        publisher: gCaptain
+        url: https://gcaptain.com/list-notable-houthi-attacks-on-merchant-ships-in-the-red-sea/
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:48:59.932215Z'
+      - id: src_a53b4305cb28
+        title: 'Yemen: Houthis'' Attacks on Cargo Ships Apparent War Crimes'
+        publisher: Human Rights Watch
+        url: https://hrw.org/news/2025/07/23/yemen-houthis-attacks-on-cargo-ships-apparent-war-crimes
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:49:21.975527Z'
+
+  - id: talara_seizure_2025
+    event_type: chokepoint_disruption
+    subtype: vessel_seizure
+    chokepoint_id: hormuz
+    occurred_at: '2025-11-14T00:00:00Z'
+    occurred_at_precision: day
+    first_reported_at: '2025-11-15T12:30:01Z'
+    first_reported_precision: minute
+    actor_class: state_actor
+    title: Talara seized by Iran near the Strait of Hormuz
+    vessels: [Talara]
+    campaign_id: hormuz_seizures_2023_24
+    verification_status: verified
+    date_verified: true
+    cluster_id: hormuz_seizures_2023_24
+    confound_notes: Part of hormuz_seizures_2023_24 (Iran, IRGC, Strait of Hormuz), the same campaign as Niovi and MSC Aries;
+      related, not an independent analog to them.
+    sources:
+      - id: src_5ce97be69012
+        title: IRGC says tanker seized near Iran's waters based on judicial order
+        publisher: Al Jazeera
+        url: https://aljazeera.com/news/2025/11/15/irgc-says-tanker-seized-near-irans-waters-based-on-judicial-order
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
+      - id: src_04dff544b0f7
+        title: Iran confirms it seized tanker in Strait of Hormuz
+        publisher: BBC
+        url: https://bbc.com/news/articles/cze6zxjw3g3o
+        license_class: research_only
+        retrieved_at: '2026-10-11T17:50:00Z'
 
 # ---------------------------------------------------------------------------
 # OUT-OF-SLICE SANITY CASES

@@ -1,0 +1,223 @@
+version: '1'
+sources:
+  https://aljazeera.com/news/2019/7/19/iran-seizes-british-oil-tanker-in-strait-of-hormuz:
+    title: Iran seizes British oil tanker in Strait of Hormuz
+    publisher: Al Jazeera
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://aljazeera.com/news/2023/4/27/iran-seizes-oil-tanker-trying-to-flee-in-gulf-waters:
+    title: Iran seizes oil tanker 'trying to flee' in Gulf waters
+    publisher: Al Jazeera
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://aljazeera.com/news/2025/11/15/irgc-says-tanker-seized-near-irans-waters-based-on-judicial-order:
+    title: IRGC says tanker seized near Iran's waters based on judicial order
+    publisher: Al Jazeera
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  ? https://bairdmaritime.com/security/incidents/piracy/factbox-summary-of-houthi-terror-attacks-on-merchant-ships-in-the-red-sea
+  : title: FACTBOX | Summary of Houthi terror attacks on merchant ships in the Red Sea
+    publisher: Baird Maritime / Work Boat World
+    retrieved_at: '2026-10-11T17:49:08.601058Z'
+    retrieval_method: fetch
+  https://bbc.com/news/articles/cze6zxjw3g3o:
+    title: Iran confirms it seized tanker in Strait of Hormuz
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/uk-49053383:
+    title: Iran seizes British tanker in Strait of Hormuz
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/world-middle-east-48245204:
+    title: Four ships 'sabotaged' in the Gulf of Oman amid tensions
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/world-middle-east-48619771:
+    title: 'Gulf of Oman tanker ''attacks'': Crews rescued amid rising tensions'
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/world-middle-east-56505413:
+    title: Egypt's Suez Canal blocked by huge container ship
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/world-middle-east-67731853:
+    title: Shipping firms pause Red Sea journeys over attacks
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/world-middle-east-67948119:
+    title: Iran seizes oil tanker St Nikolas near Oman
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/world-middle-east-67955727:
+    title: What we know about strikes on Houthis and strategy behind them
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://dhakatribune.com/world/middle-east/386094/the-houthi%E2%80%99s-most-dangerous-red-sea-attacks-on:
+    title: The Houthi's most dangerous Red Sea attacks on commercial ships
+    publisher: Dhaka Tribune
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://gcaptain.com/list-notable-houthi-attacks-on-merchant-ships-in-the-red-sea/:
+    title: 'List: Notable Houthi Attacks on Merchant Ships in the Red Sea'
+    publisher: gCaptain
+    retrieved_at: '2026-10-11T17:48:59.932215Z'
+    retrieval_method: fetch
+  https://gcaptain.com/red-sea-crisis-a-timeline-of-maritime-chaos-over-the-past-year/:
+    title: 'Red Sea Crisis: A Timeline of Maritime Chaos Over the Past Year'
+    publisher: gCaptain
+    retrieved_at: '2026-10-11T17:48:36.203128Z'
+    retrieval_method: fetch
+  https://gcaptain.com/shipping-giants-pause-red-sea-voyages/:
+    title: 'UPDATED LIST: Shipping Giants Pause Red Sea Voyages as Attacks Mount'
+    publisher: gCaptain
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://globalsecurity.org/wmd/library/news/iran/2023/iran-230503-irna01.htm:
+    title: IRGC seizes foreign oil tanker in Strait of Hormuz
+    publisher: null
+    retrieved_at: '2026-10-11T17:49:40.376052Z'
+    retrieval_method: fetch
+  https://gov.uk/government/news/joint-statement-on-strikes-against-houthi-military-targets-12-january-2023:
+    title: 'Joint statement on strikes against Houthi military targets: 12 January 2024'
+    publisher: UK Government
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  ? https://gov.uk/government/publications/strait-of-hormuz-incident-uk-government-letter-to-un-security-council-president/letter-to-the-united-nations-security-council-president-about-the-strait-of-hormuz-incident
+  : title: Letter to the United Nations Security Council President about the Strait of Hormuz incident
+    publisher: UK Government
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://gulfnews.com/world/mena/us-navy-iran-seizes-oil-tanker-in-strait-of-hormuz-1.95508999:
+    title: 'US Navy: Iran seizes oil tanker in Strait of Hormuz'
+    publisher: 'Gulf News: Latest UAE news, Dubai news, Business, travel news, Dubai Gold rate, prayer time, cinema'
+    retrieved_at: '2026-10-11T17:49:38.978539Z'
+    retrieval_method: fetch
+  https://hrw.org/news/2025/07/23/yemen-houthis-attacks-on-cargo-ships-apparent-war-crimes:
+    title: 'Yemen: Houthis'' Attacks on Cargo Ships Apparent War Crimes'
+    publisher: Human Rights Watch
+    retrieved_at: '2026-10-11T17:49:21.975527Z'
+    retrieval_method: fetch
+  https://maritime.dot.gov/msci/2019-003a-gulf-oman-vessel-attacks:
+    title: 2019-003A-Gulf of Oman-Vessel Attacks
+    publisher: US Maritime Administration
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://mofa.gov.ae/en/MediaHub/News/2019/2019/5/13/13-05-2019-UAE-territorial-waters:
+    title: UAE Ministry of Foreign Affairs statement on the Fujairah sabotage
+    publisher: UAE Ministry of Foreign Affairs
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://nytimes.com/2024/04/13/world/middleeast/iran-seizes-ship-israel-hormuz.html:
+    title: Iran Seizes Israel-Linked Container Ship
+    publisher: The New York Times
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://reuters.com/world/middle-east/iran-says-msc-aries-vessel-seized-violating-maritime-laws-2024-04-15:
+    title: Iran says MSC Aries vessel seized for 'violating maritime laws'
+    publisher: Reuters
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  ? https://reuters.com/world/middle-east/irans-state-news-agency-says-guards-have-seized-msc-aries-vessel-linked-israel-2024-04-13/
+  : title: Iran's state news agency says Guards have seized MSC Aries vessel 'linked to Israel'
+    publisher: Reuters
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://reuters.com/world/middle-east/israel-says-houthis-seize-ship-red-sea-no-israelis-among-owners-or-crew-2023-11-19/:
+    title: Houthis seize ship in Red Sea with link to Israeli company
+    publisher: Reuters
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://reuters.com/world/middle-east/merchant-ship-hit-by-small-vessel-red-sea-ukmto-says-2024-06-12/:
+    title: Houthis say they targeted Greek-owned ship damaged in Red Sea
+    publisher: Reuters
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://reuters.com/world/middle-east/tanker-reports-attack-off-yemens-hodeidah-ukmto-says-2024-08-21/:
+    title: Tanker adrift after multiple attacks in Red Sea, UK maritime agency says
+    publisher: Reuters
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  ? https://reuters.com/world/middle-east/ukmto-reports-small-vessels-opened-fire-another-vessel-off-yemens-hodeidah-2025-07-06/
+  : title: Crew rescued in Red Sea after attack on Greek vessel near Yemen, maritime security firms say
+    publisher: Reuters
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://reuters.com/world/second-oil-tanker-week-seized-by-iran-gulf-us-navy-2023-05-03/:
+    title: Iran seizes second oil tanker in a week in Gulf, US Navy says
+    publisher: Reuters
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://reuters.com/world/two-crew-dead-after-attack-greek-vessel-red-sea-liberian-shipping-delegation-2025-07-08/:
+    title: Latest Red Sea attack on Greek ship kills four crew, wounds two
+    publisher: Reuters
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://reuters.com/world/yemens-houthis-say-ship-attacked-gulf-aden-may-sink-2024-02-19/:
+    title: Yemen's Houthis say ship attacked in Gulf of Aden may sink
+    publisher: Reuters
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://theguardian.com/world/2019/jun/13/oil-tankers-blasts-reports-gulf-of-oman-us-navy:
+    title: Two oil tankers attacked in Gulf of Oman
+    publisher: The Guardian
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://theguardian.com/world/2021/mar/24/huge-container-ship-blocks-suez-canal-evergreen:
+    title: Giant ship blocking Suez canal partially refloated
+    publisher: The Guardian
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://theguardian.com/world/2024/jan/11/iran-seizes-oil-tanker-with-links-to-us-in-gulf-of-oman:
+    title: Iran seizes oil tanker with links to US in Gulf of Oman
+    publisher: The Guardian
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://thenationalnews.com/mena/2023/04/27/irans-irgc-seizes-marshall-islands-flagged-tanker-in-gulf-of-oman/:
+    title: Iran's IRGC seizes Marshall Islands-flagged oil tanker in Gulf of Oman
+    publisher: The National
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://ukmto.org/-/media/ukmto/products/20250706-ukmto_warning_incident_026-25-oshmg-uo.pdf:
+    title: UKMTO Warning 026-25, report time 11:25 UTC 06 Jul 2025
+    publisher: UKMTO
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://ukmto.org/-/media/ukmto/products/20250707-ukmto_warning_incident_027-25-oshmg-uo.pdf:
+    title: UKMTO Warning 027-25, report time 16:34 UTC 07 Jul 2025
+    publisher: UKMTO
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://ukmto.org/-/media/ukmto/warnings/indian-ocean/2023/nov/ukmto-warning-002-nov-23.pdf:
+    title: UKMTO Warning 002/NOV/2023, issued 19 Nov 2023 14:15 UTC
+    publisher: UKMTO
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/apr/ukmto-warning-incident-063-boarding.pdf:
+    title: UKMTO Warning Incident 063, issued 13 Apr 2024 07:45 UTC
+    publisher: UKMTO
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/aug/20240821-incident-110-warning---attack---update-001.pdf:
+    title: UKMTO Warning Incident 110 Update 001, issued 21 Aug 2024 07:40 UTC
+    publisher: UKMTO
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://ukmto.org/-/media/ukmto/warnings/indian-ocean/2024/feb/20240218-ukmto-warning-incident-032-update-001.pdf:
+    title: UKMTO Warning Incident 032 Update 001, issued 18 Feb 2024 21:29 UTC
+    publisher: UKMTO
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  ? https://voiceofemirates.com/en/politics/2026/08/20/exclusive-the-houthis-who-do-not-own-a-sea-how-did-a-land-group-transform-into-a-force-that-threatens-the-worlds-fleet/
+  : title: Exclusive - The Houthis, who do not own a sea... How did a land group transform into a force that threatens the
+      world's fleet?
+    publisher: Voice of Emirates
+    retrieved_at: '2026-10-11T17:48:47.011781Z'
+    retrieval_method: fetch

@@ -26,6 +26,12 @@ enforced by a CI test, not by convention.
 | 8 | No portfolio inputs, no user state, no per-user outputs | `schemas/forbidden.py`, `scope.yaml` `refusals` |
 | 9 | Every generated site page passes the advisory-text gate; price-derived chart pages are `research_only` and never appear in a shareable build | `report/render.py::gate_report_text`, `site/build.py`, `test_site_build.py`, `test_charts_site.py` |
 
+**Curation rule — `first_reported_at`.** For every curated event, `first_reported_at`
+is the earliest published timestamp among `source_urls`: a press article's JSON-LD
+`datePublished`, or the primary source (UKMTO, CENTCOM, Houthi statement, IRNA) when
+it published first. Never guessed, never `dateModified`. Written contract:
+`ledger_seed/curation_vessel_attack_vessel_seizure.yaml` and `CLAUDE.md`.
+
 ## Stack
 
 Python 3.12 · uv · DuckDB over Parquet (Parquet is the system of record, DuckDB is a

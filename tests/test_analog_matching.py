@@ -66,6 +66,46 @@ def test_similarity_uses_only_allowlisted_features() -> None:
     }
 
 
+def test_confounded_candidates_are_excluded_by_default() -> None:
+    """A confounded candidate is dropped by default, and only by default."""
+    from datetime import timedelta
+
+    target_features = features_for(
+        subtype="vessel_attack", chokepoint_id="hormuz", actor_class="unknown"
+    )
+    candidates = [
+        (f"ok{i}", target_features, TARGET_T - timedelta(days=i), LicenseClass.COMMERCIAL_OK, False)
+        for i in range(1, MIN_ANALOGS + 1)
+    ]
+    candidates.append(
+        ("confounded", target_features, TARGET_T - timedelta(days=9), LicenseClass.COMMERCIAL_OK, True)
+    )
+    excluded = match_analogs(
+        event_id="target",
+        target_features=target_features,
+        target_first_reported_at=TARGET_T,
+        candidates=candidates,
+        pipeline_run_id="test",
+        source_ids=("s1",),
+        now=NOW,
+    )
+    excluded_ids = [a.analog_event_id for a in excluded.analogs]
+    assert "confounded" not in excluded_ids
+    assert excluded.is_usable  # enough clean analogs remain
+
+    included = match_analogs(
+        event_id="target",
+        target_features=target_features,
+        target_first_reported_at=TARGET_T,
+        candidates=candidates,
+        pipeline_run_id="test",
+        source_ids=("s1",),
+        now=NOW,
+        exclude_confounded=False,
+    )
+    assert "confounded" in [a.analog_event_id for a in included.analogs]
+
+
 def test_ranking_is_deterministic() -> None:
     from datetime import timedelta
 
