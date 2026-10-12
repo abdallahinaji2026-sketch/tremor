@@ -5,11 +5,26 @@ sources:
     publisher: Al Jazeera
     retrieved_at: '2026-10-11T17:50:00Z'
     retrieval_method: manual
+  https://aljazeera.com/news/2023/4/27/iran-seizes-oil-tanker-trying-to-flee-in-gulf-waters:
+    title: Iran seizes oil tanker 'trying to flee' in Gulf waters
+    publisher: Al Jazeera
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://aljazeera.com/news/2025/11/15/irgc-says-tanker-seized-near-irans-waters-based-on-judicial-order:
+    title: IRGC says tanker seized near Iran's waters based on judicial order
+    publisher: Al Jazeera
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
   ? https://bairdmaritime.com/security/incidents/piracy/factbox-summary-of-houthi-terror-attacks-on-merchant-ships-in-the-red-sea
   : title: FACTBOX | Summary of Houthi terror attacks on merchant ships in the Red Sea
     publisher: Baird Maritime / Work Boat World
     retrieved_at: '2026-10-11T17:49:08.601058Z'
     retrieval_method: fetch
+  https://bbc.com/news/articles/cze6zxjw3g3o:
+    title: Iran confirms it seized tanker in Strait of Hormuz
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
   https://bbc.com/news/uk-49053383:
     title: Iran seizes British tanker in Strait of Hormuz
     publisher: BBC
@@ -32,6 +47,11 @@ sources:
     retrieval_method: manual
   https://bbc.com/news/world-middle-east-67731853:
     title: Shipping firms pause Red Sea journeys over attacks
+    publisher: BBC
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://bbc.com/news/world-middle-east-67948119:
+    title: Iran seizes oil tanker St Nikolas near Oman
     publisher: BBC
     retrieved_at: '2026-10-11T17:50:00Z'
     retrieval_method: manual
@@ -153,6 +173,16 @@ sources:
   https://theguardian.com/world/2021/mar/24/huge-container-ship-blocks-suez-canal-evergreen:
     title: Giant ship blocking Suez canal partially refloated
     publisher: The Guardian
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://theguardian.com/world/2024/jan/11/iran-seizes-oil-tanker-with-links-to-us-in-gulf-of-oman:
+    title: Iran seizes oil tanker with links to US in Gulf of Oman
+    publisher: The Guardian
+    retrieved_at: '2026-10-11T17:50:00Z'
+    retrieval_method: manual
+  https://thenationalnews.com/mena/2023/04/27/irans-irgc-seizes-marshall-islands-flagged-tanker-in-gulf-of-oman/:
+    title: Iran's IRGC seizes Marshall Islands-flagged oil tanker in Gulf of Oman
+    publisher: The National
     retrieved_at: '2026-10-11T17:50:00Z'
     retrieval_method: manual
   https://ukmto.org/-/media/ukmto/products/20250706-ukmto_warning_incident_026-25-oshmg-uo.pdf:

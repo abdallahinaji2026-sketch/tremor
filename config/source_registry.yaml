@@ -101,3 +101,8 @@ domains:
     license_class: research_only
     source_type: open_web
     origin: The Guardian
+  thenationalnews.com:
+    publisher: The National
+    license_class: research_only
+    source_type: open_web
+    origin: The National (Abu Dhabi)

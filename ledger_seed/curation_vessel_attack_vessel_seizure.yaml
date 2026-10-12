@@ -159,6 +159,27 @@ rows:
     independence_note: "Attacked within days of Magic Seas. Not independent of it."
 
   # ----------------------------------------------------------------- Hormuz
+  # Advantage Sweet
+  - id: advantage_sweet_seizure_2023
+    date: "2023-04-27"
+    first_reported_at: "2023-04-27T12:37:58Z"   # The National JSON-LD datePublished; earliest verified publication
+    first_reported_precision: minute
+    title: "Advantage Sweet seized by Iran in the Gulf of Oman"
+    vessels: [Advantage Sweet]
+    confound_notes: >-
+      Opens the hormuz_seizures_2023_24 campaign; Niovi follows six days later
+      and shares the same state actor, chokepoint and tactic, so related and
+      not an independent draw.
+    source_urls:
+      - "https://www.thenationalnews.com/mena/2023/04/27/irans-irgc-seizes-marshall-islands-flagged-tanker-in-gulf-of-oman/"
+      - "https://www.aljazeera.com/news/2023/4/27/iran-seizes-oil-tanker-trying-to-flee-in-gulf-waters"
+    actor_class: state_actor
+    chokepoint_id: hormuz
+    subtype: vessel_seizure
+    date_verified: true
+    cluster_id: hormuz_seizures_2023_24
+    independence_note: "Iranian IRGC seizure that opens the campaign; Niovi six days later is the same state actor, chokepoint and tactic. Same campaign (hormuz_seizures_2023_24): not an independent analog."
+
   # Niovi
   - id: niovi_seizure_2023
     date: "2023-05-03"
@@ -179,6 +200,32 @@ rows:
     date_verified: true
     cluster_id: hormuz_seizures_2023_24
     independence_note: "Iranian IRGC seizure days after Advantage Sweet, both responses to the US oil-cargo dispute. Same campaign as MSC Aries (hormuz_seizures_2023_24): not an independent analog to it."
+
+  # St Nikolas
+  - id: st_nikolas_seizure_2024
+    date: "2024-01-11"
+    first_reported_at: "2024-01-11T14:42:36Z"   # BBC JSON-LD datePublished; earliest verified publication
+    first_reported_precision: minute
+    title: "St Nikolas seized by Iran in the Gulf of Oman"
+    vessels: [St Nikolas]
+    confound_notes: >-
+      Part of hormuz_seizures_2023_24 (Iran, IRGC, Strait of Hormuz), the same
+      campaign as Niovi and MSC Aries; related, not an independent analog to
+      them.
+    confounded: true
+    confound_reason: >-
+      Seized one day before the US/UK strikes on the Houthis (12 Jan 2024), an
+      overlapping chokepoint event inside the +-2 session confound radius;
+      excluded from independent analog pools.
+    source_urls:
+      - "https://www.bbc.com/news/world-middle-east-67948119"
+      - "https://www.theguardian.com/world/2024/jan/11/iran-seizes-oil-tanker-with-links-to-us-in-gulf-of-oman"
+    actor_class: state_actor
+    chokepoint_id: hormuz
+    subtype: vessel_seizure
+    date_verified: true
+    cluster_id: hormuz_seizures_2023_24
+    independence_note: "Iranian IRGC seizure in the same campaign as Niovi and MSC Aries (same state actor, chokepoint and tactic) and one day before the US/UK Houthi strikes. Not an independent analog."
 
   # MSC Aries
   - id: msc_aries_seizure_2024
@@ -206,6 +253,27 @@ rows:
       (13 Apr 2024), an overlapping event inside the confound radius.
     cluster_id: hormuz_seizures_2023_24
     independence_note: "Seized by Iran's IRGC the same day as its missile strike on Israel: part of hormuz_seizures_2023_24 (same state actor, chokepoint and tactic as Niovi, different proximate trigger), so not an independent analog to Niovi."
+
+  # Talara
+  - id: talara_seizure_2025
+    date: "2025-11-14"
+    first_reported_at: "2025-11-15T12:30:01Z"   # Al Jazeera JSON-LD datePublished; earliest verified publication
+    first_reported_precision: minute
+    title: "Talara seized by Iran near the Strait of Hormuz"
+    vessels: [Talara]
+    confound_notes: >-
+      Part of hormuz_seizures_2023_24 (Iran, IRGC, Strait of Hormuz), the same
+      campaign as Niovi and MSC Aries; related, not an independent analog to
+      them.
+    source_urls:
+      - "https://www.aljazeera.com/news/2025/11/15/irgc-says-tanker-seized-near-irans-waters-based-on-judicial-order"
+      - "https://www.bbc.com/news/articles/cze6zxjw3g3o"
+    actor_class: state_actor
+    chokepoint_id: hormuz
+    subtype: vessel_seizure
+    date_verified: true
+    cluster_id: hormuz_seizures_2023_24
+    independence_note: "Iranian IRGC seizure in the same campaign as Niovi and MSC Aries (same state actor, chokepoint and tactic). Not an independent analog."
 
   # ------------------------------------------------------- Gulf of Oman 2019
   # Four ships sabotaged at the Fujairah anchorage.
@@ -272,10 +340,6 @@ rows:
     independence_note: "Stena Impero seizure; same campaign cluster as the 12 May sabotage and 13 June attacks."
 
 # --------------------------------------------------------------------------
-# NOT YET IN THE FILE (need an exact day and a second independent source):
-#   - Advantage Sweet (Hormuz, April 2023)
-#   - St Nikolas, ex Suez Rajan (Hormuz, January 2024)
-#   - Talara (Hormuz, seized on a Friday, confirmed the next day; year to confirm)
 # NOT TO ENTER: the unconfirmed August 2026 claim of a UAE-linked tanker seizure
 #   (single source, no vessel name). Wait for confirmation.
 #
@@ -325,3 +389,14 @@ rows:
 #     / Nordic Defender as the 13 June vessels and called 13 June "one day before"
 #     the Stena Impero seizure. Both were wrong: the 13 June vessels are Front
 #     Altair and Kokuka Courageous, and 19 July is 36 days after 13 June.
+#   - Hormuz backlog rows (landed 2026-10-12): advantage_sweet_seizure_2023,
+#     st_nikolas_seizure_2024, talara_seizure_2025. first_reported_at is the
+#     earliest verified publication among the cited sources, read as JSON-LD
+#     datePublished: Advantage Sweet = The National 2023-04-27T12:37:58Z (Al
+#     Jazeera same day 16:12:31Z); St Nikolas = BBC 2024-01-11T14:42:36Z
+#     (Guardian same day 17:08:33Z); Talara = Al Jazeera 2025-11-15T12:30:01Z
+#     (BBC same day 13:57:25Z), with the seizure the previous day, Fri 14 Nov
+#     2025. All three days are confirmed by >= 2 independent sources, so
+#     date_verified: true. St Nikolas is additionally flagged confounded: true
+#     because it falls within +-2 trading sessions of the 12 Jan 2024 US/UK
+#     Houthi strikes; the other two have no qualifying neighbour.
