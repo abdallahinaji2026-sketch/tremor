@@ -163,6 +163,35 @@ def test_multi_horizon_medians_are_side_by_side() -> None:
     assert horizons[2][1] == 0.05  # only a1 priced at 0+20
 
 
+def test_limits_box_pluralizes_events_without_a_cluster() -> None:
+    from dataclasses import replace
+
+    from tremor.report.render import LimitsSummary
+
+    base = _inputs()
+    one = replace(
+        base,
+        limits=LimitsSummary(
+            n_analog_events=3,
+            independence="distinct cluster_ids were used",
+            n_independent_analogs=2,
+            n_lacking_cluster=1,
+        ),
+    )
+    assert "1 event lacks cluster_id" in render_event_report(one)
+
+    two = replace(
+        base,
+        limits=LimitsSummary(
+            n_analog_events=3,
+            independence="distinct cluster_ids were used",
+            n_independent_analogs=2,
+            n_lacking_cluster=2,
+        ),
+    )
+    assert "2 events lack cluster_id" in render_event_report(two)
+
+
 def test_report_renders_three_horizons_side_by_side() -> None:
     from dataclasses import replace
 

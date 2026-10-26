@@ -3,6 +3,7 @@ analog stats materialized with a run id, gated reports + gated index page."""
 
 from __future__ import annotations
 
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -217,6 +218,14 @@ def test_build_reports_materializes_stats_and_writes_gated_pages(
     other = (tmp_path / "report_ever_given_2021.html").read_text(encoding="utf-8")
     assert "bab_el_mandeb" not in other
 
+    # the three advertised horizons are all populated from the same analog set
+    with_analogs = (tmp_path / "report_magic_seas_attack_2025.html").read_text(encoding="utf-8")
+    row = re.search(r"<tr>\s*<td>BNO</td>.*?</tr>", with_analogs, re.DOTALL)
+    assert row is not None
+    cells = [c.strip() for c in re.findall(r"<td>(.*?)</td>", row.group(0), re.DOTALL)]
+    assert len(cells) == 9  # instrument, window, n, median, IQR, up/down, 0+1, 0+5, 0+20
+    assert cells[6].endswith("%") and cells[7].endswith("%") and cells[8].endswith("%")
+
     # index: one row per event, through the same text gate
     index = (tmp_path / "index.html").read_text(encoding="utf-8")
     for artifact in result.events:
@@ -225,6 +234,71 @@ def test_build_reports_materializes_stats_and_writes_gated_pages(
     for column in INDEX_COLUMNS:
         assert f">{column}<" in index
     gate_report_text(index)
+
+
+# -- the side-by-side horizons are wired into the build -----------------------------
+
+def test_analog_summaries_carry_the_three_horizons_the_report_advertises() -> None:
+    from tremor.report.pipeline import _analog_summaries
+
+    class _Res:
+        def __init__(self, event_id: str, instrument_id: str, cars: dict[str, float | None]):
+            self.event_id = event_id
+            self.instrument_id = instrument_id
+            self._cars = cars
+
+        def car(self, label: str) -> float | None:
+            return self._cars.get(label)
+
+    results = [
+        _Res("a1", "BNO", {"0+1": 0.01, "0+5": 0.02, "0+20": 0.05}),
+        _Res("a2", "BNO", {"0+1": -0.01, "0+5": 0.04, "0+20": None}),
+    ]
+    # the shape the caller reads back from analog_stats(status='ok')
+    stored = [("BNO", "0+5", 2, 0.03, -0.01, 0.05)]
+
+    rows = _analog_summaries(stored, results, ["a1", "a2"])
+
+    assert len(rows) == 1
+    assert [label for label, _ in rows[0].car_medians_by_window] == ["0+1", "0+5", "0+20"]
+    values = dict(rows[0].car_medians_by_window)
+    assert values["0+1"] == 0.0
+    assert values["0+5"] == 0.03
+    assert values["0+20"] == 0.05  # only a1 priced at 0+20; never imputed
+
+
+def test_stored_median_agrees_with_the_side_by_side_horizon_median() -> None:
+    from tremor.db.append import build_analog_stats_rows
+    from tremor.report.render import multi_horizon_medians
+
+    class _Res:
+        def __init__(self, event_id: str, instrument_id: str, cars: dict[str, float | None]):
+            self.event_id = event_id
+            self.instrument_id = instrument_id
+            self._cars = cars
+
+        def car(self, label: str) -> float | None:
+            return self._cars.get(label)
+
+    analog_ids = ["a1", "a2", "a3", "a4"]
+    results = [
+        _Res(eid, "BNO", {"0+5": car})
+        for eid, car in zip(analog_ids, (0.01, 0.02, 0.04, 0.05), strict=True)
+    ]
+    rows = build_analog_stats_rows(
+        target_event_id="target",
+        analog_event_ids=analog_ids,
+        n_independent_analogs=2,
+        results=results,
+        pipeline_run_id="median-consistency",
+        known_at=NOW,
+    )
+    bno = next(row for row in rows if row["instrument_id"] == "BNO")
+    side_by_side = dict(
+        multi_horizon_medians(results, analog_ids, "BNO", window_labels=("0+5",))
+    )
+    # even sample: average the two middle values (0.02, 0.04), never the upper one
+    assert bno["car_median"] == side_by_side["0+5"] == 0.03
 
 
 # -- confounded events are excluded from the analog pool and reported ---------------

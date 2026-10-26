@@ -39,6 +39,7 @@ from tremor.report.render import (
     ExposureSummary,
     LimitsSummary,
     ReportInputs,
+    multi_horizon_medians,
     render_event_report,
 )
 from tremor.study.pipeline import M2Result, run_m2
@@ -102,6 +103,30 @@ def _score_status(scores) -> str:
         for s in scores
     )
     return "partial" if any_value else "insufficient_data"
+
+
+def _analog_summaries(stored, results, analog_ids: Sequence[str]) -> tuple[AnalogSummary, ...]:
+    """Turn the analog_stats rows stored for this run into report rows.
+
+    The stored table carries the 0+5 window; the side-by-side 0+1 / 0+5 / 0+20
+    cells are computed from the same analog set so the report shows every
+    horizon it advertises. A missing horizon stays ``None`` (rendered as an em
+    dash), never a fabricated zero.
+    """
+    return tuple(
+        AnalogSummary(
+            instrument_id=instrument,
+            window_label=window,
+            sample_size=n,
+            car_median=median,
+            car_iqr_low=low,
+            car_iqr_high=high,
+            up_fraction=None,
+            down_fraction=None,
+            car_medians_by_window=multi_horizon_medians(results, analog_ids, instrument),
+        )
+        for instrument, window, n, median, low, high in stored
+    )
 
 
 def _match_all_analogs(events: Sequence[LedgerEvent], *, run_id: str, now: datetime):
@@ -256,19 +281,7 @@ def build_reports(
             "ORDER BY instrument_id, window_label",
             [event.id, run_id],
         ).fetchall()
-        analogs = tuple(
-            AnalogSummary(
-                instrument_id=instrument,
-                window_label=window,
-                sample_size=n,
-                car_median=median,
-                car_iqr_low=low,
-                car_iqr_high=high,
-                up_fraction=None,
-                down_fraction=None,
-            )
-            for instrument, window, n, median, low, high in stored
-        )
+        analogs = _analog_summaries(stored, m2.results, analog_ids)
 
         edge_file = edges_by_event.get(event.id)
         exposures = _exposure_summaries(graph, event.id, edge_file, event_instruments)

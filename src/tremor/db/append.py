@@ -249,7 +249,11 @@ def build_analog_stats_rows(
         key = f"{target_event_id}|{instrument_id}|{window_label}|{pipeline_run_id}"
         row_id = hashlib.sha256(key.encode()).hexdigest()[:24]
         if len(cars) >= 2:
-            median = cars[len(cars) // 2]
+            mid = len(cars) // 2
+            # Standard median: average the two middle values for an even sample.
+            # `multi_horizon_medians` uses the same rule, so the stored median and
+            # the side-by-side 0+5 column can never disagree in one report row.
+            median = cars[mid] if len(cars) % 2 else (cars[mid - 1] + cars[mid]) / 2.0
             low = cars[len(cars) // 4]
             high = cars[(3 * len(cars)) // 4]
             rows.append(
