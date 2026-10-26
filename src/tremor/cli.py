@@ -193,6 +193,32 @@ def _cmd_study_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _dashboard_analog_stats(con) -> tuple[int, int, str | None]:
+    """Counts for the dashboard, scoped to the latest pipeline run.
+
+    `analog_stats` is append-only, so a plain COUNT(*) grows with every rebuild
+    and understates nothing but tells you nothing about the current build.
+    """
+    latest = con.execute(
+        "SELECT pipeline_run_id FROM analog_stats ORDER BY known_at DESC, pipeline_run_id DESC LIMIT 1"
+    ).fetchone()
+    if latest is None:
+        return 0, 0, None
+    run_id = latest[0]
+    n_stats = con.execute(
+        "SELECT COUNT(*) FROM analog_stats WHERE pipeline_run_id = ?", [run_id]
+    ).fetchone()[0]
+    n_studied = con.execute(
+        "SELECT COUNT(*) FROM analog_stats WHERE status = 'ok' AND pipeline_run_id = ?", [run_id]
+    ).fetchone()[0]
+    best = con.execute(
+        "SELECT event_id, COUNT(*) AS n FROM analog_stats WHERE pipeline_run_id = ? "
+        "GROUP BY event_id ORDER BY n DESC LIMIT 1",
+        [run_id],
+    ).fetchone()
+    return n_stats, n_studied, best[0] if best else None
+
+
 def _cmd_site_build(args: argparse.Namespace) -> int:
     from tremor.db.connection import connect
     from tremor.ledger.loader import load_gated_events
@@ -201,18 +227,14 @@ def _cmd_site_build(args: argparse.Namespace) -> int:
     events = load_gated_events()
     try:
         con = connect(read_only=True)
-        n_stats = con.execute("SELECT COUNT(*) FROM analog_stats").fetchone()[0]
-        n_studied = con.execute("SELECT COUNT(*) FROM analog_stats WHERE status='ok'").fetchone()[0]
-        best = con.execute(
-            "SELECT event_id, COUNT(*) AS n FROM analog_stats GROUP BY event_id ORDER BY n DESC LIMIT 1"
-        ).fetchone()
+        n_stats, n_studied, best_event = _dashboard_analog_stats(con)
     except Exception:
-        n_stats, n_studied, best = 0, 0, None
+        n_stats, n_studied, best_event = 0, 0, None
     dashboard_data = {
         "events": len(events),
         "analog_stats_rows": n_stats,
         "studied_pairs": n_studied,
-        "best_event": best[0] if best else "—",
+        "best_event": best_event or "—",
     }
     try:
         result = build_site(

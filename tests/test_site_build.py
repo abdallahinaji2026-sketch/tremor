@@ -50,3 +50,54 @@ def test_chart_pages_disclose_price_license() -> None:
     _research_build()
     html = (OUT / "gp.html").read_text(encoding="utf-8")
     assert "prices=research_only" in html
+
+
+def test_dashboard_counts_only_the_latest_pipeline_run(con) -> None:
+    from datetime import UTC, datetime, timedelta
+
+    from tremor.cli import _dashboard_analog_stats
+    from tremor.db.append import append_rows, build_analog_stats_rows
+
+    class _Res:
+        def __init__(self, event_id: str, instrument_id: str, car: float):
+            self.event_id = event_id
+            self.instrument_id = instrument_id
+            self._car = car
+
+        def car(self, label: str) -> float | None:
+            return self._car if label == "0+5" else None
+
+    t0 = datetime(2026, 10, 26, tzinfo=UTC)
+
+    def add_run(run_id: str, known_at: datetime, target: str, results: list[_Res]) -> None:
+        rows = build_analog_stats_rows(
+            target_event_id=target,
+            analog_event_ids=sorted({r.event_id for r in results}),
+            n_independent_analogs=1,
+            results=results,
+            pipeline_run_id=run_id,
+            known_at=known_at,
+        )
+        append_rows(con, "analog_stats", rows)
+
+    # an older run with one instrument, then a newer run with two
+    add_run(
+        "run-old",
+        t0,
+        "old_event",
+        [_Res("a1", "BNO", 0.01), _Res("a2", "BNO", 0.02)],
+    )
+    add_run(
+        "run-new",
+        t0 + timedelta(hours=1),
+        "latest_event",
+        [
+            _Res("a1", "BNO", 0.01),
+            _Res("a2", "BNO", 0.02),
+            _Res("a1", "DHT", 0.03),
+            _Res("a2", "DHT", 0.04),
+        ],
+    )
+
+    n_stats, n_studied, best_event = _dashboard_analog_stats(con)
+    assert (n_stats, n_studied, best_event) == (2, 2, "latest_event")
