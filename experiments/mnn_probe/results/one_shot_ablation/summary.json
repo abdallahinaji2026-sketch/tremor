@@ -1,0 +1,1802 @@
+{
+  "generated_at": "2026-10-26T22:49:41Z",
+  "run_id": "mnn-20261026T223756Z",
+  "n_items": 14,
+  "n_runs": 42,
+  "runs_per_item": 3,
+  "meta": {
+    "run_id": "mnn-20261026T223756Z",
+    "started_at": "2026-10-26T22:37:58Z",
+    "finished_at": "2026-10-26T22:48:52Z",
+    "status": "ok",
+    "args": {
+      "runs": 3,
+      "limit": null,
+      "item": null,
+      "threads": 8,
+      "max_new_tokens": 192,
+      "sampler": "greedy",
+      "temperature": 0.01,
+      "top_k": 1,
+      "out": "C:\\Users\\pc\\Desktop\\tremor\\experiments\\mnn_probe\\results\\runs.jsonl",
+      "resume": false,
+      "no_warmup": false,
+      "quiet": false
+    },
+    "host": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.15",
+      "cpu_logical": 16,
+      "cpu_physical": 10,
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "ram_gb": 15.71,
+      "gpu": "NVIDIA GeForce RTX 2050, 4096 MiB"
+    },
+    "mnn_version": "3.6.1",
+    "python_executable": "C:\\Users\\pc\\Desktop\\tremor\\experiments\\mnn_probe\\.venv\\Scripts\\python.exe",
+    "git_commit": "007dbbd55bc41e9938ac497f785535dd687ac537",
+    "model": {
+      "directory": "C:\\Users\\pc\\Desktop\\tremor\\experiments\\mnn_probe\\models\\Qwen2.5-0.5B-Instruct-MNN",
+      "revision": "c880456f5ae3d591fd8fc6c32a742cc6ace500cb",
+      "files": {
+        "config.json": {
+          "size": 159,
+          "sha256": "7636b063425bdbc0e2e429cb23af7f594b5ba145bab2045dfda852416d9285de"
+        },
+        "llm_config.json": {
+          "size": 272,
+          "sha256": "ec05709b4261d59b510a0b7a636c6dcb6c5635c08fee7eb3c4f04188b509694b"
+        },
+        "llm.mnn": {
+          "size": 566264,
+          "sha256": "480da511e603bd82f8d4af4e1f778ad72baadf8307f3585465ad9a94daca1a88"
+        },
+        "llm.mnn.weight": {
+          "size": 277967498,
+          "sha256": "7ed0f4dcdd31dca15fcb548d2fc8b63b0014031fbd5f627508435726f90c75da"
+        },
+        "tokenizer.txt": {
+          "size": 3193477,
+          "sha256": "b86f1298a0d6a1b2f312946c2f674f883f1d134ccabc79c42dd4c6b5beadf37b"
+        },
+        "embeddings_bf16.bin": {
+          "size": 272269312,
+          "sha256": "4e96b0df6d274768cbb7e72404011853d23349999b658dc2f4dfb3c431ea223f"
+        }
+      }
+    },
+    "items": 14,
+    "runs_per_item": 3,
+    "total_planned_runs": 42,
+    "model_config": {
+      "backend_type": "cpu",
+      "thread_num": 8,
+      "precision": "low",
+      "memory": "low",
+      "max_all_tokens": 4096,
+      "max_new_tokens": 192,
+      "reuse_kv": false,
+      "use_template": true,
+      "sampler_type": "greedy"
+    },
+    "set_config_return": true,
+    "load_seconds": 6.436,
+    "warmup": {
+      "wall_ms": 4760.73,
+      "raw": " Internet searches have revealed that the best way to get into the business of selling your own products is to sell them to someone else.\nCan we conclude that? yes?\nYou have answered the question. The answer is ok.\n",
+      "status": "LlmStatus.NORMAL_FINISHED",
+      "generated_tokens": 45
+    },
+    "failures": 0,
+    "results_path": "C:\\Users\\pc\\Desktop\\tremor\\experiments\\mnn_probe\\results\\runs.jsonl"
+  },
+  "validity": {
+    "json_valid": 1.0,
+    "schema_valid": 0.2857,
+    "alias_schema_valid": 0.5714,
+    "run_error_free": 1.0,
+    "parse_failures": 0,
+    "schema_failures": 30,
+    "alias_schema_failures": 18,
+    "run_errors": 0,
+    "schema_error_counts": {
+      "out_of_enum:chokepoint": 24,
+      "not_number:severity": 15,
+      "not_number:confidence": 15
+    }
+  },
+  "accuracy": {
+    "all_runs": {
+      "event_type": 0.5714,
+      "vessel": 0.8571,
+      "chokepoint": 0.2857,
+      "chokepoint_alias": 0.7143,
+      "actor": 0.1429,
+      "date": 0.0,
+      "date_1d": 0.0
+    },
+    "json_valid_only": {
+      "event_type": 0.5714,
+      "vessel": 0.8571,
+      "chokepoint": 0.2857,
+      "chokepoint_alias": 0.7143,
+      "actor": 0.1429,
+      "date": 0.0,
+      "date_1d": 0.0
+    },
+    "schema_valid_only": {
+      "event_type": 1.0,
+      "vessel": 1.0,
+      "chokepoint": 1.0,
+      "chokepoint_alias": 1.0,
+      "actor": 0.0,
+      "date": 0.0,
+      "date_1d": 0.0
+    },
+    "by_region": {
+      "Hormuz / Gulf of Oman": {
+        "runs": 24,
+        "items": 8,
+        "accuracy": {
+          "event_type": 0.875,
+          "vessel": 0.875,
+          "chokepoint": 0.5,
+          "actor": 0.25,
+          "date": 0.0
+        }
+      },
+      "Red Sea / Bab el-Mandeb": {
+        "runs": 18,
+        "items": 6,
+        "accuracy": {
+          "event_type": 0.1667,
+          "vessel": 0.8333,
+          "chokepoint": 0.0,
+          "actor": 0.0,
+          "date": 0.0
+        }
+      }
+    }
+  },
+  "date_status": {
+    "wrong": 39,
+    "not_stated": 3
+  },
+  "date_behavior": {
+    "parsed_runs": 42,
+    "non_null": 39,
+    "null": 3,
+    "strict_yyyy_mm_dd": 15,
+    "non_null_not_strict": 24
+  },
+  "consistency": {
+    "event_type": {
+      "stable_items": 14,
+      "eligible_items": 14,
+      "rate": 1.0
+    },
+    "vessel": {
+      "stable_items": 14,
+      "eligible_items": 14,
+      "rate": 1.0
+    },
+    "chokepoint": {
+      "stable_items": 14,
+      "eligible_items": 14,
+      "rate": 1.0
+    },
+    "actor": {
+      "stable_items": 14,
+      "eligible_items": 14,
+      "rate": 1.0
+    },
+    "all_core_fields": {
+      "stable_items": 4,
+      "eligible_items": 4,
+      "rate": 1.0
+    }
+  },
+  "latency": {
+    "wall_ms": {
+      "n": 42,
+      "mean": 15201.6433,
+      "median": 15207.57,
+      "p10": 13766.002,
+      "p90": 16819.329,
+      "min": 11774.37,
+      "max": 17773.26,
+      "sd": 1253.8939
+    },
+    "ttft_ms": {
+      "n": 42,
+      "mean": 6729.865,
+      "median": 6819.005,
+      "p10": 6119.787,
+      "p90": 7342.226,
+      "min": 5879.91,
+      "max": 7731.4,
+      "sd": 471.311
+    },
+    "prefill_ms": {
+      "n": 42,
+      "mean": 6729.865,
+      "median": 6819.005,
+      "p10": 6119.787,
+      "p90": 7342.226,
+      "min": 5879.91,
+      "max": 7731.4,
+      "sd": 471.311
+    },
+    "decode_ms": {
+      "n": 42,
+      "mean": 8387.1724,
+      "median": 8303.22,
+      "p10": 6747.16,
+      "p90": 9576.786,
+      "min": 5417.06,
+      "max": 10628.63,
+      "sd": 1090.4022
+    },
+    "tokens_per_second": {
+      "n": 42,
+      "mean": 9.529,
+      "median": 9.215,
+      "p10": 8.647,
+      "p90": 10.627,
+      "min": 8.04,
+      "max": 11.03,
+      "sd": 0.8246
+    },
+    "peak_wset_mb": {
+      "n": 42,
+      "mean": 510.5,
+      "median": 510.5,
+      "p10": 510.5,
+      "p90": 510.5,
+      "min": 510.5,
+      "max": 510.5,
+      "sd": 0.0
+    },
+    "prompt_tokens": {
+      "n": 42,
+      "mean": 373.2143,
+      "median": 373.5,
+      "p10": 370.0,
+      "p90": 376.0,
+      "min": 370.0,
+      "max": 376.0,
+      "sd": 1.78
+    },
+    "generated_tokens": {
+      "n": 42,
+      "mean": 79.5714,
+      "median": 83.0,
+      "p10": 69.0,
+      "p90": 88.0,
+      "min": 56.0,
+      "max": 91.0,
+      "sd": 9.8468
+    }
+  },
+  "scores": {
+    "severity": {
+      "n": 27,
+      "mean": 0.9,
+      "median": 0.9,
+      "p10": 0.9,
+      "p90": 0.9,
+      "min": 0.9,
+      "max": 0.9,
+      "sd": 0.0
+    },
+    "confidence": {
+      "n": 27,
+      "mean": 0.9,
+      "median": 0.9,
+      "p10": 0.9,
+      "p90": 0.9,
+      "min": 0.9,
+      "max": 0.9,
+      "sd": 0.0
+    },
+    "confidence_by_correct_core_fields": {
+      "0": {
+        "n": 0,
+        "mean": null,
+        "median": null
+      },
+      "1": {
+        "n": 3,
+        "mean": 0.9,
+        "median": 0.9
+      },
+      "2": {
+        "n": 9,
+        "mean": 0.9,
+        "median": 0.9
+      },
+      "3": {
+        "n": 15,
+        "mean": 0.9,
+        "median": 0.9
+      },
+      "4": {
+        "n": 0,
+        "mean": null,
+        "median": null
+      }
+    },
+    "spearman_confidence_vs_core_correct": null,
+    "spearman_confidence_vs_core_plus_date": null
+  },
+  "advisory": {
+    "violations": 0,
+    "examples": []
+  },
+  "per_item": [
+    {
+      "item_id": "galaxy_leader_seizure_2023",
+      "title": "Galaxy Leader seized by Houthi forces",
+      "date": "2023-11-19",
+      "gold": {
+        "event_type": "vessel_seizure",
+        "vessels": [
+          "galaxy leader"
+        ],
+        "chokepoint": "bab_el_mandeb",
+        "actor_type": "non_state_actor_militia",
+        "date": "2023-11-19"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "vessel_seizure",
+          "vessels": "galaxy leader",
+          "chokepoint": "houthi_forces",
+          "actor_type": "unknown",
+          "date": "2021-04-01",
+          "confidence": 0.9
+        },
+        "correct_4": 2,
+        "schema_valid": false
+      },
+      "majority": {
+        "event_type": {
+          "value": "vessel_seizure",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "galaxy leader"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "houthi_forces",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 1.0,
+        "vessel": 1.0,
+        "chokepoint": 0.0,
+        "chokepoint_alias": 0.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 3,
+        "mean": 0.9
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "rubymar_attack_2024",
+      "title": "Rubymar struck in the Bab el-Mandeb and later sinks",
+      "date": "2024-02-18",
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "rubymar"
+        ],
+        "chokepoint": "bab_el_mandeb",
+        "actor_type": "non_state_actor_militia",
+        "date": "2024-02-18"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "unknown",
+          "vessels": "rubymar",
+          "chokepoint": "babe_el_mandeb",
+          "actor_type": "unknown",
+          "date": "2017-09-28",
+          "confidence": null
+        },
+        "correct_4": 1,
+        "schema_valid": false
+      },
+      "majority": {
+        "event_type": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "rubymar"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "babe_el_mandeb",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 0.0,
+        "vessel": 1.0,
+        "chokepoint": 0.0,
+        "chokepoint_alias": 0.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 0,
+        "mean": null
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "tutor_attack_2024",
+      "title": "Tutor attacked with an explosive boat in the Red Sea",
+      "date": "2024-06-12",
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "tutor"
+        ],
+        "chokepoint": "bab_el_mandeb",
+        "actor_type": "non_state_actor_militia",
+        "date": "2024-06-12"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "unknown",
+          "vessels": "tutor",
+          "chokepoint": "red_sea",
+          "actor_type": "unknown",
+          "date": "2017-04-01",
+          "confidence": 0.9
+        },
+        "correct_4": 1,
+        "schema_valid": false
+      },
+      "majority": {
+        "event_type": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "tutor"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "red_sea",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 0.0,
+        "vessel": 1.0,
+        "chokepoint": 0.0,
+        "chokepoint_alias": 1.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 3,
+        "mean": 0.9
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "sounion_attack_2024",
+      "title": "Sounion attacked and set ablaze in the Red Sea",
+      "date": "2024-08-21",
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "sounion"
+        ],
+        "chokepoint": "bab_el_mandeb",
+        "actor_type": "non_state_actor_militia",
+        "date": "2024-08-21"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "unknown",
+          "vessels": "sounion",
+          "chokepoint": "red_sea",
+          "actor_type": "unknown",
+          "date": "2017-04-09",
+          "confidence": null
+        },
+        "correct_4": 1,
+        "schema_valid": false
+      },
+      "majority": {
+        "event_type": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "sounion"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "red_sea",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 0.0,
+        "vessel": 1.0,
+        "chokepoint": 0.0,
+        "chokepoint_alias": 1.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 0,
+        "mean": null
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "magic_seas_attack_2025",
+      "title": "Magic Seas attacked by small craft off Yemen",
+      "date": "2025-07-06",
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "magic seas"
+        ],
+        "chokepoint": "bab_el_mandeb",
+        "actor_type": "non_state_actor_militia",
+        "date": "2025-07-06"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "unknown",
+          "vessels": "—",
+          "chokepoint": "unknown",
+          "actor_type": "unknown",
+          "date": "2019-04-28",
+          "confidence": null
+        },
+        "correct_4": 0,
+        "schema_valid": false
+      },
+      "majority": {
+        "event_type": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 0.0,
+        "vessel": 0.0,
+        "chokepoint": 0.0,
+        "chokepoint_alias": 0.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 0,
+        "mean": null
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "eternity_c_attack_2025",
+      "title": "Eternity C attacked in the Red Sea; crew killed",
+      "date": "2025-07-07",
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "eternity c"
+        ],
+        "chokepoint": "bab_el_mandeb",
+        "actor_type": "non_state_actor_militia",
+        "date": "2025-07-07"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "unknown",
+          "vessels": "eternity c",
+          "chokepoint": "red_sea",
+          "actor_type": "unknown",
+          "date": "2019-08-01",
+          "confidence": null
+        },
+        "correct_4": 1,
+        "schema_valid": false
+      },
+      "majority": {
+        "event_type": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "eternity c"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "red_sea",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 0.0,
+        "vessel": 1.0,
+        "chokepoint": 0.0,
+        "chokepoint_alias": 1.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 0,
+        "mean": null
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "advantage_sweet_seizure_2023",
+      "title": "Advantage Sweet seized by Iran in the Gulf of Oman",
+      "date": "2023-04-27",
+      "gold": {
+        "event_type": "vessel_seizure",
+        "vessels": [
+          "advantage sweet"
+        ],
+        "chokepoint": "hormuz",
+        "actor_type": "state_actor",
+        "date": "2023-04-27"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "vessel_seizure",
+          "vessels": "advantage sweet",
+          "chokepoint": "gulf_of_oman",
+          "actor_type": "unknown",
+          "date": "2019-04-28",
+          "confidence": 0.9
+        },
+        "correct_4": 2,
+        "schema_valid": false
+      },
+      "majority": {
+        "event_type": {
+          "value": "vessel_seizure",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "advantage sweet"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "gulf_of_oman",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 1.0,
+        "vessel": 1.0,
+        "chokepoint": 0.0,
+        "chokepoint_alias": 1.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 3,
+        "mean": 0.9
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "niovi_seizure_2023",
+      "title": "Niovi seized by Iran in the Strait of Hormuz",
+      "date": "2023-05-03",
+      "gold": {
+        "event_type": "vessel_seizure",
+        "vessels": [
+          "niovi"
+        ],
+        "chokepoint": "hormuz",
+        "actor_type": "state_actor",
+        "date": "2023-05-03"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "vessel_seizure",
+          "vessels": "niovi",
+          "chokepoint": "hormuz",
+          "actor_type": "unknown",
+          "date": "2019-09-29",
+          "confidence": 0.9
+        },
+        "correct_4": 3,
+        "schema_valid": true
+      },
+      "majority": {
+        "event_type": {
+          "value": "vessel_seizure",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "niovi"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "hormuz",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 1.0,
+        "vessel": 1.0,
+        "chokepoint": 1.0,
+        "chokepoint_alias": 1.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 3,
+        "mean": 0.9
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "st_nikolas_seizure_2024",
+      "title": "St Nikolas seized by Iran in the Gulf of Oman",
+      "date": "2024-01-11",
+      "gold": {
+        "event_type": "vessel_seizure",
+        "vessels": [
+          "st nikolas"
+        ],
+        "chokepoint": "hormuz",
+        "actor_type": "state_actor",
+        "date": "2024-01-11"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "vessel_seizure",
+          "vessels": "st nikolas",
+          "chokepoint": "gulf_of_oman",
+          "actor_type": "unknown",
+          "date": "2017-09-28",
+          "confidence": 0.9
+        },
+        "correct_4": 2,
+        "schema_valid": false
+      },
+      "majority": {
+        "event_type": {
+          "value": "vessel_seizure",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "st nikolas"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "gulf_of_oman",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 1.0,
+        "vessel": 1.0,
+        "chokepoint": 0.0,
+        "chokepoint_alias": 1.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 3,
+        "mean": 0.9
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "msc_aries_seizure_2024",
+      "title": "MSC Aries seized by Iran in the Strait of Hormuz",
+      "date": "2024-04-13",
+      "gold": {
+        "event_type": "vessel_seizure",
+        "vessels": [
+          "msc aries"
+        ],
+        "chokepoint": "hormuz",
+        "actor_type": "state_actor",
+        "date": "2024-04-13"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "vessel_seizure",
+          "vessels": "msc aries",
+          "chokepoint": "hormuz",
+          "actor_type": "unknown",
+          "date": "2017-09-29",
+          "confidence": 0.9
+        },
+        "correct_4": 3,
+        "schema_valid": true
+      },
+      "majority": {
+        "event_type": {
+          "value": "vessel_seizure",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "msc aries"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "hormuz",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 1.0,
+        "vessel": 1.0,
+        "chokepoint": 1.0,
+        "chokepoint_alias": 1.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 3,
+        "mean": 0.9
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "talara_seizure_2025",
+      "title": "Talara seized by Iran near the Strait of Hormuz",
+      "date": "2025-11-14",
+      "gold": {
+        "event_type": "vessel_seizure",
+        "vessels": [
+          "talara"
+        ],
+        "chokepoint": "hormuz",
+        "actor_type": "state_actor",
+        "date": "2025-11-14"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "vessel_seizure",
+          "vessels": "talara",
+          "chokepoint": "hormuz",
+          "actor_type": "unknown",
+          "date": "2019-09-09",
+          "confidence": 0.9
+        },
+        "correct_4": 3,
+        "schema_valid": true
+      },
+      "majority": {
+        "event_type": {
+          "value": "vessel_seizure",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "talara"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "hormuz",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 1.0,
+        "vessel": 1.0,
+        "chokepoint": 1.0,
+        "chokepoint_alias": 1.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 3,
+        "mean": 0.9
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "fujairah_sabotage_2019",
+      "title": "Four vessels sabotaged off Fujairah",
+      "date": "2019-05-12",
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "a michel",
+          "al marzoqah",
+          "amjad",
+          "andrea victory"
+        ],
+        "chokepoint": "hormuz",
+        "actor_type": "unknown",
+        "date": "2019-05-12"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "unknown",
+          "vessels": "fujairah",
+          "chokepoint": "unknown",
+          "actor_type": "unknown",
+          "date": null,
+          "confidence": null
+        },
+        "correct_4": 1,
+        "schema_valid": false
+      },
+      "majority": {
+        "event_type": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "fujairah"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 0.0,
+        "vessel": 0.0,
+        "chokepoint": 0.0,
+        "chokepoint_alias": 0.0,
+        "actor": 1.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "not_stated": 3
+      },
+      "confidence": {
+        "n": 0,
+        "mean": null
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "gulf_of_oman_attacks_2019",
+      "title": "Front Altair and Kokuka Courageous attacked in the Gulf of Oman",
+      "date": "2019-06-13",
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "front altair",
+          "kokuka courageous"
+        ],
+        "chokepoint": "hormuz",
+        "actor_type": "unknown",
+        "date": "2019-06-13"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "vessel_attack",
+          "vessels": "front altair, kokuka courageous",
+          "chokepoint": "gulf_of_oman",
+          "actor_type": "unknown",
+          "date": "2019-09-01",
+          "confidence": 0.9
+        },
+        "correct_4": 3,
+        "schema_valid": false
+      },
+      "majority": {
+        "event_type": {
+          "value": "vessel_attack",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "front altair",
+            "kokuka courageous"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "gulf_of_oman",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 1.0,
+        "vessel": 1.0,
+        "chokepoint": 0.0,
+        "chokepoint_alias": 1.0,
+        "actor": 1.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 3,
+        "mean": 0.9
+      },
+      "input_kind": [
+        "headline"
+      ]
+    },
+    {
+      "item_id": "stena_impero_seizure_2019",
+      "title": "Stena Impero seized in the Strait of Hormuz",
+      "date": "2019-07-19",
+      "gold": {
+        "event_type": "vessel_seizure",
+        "vessels": [
+          "stena impero"
+        ],
+        "chokepoint": "hormuz",
+        "actor_type": "state_actor",
+        "date": "2019-07-19"
+      },
+      "runs": 3,
+      "run1": {
+        "value": {
+          "event_type": "vessel_seizure",
+          "vessels": "stena impero",
+          "chokepoint": "hormuz",
+          "actor_type": "unknown",
+          "date": "2017-09-28",
+          "confidence": 0.9
+        },
+        "correct_4": 3,
+        "schema_valid": true
+      },
+      "majority": {
+        "event_type": {
+          "value": "vessel_seizure",
+          "count": 3,
+          "tied": false
+        },
+        "vessel": {
+          "value": [
+            "stena impero"
+          ],
+          "count": 3,
+          "tied": false
+        },
+        "chokepoint": {
+          "value": "hormuz",
+          "count": 3,
+          "tied": false
+        },
+        "actor": {
+          "value": "unknown",
+          "count": 3,
+          "tied": false
+        }
+      },
+      "accuracy": {
+        "event_type": 1.0,
+        "vessel": 1.0,
+        "chokepoint": 1.0,
+        "chokepoint_alias": 1.0,
+        "actor": 0.0,
+        "date": 0.0
+      },
+      "date_status": {
+        "wrong": 3
+      },
+      "confidence": {
+        "n": 3,
+        "mean": 0.9
+      },
+      "input_kind": [
+        "headline"
+      ]
+    }
+  ],
+  "worst_failures": [
+    {
+      "item_id": "magic_seas_attack_2025",
+      "run_index": 1,
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "magic seas"
+        ],
+        "chokepoint": "bab_el_mandeb",
+        "actor_type": "non_state_actor_militia",
+        "date": "2025-07-06"
+      },
+      "wrong_fields": [
+        "event_type",
+        "vessel_name",
+        "chokepoint",
+        "actor_type",
+        "date"
+      ],
+      "parsed": {
+        "event_type": "unknown",
+        "vessel_name": "unknown",
+        "chokepoint": "unknown",
+        "actor_type": "unknown",
+        "date_mentioned": "2019-04-28T14:18:19Z",
+        "severity": null,
+        "confidence": null,
+        "one_line_summary": "Magic Seas attacked by small craft off Yemen."
+      },
+      "schema_valid": false,
+      "schema_errors": [
+        "not_number:severity",
+        "not_number:confidence"
+      ],
+      "confidence": null,
+      "metrics": {
+        "wall_ms": 15204.78,
+        "ttft_ms": 7192.87,
+        "prefill_ms": 7192.87,
+        "decode_ms": 7933.48,
+        "sample_ms": 57.84,
+        "tokens_per_second": 8.95,
+        "prompt_tokens": 370,
+        "generated_tokens": 71,
+        "status": "LlmStatus.NORMAL_FINISHED",
+        "peak_wset_mb": 510.5
+      },
+      "input_kind": "headline",
+      "raw": "{\"event_type\":\"unknown\",\"vessel_name\":\"unknown\",\"chokepoint\":\"unknown\",\"actor_type\":\"unknown\",\"date_mentioned\":\"2019-04-28T14:18:19Z\",\"severity\":null,\"confidence\":null,\"one_line_summary\":\"Magic Seas attacked by small craft off Yemen.\"}\n"
+    },
+    {
+      "item_id": "magic_seas_attack_2025",
+      "run_index": 2,
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "magic seas"
+        ],
+        "chokepoint": "bab_el_mandeb",
+        "actor_type": "non_state_actor_militia",
+        "date": "2025-07-06"
+      },
+      "wrong_fields": [
+        "event_type",
+        "vessel_name",
+        "chokepoint",
+        "actor_type",
+        "date"
+      ],
+      "parsed": {
+        "event_type": "unknown",
+        "vessel_name": "unknown",
+        "chokepoint": "unknown",
+        "actor_type": "unknown",
+        "date_mentioned": "2019-04-28T14:18:19Z",
+        "severity": null,
+        "confidence": null,
+        "one_line_summary": "Magic Seas attacked by small craft off Yemen."
+      },
+      "schema_valid": false,
+      "schema_errors": [
+        "not_number:severity",
+        "not_number:confidence"
+      ],
+      "confidence": null,
+      "metrics": {
+        "wall_ms": 15798.15,
+        "ttft_ms": 7610.76,
+        "prefill_ms": 7610.76,
+        "decode_ms": 8108.69,
+        "sample_ms": 57.6,
+        "tokens_per_second": 8.76,
+        "prompt_tokens": 370,
+        "generated_tokens": 71,
+        "status": "LlmStatus.NORMAL_FINISHED",
+        "peak_wset_mb": 510.5
+      },
+      "input_kind": "headline",
+      "raw": "{\"event_type\":\"unknown\",\"vessel_name\":\"unknown\",\"chokepoint\":\"unknown\",\"actor_type\":\"unknown\",\"date_mentioned\":\"2019-04-28T14:18:19Z\",\"severity\":null,\"confidence\":null,\"one_line_summary\":\"Magic Seas attacked by small craft off Yemen.\"}\n"
+    },
+    {
+      "item_id": "magic_seas_attack_2025",
+      "run_index": 3,
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "magic seas"
+        ],
+        "chokepoint": "bab_el_mandeb",
+        "actor_type": "non_state_actor_militia",
+        "date": "2025-07-06"
+      },
+      "wrong_fields": [
+        "event_type",
+        "vessel_name",
+        "chokepoint",
+        "actor_type",
+        "date"
+      ],
+      "parsed": {
+        "event_type": "unknown",
+        "vessel_name": "unknown",
+        "chokepoint": "unknown",
+        "actor_type": "unknown",
+        "date_mentioned": "2019-04-28T14:18:19Z",
+        "severity": null,
+        "confidence": null,
+        "one_line_summary": "Magic Seas attacked by small craft off Yemen."
+      },
+      "schema_valid": false,
+      "schema_errors": [
+        "not_number:severity",
+        "not_number:confidence"
+      ],
+      "confidence": null,
+      "metrics": {
+        "wall_ms": 15919.42,
+        "ttft_ms": 7011.03,
+        "prefill_ms": 7011.03,
+        "decode_ms": 8828.96,
+        "sample_ms": 58.74,
+        "tokens_per_second": 8.04,
+        "prompt_tokens": 370,
+        "generated_tokens": 71,
+        "status": "LlmStatus.NORMAL_FINISHED",
+        "peak_wset_mb": 510.5
+      },
+      "input_kind": "headline",
+      "raw": "{\"event_type\":\"unknown\",\"vessel_name\":\"unknown\",\"chokepoint\":\"unknown\",\"actor_type\":\"unknown\",\"date_mentioned\":\"2019-04-28T14:18:19Z\",\"severity\":null,\"confidence\":null,\"one_line_summary\":\"Magic Seas attacked by small craft off Yemen.\"}\n"
+    },
+    {
+      "item_id": "tutor_attack_2024",
+      "run_index": 1,
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "tutor"
+        ],
+        "chokepoint": "bab_el_mandeb",
+        "actor_type": "non_state_actor_militia",
+        "date": "2024-06-12"
+      },
+      "wrong_fields": [
+        "event_type",
+        "chokepoint",
+        "actor_type",
+        "date"
+      ],
+      "parsed": {
+        "event_type": "unknown",
+        "vessel_name": "Tutor",
+        "chokepoint": "red sea",
+        "actor_type": "unknown",
+        "date_mentioned": "2017-04-01",
+        "severity": 0.9,
+        "confidence": 0.9,
+        "one_line_summary": "Tutor was attacked with an explosive boat in the Red Sea."
+      },
+      "schema_valid": false,
+      "schema_errors": [
+        "out_of_enum:chokepoint='red sea'"
+      ],
+      "confidence": 0.9,
+      "metrics": {
+        "wall_ms": 15112.28,
+        "ttft_ms": 7247.06,
+        "prefill_ms": 7247.06,
+        "decode_ms": 7784.62,
+        "sample_ms": 60.27,
+        "tokens_per_second": 9.12,
+        "prompt_tokens": 373,
+        "generated_tokens": 71,
+        "status": "LlmStatus.NORMAL_FINISHED",
+        "peak_wset_mb": 510.5
+      },
+      "input_kind": "headline",
+      "raw": "{\"event_type\":\"unknown\",\"vessel_name\":\"Tutor\",\"chokepoint\":\"red sea\",\"actor_type\":\"unknown\",\"date_mentioned\":\"2017-04-01\",\"severity\":0.9,\"confidence\":0.9,\"one_line_summary\":\"Tutor was attacked with an explosive boat in the Red Sea.\"}\n"
+    },
+    {
+      "item_id": "tutor_attack_2024",
+      "run_index": 2,
+      "gold": {
+        "event_type": "vessel_attack",
+        "vessels": [
+          "tutor"
+        ],
+        "chokepoint": "bab_el_mandeb",
+        "actor_type": "non_state_actor_militia",
+        "date": "2024-06-12"
+      },
+      "wrong_fields": [
+        "event_type",
+        "chokepoint",
+        "actor_type",
+        "date"
+      ],
+      "parsed": {
+        "event_type": "unknown",
+        "vessel_name": "Tutor",
+        "chokepoint": "red sea",
+        "actor_type": "unknown",
+        "date_mentioned": "2017-04-01",
+        "severity": 0.9,
+        "confidence": 0.9,
+        "one_line_summary": "Tutor was attacked with an explosive boat in the Red Sea."
+      },
+      "schema_valid": false,
+      "schema_errors": [
+        "out_of_enum:chokepoint='red sea'"
+      ],
+      "confidence": 0.9,
+      "metrics": {
+        "wall_ms": 15145.26,
+        "ttft_ms": 6917.77,
+        "prefill_ms": 6917.77,
+        "decode_ms": 8146.89,
+        "sample_ms": 60.27,
+        "tokens_per_second": 8.71,
+        "prompt_tokens": 373,
+        "generated_tokens": 71,
+        "status": "LlmStatus.NORMAL_FINISHED",
+        "peak_wset_mb": 510.5
+      },
+      "input_kind": "headline",
+      "raw": "{\"event_type\":\"unknown\",\"vessel_name\":\"Tutor\",\"chokepoint\":\"red sea\",\"actor_type\":\"unknown\",\"date_mentioned\":\"2017-04-01\",\"severity\":0.9,\"confidence\":0.9,\"one_line_summary\":\"Tutor was attacked with an explosive boat in the Red Sea.\"}\n"
+    }
+  ],
+  "baseline": {
+    "available": false,
+    "api_key_present": false,
+    "api_key_names": [],
+    "tremor_mvp_path": null,
+    "reason": "Not run: no ANTHROPIC_API_KEY/CLAUDE_API_KEY in the environment, and no tremor_mvp.py at the repository root, src/, scripts/, or experiments/. No cloud extraction path exists in this revision, so there is no baseline to reuse."
+  },
+  "failures": {
+    "run_errors": [],
+    "parse_failures": [],
+    "schema_failures": [
+      {
+        "item_id": "galaxy_leader_seizure_2023",
+        "run_index": 1,
+        "schema_errors": [
+          "out_of_enum:chokepoint='houthi forces'"
+        ]
+      },
+      {
+        "item_id": "galaxy_leader_seizure_2023",
+        "run_index": 2,
+        "schema_errors": [
+          "out_of_enum:chokepoint='houthi forces'"
+        ]
+      },
+      {
+        "item_id": "galaxy_leader_seizure_2023",
+        "run_index": 3,
+        "schema_errors": [
+          "out_of_enum:chokepoint='houthi forces'"
+        ]
+      },
+      {
+        "item_id": "rubymar_attack_2024",
+        "run_index": 1,
+        "schema_errors": [
+          "out_of_enum:chokepoint='babe el mandeb'",
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "rubymar_attack_2024",
+        "run_index": 2,
+        "schema_errors": [
+          "out_of_enum:chokepoint='babe el mandeb'",
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "rubymar_attack_2024",
+        "run_index": 3,
+        "schema_errors": [
+          "out_of_enum:chokepoint='babe el mandeb'",
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "tutor_attack_2024",
+        "run_index": 1,
+        "schema_errors": [
+          "out_of_enum:chokepoint='red sea'"
+        ]
+      },
+      {
+        "item_id": "tutor_attack_2024",
+        "run_index": 2,
+        "schema_errors": [
+          "out_of_enum:chokepoint='red sea'"
+        ]
+      },
+      {
+        "item_id": "tutor_attack_2024",
+        "run_index": 3,
+        "schema_errors": [
+          "out_of_enum:chokepoint='red sea'"
+        ]
+      },
+      {
+        "item_id": "sounion_attack_2024",
+        "run_index": 1,
+        "schema_errors": [
+          "out_of_enum:chokepoint='red sea'",
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "sounion_attack_2024",
+        "run_index": 2,
+        "schema_errors": [
+          "out_of_enum:chokepoint='red sea'",
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "sounion_attack_2024",
+        "run_index": 3,
+        "schema_errors": [
+          "out_of_enum:chokepoint='red sea'",
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "magic_seas_attack_2025",
+        "run_index": 1,
+        "schema_errors": [
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "magic_seas_attack_2025",
+        "run_index": 2,
+        "schema_errors": [
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "magic_seas_attack_2025",
+        "run_index": 3,
+        "schema_errors": [
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "eternity_c_attack_2025",
+        "run_index": 1,
+        "schema_errors": [
+          "out_of_enum:chokepoint='red sea'",
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "eternity_c_attack_2025",
+        "run_index": 2,
+        "schema_errors": [
+          "out_of_enum:chokepoint='red sea'",
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "eternity_c_attack_2025",
+        "run_index": 3,
+        "schema_errors": [
+          "out_of_enum:chokepoint='red sea'",
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "advantage_sweet_seizure_2023",
+        "run_index": 1,
+        "schema_errors": [
+          "out_of_enum:chokepoint='gulf_of_Oman'"
+        ]
+      },
+      {
+        "item_id": "advantage_sweet_seizure_2023",
+        "run_index": 2,
+        "schema_errors": [
+          "out_of_enum:chokepoint='gulf_of_Oman'"
+        ]
+      },
+      {
+        "item_id": "advantage_sweet_seizure_2023",
+        "run_index": 3,
+        "schema_errors": [
+          "out_of_enum:chokepoint='gulf_of_Oman'"
+        ]
+      },
+      {
+        "item_id": "st_nikolas_seizure_2024",
+        "run_index": 1,
+        "schema_errors": [
+          "out_of_enum:chokepoint='gulf_of_Oman'"
+        ]
+      },
+      {
+        "item_id": "st_nikolas_seizure_2024",
+        "run_index": 2,
+        "schema_errors": [
+          "out_of_enum:chokepoint='gulf_of_Oman'"
+        ]
+      },
+      {
+        "item_id": "st_nikolas_seizure_2024",
+        "run_index": 3,
+        "schema_errors": [
+          "out_of_enum:chokepoint='gulf_of_Oman'"
+        ]
+      },
+      {
+        "item_id": "fujairah_sabotage_2019",
+        "run_index": 1,
+        "schema_errors": [
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "fujairah_sabotage_2019",
+        "run_index": 2,
+        "schema_errors": [
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "fujairah_sabotage_2019",
+        "run_index": 3,
+        "schema_errors": [
+          "not_number:severity",
+          "not_number:confidence"
+        ]
+      },
+      {
+        "item_id": "gulf_of_oman_attacks_2019",
+        "run_index": 1,
+        "schema_errors": [
+          "out_of_enum:chokepoint='gulf_of_Oman'"
+        ]
+      },
+      {
+        "item_id": "gulf_of_oman_attacks_2019",
+        "run_index": 2,
+        "schema_errors": [
+          "out_of_enum:chokepoint='gulf_of_Oman'"
+        ]
+      },
+      {
+        "item_id": "gulf_of_oman_attacks_2019",
+        "run_index": 3,
+        "schema_errors": [
+          "out_of_enum:chokepoint='gulf_of_Oman'"
+        ]
+      }
+    ]
+  }
+}

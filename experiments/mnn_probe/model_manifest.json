@@ -1,0 +1,18 @@
+{
+  "repo": "taobao-mnn/Qwen2.5-0.5B-Instruct-MNN",
+  "revision": "c880456f5ae3d591fd8fc6c32a742cc6ace500cb",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "apache-2.0",
+  "quantization": "4-bit, quantized and exported by the model publisher with MNN llmexport; not re-quantized by this probe",
+  "files": {
+    "config.json": 159,
+    "llm_config.json": 272,
+    "llm.mnn": 566264,
+    "llm.mnn.json": 2808932,
+    "llm.mnn.weight": 277967498,
+    "tokenizer.txt": 3193477,
+    "embeddings_bf16.bin": 272269312
+  },
+  "source": "https://huggingface.co/taobao-mnn/Qwen2.5-0.5B-Instruct-MNN",
+  "retrieved": "2026-10-26"
+}

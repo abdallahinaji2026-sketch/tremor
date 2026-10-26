@@ -1,0 +1,4 @@
+MNN==3.6.1
+numpy==2.5.4
+PyYAML==6.0.3
+psutil==7.2.2

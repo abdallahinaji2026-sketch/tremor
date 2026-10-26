@@ -1,0 +1,17 @@
+# Model weights are downloaded, not committed.
+models/
+
+# Article text pasted by a human may be copyrighted; never commit it.
+inputs/articles/*.txt
+!inputs/articles/README.md
+
+# Local virtual environment (also covered by the repo-root .gitignore).
+.venv/
+
+# Noisy native MNN stdout and progress logs are reproducible, not evidence.
+results/*.log
+
+# Local smoke/pilot artifacts, if any remain.
+_smoke*
+_sanity*
+_twoshot*
