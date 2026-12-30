@@ -339,6 +339,44 @@ def run_ingestion_pipeline() -> dict[str, int]:
     return {"market_updated": market_count, "news_updated": news_count}
 
 
+@app.post("/api/portfolio/stress-test")
+def run_portfolio_stress_test(
+    symbols: str = "BZ=F,ZIM,CL=F,GC=F",
+    horizon_days: int = 5,
+) -> dict[str, object]:
+    """Simulate multi-event portfolio CAR shock across a comma-separated list of symbols."""
+    sym_list = [s.strip() for s in symbols.split(",") if s.strip()]
+    events = build_ontology_objects(object_type="EVENT")
+    holdings: list[dict[str, object]] = []
+    total_shock = 0.0
+    weight = 1.0 / len(sym_list) if sym_list else 0.0
+
+    for sym in sym_list:
+        matching_events = [
+            ev for ev in events if sym in (ev.properties.get("affected_instruments") or [])
+        ]
+        sym_shock = sum(
+            -0.8 * float(ev.properties.get("severity", 3)) * (horizon_days / 5.0)
+            for ev in matching_events
+        )
+        sym_shock = round(sym_shock, 2)
+        total_shock += sym_shock * weight
+        holdings.append(
+            {
+                "symbol": sym,
+                "weight": round(weight, 3),
+                "matched_events": [ev.id for ev in matching_events],
+                "estimated_car_pct": sym_shock,
+            }
+        )
+
+    return {
+        "horizon_days": horizon_days,
+        "portfolio_car_pct": round(total_shock, 2),
+        "holdings": holdings,
+    }
+
+
 @app.get("/api/actions/logs", response_model=list[ActionLogEntry])
 def list_action_logs(limit: int = 50) -> list[ActionLogEntry]:
     return [ActionLogEntry(**entry) for entry in get_action_logs(limit=limit)]

@@ -131,3 +131,11 @@ def test_bitemporal_and_aladdin_stress_test():
     body = stress.json()
     assert body["event_id"] == "EVT-HORMUZ-01"
     assert body["estimated_car_pct"] < 0
+
+
+def test_portfolio_stress_test():
+    res = client.post("/api/portfolio/stress-test?symbols=BZ=F,ZIM,CL=F,GC=F&horizon_days=5")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["horizon_days"] == 5
+    assert len(data["holdings"]) == 4
