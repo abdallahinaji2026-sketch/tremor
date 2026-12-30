@@ -400,12 +400,12 @@ export const OntologyPanel: React.FC<OntologyPanelProps> = ({
                         onClick={() => handleStressTest(selectedObj.id)}
                         className="px-2 py-0.5 rounded bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/30 text-[10px]"
                       >
-                        Aladdin Stress Test (5D)
+                        Portfolio Stress Test (5D)
                       </button>
                     </div>
                     {stressResult && stressResult.event_id === selectedObj.id && (
                       <div className="text-[10px] font-mono text-amber-300">
-                        Aladdin 5D CAR Shock: {stressResult.estimated_car_pct}%
+                        5D CAR Shock: {stressResult.estimated_car_pct}%
                       </div>
                     )}
                     {actionMsg && (
