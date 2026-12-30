@@ -17,6 +17,20 @@ export const PriceChartPanel: React.FC<Props> = ({ detail }) => {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [showSMA, setShowSMA] = useState<boolean>(true);
   const [portfolioCar, setPortfolioCar] = useState<number | null>(null);
+  const [eqModule, setEqModule] = useState<string | null>(null);
+  const [eqData, setEqData] = useState<Record<string, unknown> | null>(null);
+
+  const loadEquityModule = async (mod: string) => {
+    if (!detail) return;
+    if (eqModule === mod) {
+      setEqModule(null);
+      setEqData(null);
+      return;
+    }
+    setEqModule(mod);
+    const res = await fetch(`/api/equities/${encodeURIComponent(detail.symbol)}/${mod}`);
+    if (res.ok) setEqData(await res.json());
+  };
 
   const runPortfolioStress = async () => {
     const res = await fetch("/api/portfolio/stress-test?symbols=BZ=F,ZIM,CL=F,GC=F&horizon_days=5", {
@@ -130,6 +144,46 @@ export const PriceChartPanel: React.FC<Props> = ({ detail }) => {
           </span>
         </div>
       </div>
+
+      {/* Equity Terminal Bar */}
+      <div className="flex flex-wrap items-center gap-1 py-1 border-b border-zinc-800/80">
+        {(["DES", "FA", "GP", "ANR", "ERN", "EE", "RV", "DVD", "OWN", "MEMB", "EQS", "SPLC", "BETA", "HDS", "COMP"] as const).map((mod) => (
+          <button
+            key={mod}
+            onClick={() => loadEquityModule(mod)}
+            className={`text-[9px] px-1.5 py-0.5 border mono ${
+              eqModule === mod
+                ? "border-emerald-500/60 text-emerald-300 bg-emerald-500/15"
+                : "border-zinc-800 text-zinc-400 hover:text-zinc-200"
+            }`}
+          >
+            {mod}
+          </button>
+        ))}
+      </div>
+
+      {eqModule && eqData && (
+        <div className="px-2.5 py-2 border-b border-zinc-800 bg-[#0b0b10] max-h-36 overflow-y-auto">
+          <div className="flex items-center justify-between text-[10px] mono text-emerald-400 mb-1.5">
+            <span>{detail.symbol} · {eqModule}</span>
+            <button onClick={() => { setEqModule(null); setEqData(null); }} className="text-zinc-500 hover:text-zinc-300">
+              CLOSE
+            </button>
+          </div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px] mono">
+            {Object.entries(eqData)
+              .filter(([k]) => k !== "module" && k !== "symbol")
+              .map(([k, v]) => (
+                <div key={k} className="flex items-center justify-between border-b border-zinc-900 pb-0.5 gap-2">
+                  <span className="text-zinc-500 uppercase">{k.replace(/_/g, " ")}</span>
+                  <span className="text-zinc-200 truncate max-w-[160px]">
+                    {v === null || v === undefined ? "—" : typeof v === "object" ? JSON.stringify(v) : String(v)}
+                  </span>
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
 
       {/* OHLCV + Risk Strip */}
       <div className="flex items-center justify-between text-[9px] mono text-zinc-400 pb-1">

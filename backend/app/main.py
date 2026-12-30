@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .data_store import EVENTS, GRAPH_DATA, MACRO_MOVERS, get_market_detail
 from .db import get_action_logs, get_conn, log_action
+from .equities import get_equity_module
 from .ingest import refresh_market_data, refresh_news_feeds, refresh_news_feeds
 from .models import (
     ActionExecuteRequest,
@@ -337,6 +338,14 @@ def run_ingestion_pipeline() -> dict[str, int]:
     market_count = refresh_market_data()
     news_count = refresh_news_feeds()
     return {"market_updated": market_count, "news_updated": news_count}
+
+
+@app.get("/api/equities/{symbol}/{module}")
+def get_equity_analytics(symbol: str, module: str) -> dict[str, object]:
+    try:
+        return get_equity_module(symbol, module)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/portfolio/stress-test")
