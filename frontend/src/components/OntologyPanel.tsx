@@ -67,6 +67,8 @@ export const OntologyPanel: React.FC<OntologyPanelProps> = ({
     estimated_car_pct: number;
     horizon_days: number;
   } | null>(null);
+  const [asOfValid, setAsOfValid] = useState("");
+  const [ingesting, setIngesting] = useState(false);
   const [canonPk, setCanonPk] = useState("ENT-ZIM");
   const [otherPks, setOtherPks] = useState("ZIM-ALT-1, ZIM-AIS-9");
   const [mergeLabel, setMergeLabel] = useState("ZIM Integrated Shipping");
@@ -74,10 +76,11 @@ export const OntologyPanel: React.FC<OntologyPanelProps> = ({
   const [actionMsg, setActionMsg] = useState<string | null>(null);
 
   const loadData = async () => {
-    const objUrl =
-      markingFilter === "ALL"
-        ? "/api/ontology/objects"
-        : `/api/ontology/objects?user_markings=${encodeURIComponent(markingFilter)}`;
+    const params = new URLSearchParams();
+    if (markingFilter !== "ALL") params.set("user_markings", markingFilter);
+    if (asOfValid.trim()) params.set("as_of_valid", asOfValid.trim());
+    const qs = params.toString();
+    const objUrl = qs ? `/api/ontology/objects?${qs}` : "/api/ontology/objects";
     const [oRes, rRes, lRes, sRes] = await Promise.all([
       fetch(objUrl),
       fetch("/api/ontology/resolutions"),
@@ -92,7 +95,7 @@ export const OntologyPanel: React.FC<OntologyPanelProps> = ({
 
   useEffect(() => {
     loadData();
-  }, [markingFilter]);
+  }, [markingFilter, asOfValid]);
 
   const selectObject = async (obj: OntologyObject) => {
     setSelectedObj(obj);
@@ -186,6 +189,16 @@ export const OntologyPanel: React.FC<OntologyPanelProps> = ({
     if (res.ok) setStressResult(await res.json());
   };
 
+  const handleRunIngestion = async () => {
+    setIngesting(true);
+    try {
+      await fetch("/api/ingest/run", { method: "POST" });
+      await loadData();
+    } finally {
+      setIngesting(false);
+    }
+  };
+
   const handleExecuteAction = async (
     actionType: "ESCALATE_EVENT" | "APPROVE_EVENT" | "REJECT_EVENT",
     targetId: string
@@ -261,12 +274,28 @@ export const OntologyPanel: React.FC<OntologyPanelProps> = ({
             </button>
           ))}
         </div>
-        <button
-          onClick={loadData}
-          className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]"
-        >
-          Refresh
-        </button>
+        <div className="flex items-center gap-2">
+          <input
+            value={asOfValid}
+            onChange={(e) => setAsOfValid(e.target.value)}
+            placeholder="as_of_valid (ISO)"
+            title="Bitemporal valid-time filter (e.g. 2026-12-30T00:00:00Z)"
+            className="w-36 bg-[#070b10] border border-slate-700 rounded px-2 py-0.5 text-[10px] text-slate-200 font-mono"
+          />
+          <button
+            onClick={handleRunIngestion}
+            disabled={ingesting}
+            className="px-2 py-0.5 rounded bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-[10px] disabled:opacity-50"
+          >
+            {ingesting ? "Ingesting..." : "Run Ingestion"}
+          </button>
+          <button
+            onClick={loadData}
+            className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]"
+          >
+            Refresh
+          </button>
+        </div>
       </div>
 
       {tab === "OBJECTS" && (
